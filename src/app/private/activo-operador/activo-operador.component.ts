@@ -5,6 +5,7 @@ import { finalize } from 'rxjs/operators';
 
 import { ActivoOperadorService }
   from 'src/app/services/activo-operador.service';
+import { ToastService } from 'src/app/shared/toast/toast.service';
 
 @Component({
   selector: 'app-activo-operador',
@@ -65,6 +66,7 @@ export class ActivoOperadorComponent
     private activoOperadorService:
       ActivoOperadorService,
     private router: Router,
+    private toastService: ToastService
 
 
   ) { }
@@ -119,10 +121,8 @@ export class ActivoOperadorComponent
 
           console.error(err);
 
-          alert(
-            err.error?.message ??
-            'No fue posible cargar la información.'
-          );
+          const msg = err.error?.message ?? 'No fue posible cargar la información.';
+          this.toastService.error(msg);
 
         }
 
@@ -255,15 +255,11 @@ export class ActivoOperadorComponent
 
         this.cargarDatos();
 
-        this.mostrarMensaje(
-
-          this.editando
-
-            ? 'Asignación actualizada correctamente.'
-
-            : 'Asignación creada correctamente.'
-
-        );
+        const msg = this.editando
+          ? 'Asignación actualizada correctamente.'
+          : 'Asignación creada correctamente.';
+        this.mostrarMensaje(msg);
+        this.toastService.success(msg);
 
       },
 
@@ -271,12 +267,8 @@ export class ActivoOperadorComponent
 
         console.error(err);
 
-        alert(
-
-          err.error?.message ??
-
-          'No fue posible guardar.'
-
+        this.toastService.error(
+          err.error?.message ?? 'No fue posible guardar.'
         );
 
       }
@@ -285,80 +277,82 @@ export class ActivoOperadorComponent
 
 }
   // ==========================================
-  // ELIMINAR
+  // ACTIVAR / DESACTIVAR
   // ==========================================
 
-eliminar(item: any): void {
+  toggleEstado(item: any): void {
 
-  this.registroEliminar = item;
+    const nuevoEstado = !item.activo;
+    const accion = nuevoEstado ? 'activar' : 'desactivar';
 
-  this.mostrarEliminar = true;
+    if (!nuevoEstado) {
+      const confirmado = window.confirm(
+        '¿Está seguro de desactivar esta asignación? El activo dejará de aparecer asignado.'
+      );
+      if (!confirmado) return;
+    }
 
-}
-
-confirmarEliminar(): void {
-
-  if (!this.registroEliminar) {
-
-    return;
-
+    this.activoOperadorService
+      .cambiarEstado(item.id, nuevoEstado)
+      .pipe(
+        finalize(() => {
+          this.cargando = false;
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.cargarDatos();
+          const msg = nuevoEstado
+            ? 'Asignación activada correctamente.'
+            : 'Asignación desactivada correctamente.';
+          this.mostrarMensaje(msg);
+          this.toastService.success(msg);
+        },
+        error: (err) => {
+          console.error(err);
+          this.toastService.error(
+            err.error?.message ?? `No fue posible ${accion} la asignación.`
+          );
+        }
+      });
   }
 
-  this.eliminando = true;
+  eliminar(item: any): void {
+    const confirmado = window.confirm(
+      '¿Está seguro de eliminar esta asignación? Esta acción no se puede deshacer.'
+    );
+    if (!confirmado) return;
 
-  this.activoOperadorService
+    this.eliminando = true;
 
-    .eliminar(
+    this.activoOperadorService
+      .eliminar(item.id)
+      .pipe(
+        finalize(() => {
+          this.eliminando = false;
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.cargarDatos();
+          this.mostrarMensaje('Asignación eliminada correctamente.');
+          this.toastService.success('Asignación eliminada correctamente.');
+        },
+        error: (err) => {
+          console.error(err);
+          this.toastService.error(
+            err.error?.message ?? 'No fue posible eliminar la asignación.'
+          );
+        }
+      });
+  }
 
-      this.registroEliminar.id
-
-    )
-
-    .pipe(
-
-      finalize(() => {
-
-        this.eliminando = false;
-
-      })
-
-    )
-
-    .subscribe({
-
-      next: () => {
-
-        this.mostrarEliminar = false;
-
-        this.registroEliminar = null;
-
-        this.cargarDatos();
-
-        this.mostrarMensaje(
-
-          'Asignación eliminada correctamente.'
-
-        );
-
-      },
-
-      error: (err) => {
-
-        console.error(err);
-
-        alert(
-
-          err.error?.message ??
-
-          'No fue posible eliminar.'
-
-        );
-
-      }
-
-    });
-
-}
+  confirmarEliminar(): void {
+    if (!this.registroEliminar) return;
+    this.eliminar(this.registroEliminar);
+    this.mostrarEliminar = false;
+    this.registroEliminar = null;
+  }
 
 cerrarModal(): void {
 

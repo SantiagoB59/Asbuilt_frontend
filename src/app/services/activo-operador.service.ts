@@ -99,4 +99,20 @@ export class ActivoOperadorService {
 
   }
 
+  // ─────────────────────────────────────────────
+  // 🔁 ACTIVAR / DESACTIVAR ASIGNACIÓN
+  // ─────────────────────────────────────────────
+
+  cambiarEstado(
+    id: number,
+    activo: boolean
+  ): Observable<any> {
+
+    return this.http.put<any>(
+      `${this.base}/${id}/estado`,
+      { activo }
+    );
+
+  }
+
 }

@@ -82,8 +82,11 @@
 
                         </div>
 
-                        <span class="status-badge status-active">
-                            Activo
+                        <span
+                            class="status-badge"
+                            [class.status-active]="item.activo"
+                            [class.status-inactive]="!item.activo">
+                            {{ item.activo ? 'Activa' : 'Inactiva' }}
                         </span>
 
                     </div>
@@ -209,6 +212,18 @@
 
                             <i class="fas fa-edit"></i>
                             <span>Editar</span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            [class.action-deactivate]="item.activo"
+                            [class.action-activate]="!item.activo"
+                            (click)="toggleEstado(item)">
+
+                            <i class="fas" [ngClass]="item.activo ? 'fa-toggle-on' : 'fa-toggle-off'"></i>
+                            <span>{{ item.activo ? 'Desactivar' : 'Activar' }}</span>
 
                         </button>
 

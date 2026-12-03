@@ -108,7 +108,7 @@
           </option>
         </select>
         <small *ngIf="activos.length === 0">
-          No hay activos asignados a su usuario.
+          {{ esAdmin ? 'No hay vehículos o maquinarias activos disponibles.' : 'No hay activos asignados a su usuario.' }}
         </small>
       </div>
 

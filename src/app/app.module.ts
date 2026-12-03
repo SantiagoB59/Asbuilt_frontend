@@ -13,12 +13,14 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
+import { ToastContainerComponent } from './shared/toast/toast-container.component';
 
 registerLocaleData(localeEs);
 
 @NgModule({
   declarations: [
     AppComponent,
+    ToastContainerComponent,
   ],
   imports: [
     BrowserModule,

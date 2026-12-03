@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 
 import { AuthService } from '../../services/auth.service';
+import { ToastService } from '../../shared/toast/toast.service';
 import {
   TanqueoService,
   Tanqueo,
@@ -98,7 +99,8 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
   constructor(
     private tanqueoService: TanqueoService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastService: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -363,6 +365,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
         this.cargando = false;
         this.mensaje =
           'Tanqueo registrado correctamente.';
+        this.toastService.success('Tanqueo registrado correctamente.');
 
         this.limpiarFormulario();
         this.cargarTanqueos();
@@ -374,6 +377,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
         this.error =
           err?.error?.error ||
           'No fue posible registrar el tanqueo.';
+        this.toastService.error(this.error);
       }
     });
   }
@@ -560,6 +564,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
         next: () => {
           this.mensaje =
             'Tanqueo validado correctamente.';
+          this.toastService.success('Tanqueo validado correctamente.');
           this.cargarTanqueos();
           this.cargarMetricas();
         },
@@ -567,6 +572,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
           this.error =
             err?.error?.error ||
             'No fue posible validar el tanqueo.';
+          this.toastService.error(this.error);
         }
       });
   }
@@ -581,6 +587,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           this.mensaje = 'Tanqueo rechazado.';
+          this.toastService.success('Tanqueo rechazado.');
           this.cargarTanqueos();
           this.cargarMetricas();
         },
@@ -588,6 +595,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
           this.error =
             err?.error?.error ||
             'No fue posible rechazar el tanqueo.';
+          this.toastService.error(this.error);
         }
       });
   }
