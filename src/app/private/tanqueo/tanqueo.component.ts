@@ -471,11 +471,19 @@ export class TanqueoComponent implements OnInit, OnDestroy {
         video.play().catch(() => { });
       }, 100);
 
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error accediendo a cámara:', err);
       this.mostrarCamara = false;
-      this.error =
-        'No fue posible acceder a la cámara. Verifique los permisos o seleccione una imagen.';
+
+      const nombreError = err?.name || '';
+      if (nombreError === 'NotAllowedError' || nombreError === 'PermissionDeniedError') {
+        this.error = 'Permiso de cámara denegado. Habilite el permiso de cámara en la configuración del navegador/dispositivo e intente nuevamente.';
+      } else if (nombreError === 'NotFoundError' || nombreError === 'DevicesNotFoundError') {
+        this.error = 'No se encontró una cámara disponible en este dispositivo.';
+      } else {
+        this.error = 'No fue posible acceder a la cámara. Verifique los permisos o seleccione una imagen.';
+      }
+      this.toastService.error(this.error);
     }
   }
 

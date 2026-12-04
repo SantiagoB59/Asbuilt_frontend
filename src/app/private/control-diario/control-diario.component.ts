@@ -631,7 +631,7 @@ export class ControlDiarioComponent implements OnInit {
 
       }, 100);
 
-    } catch (error) {
+    } catch (error: any) {
 
       console.error(
         'Error accediendo a la cámara:',
@@ -640,8 +640,14 @@ export class ControlDiarioComponent implements OnInit {
 
       this.mostrarCamara = false;
 
-      this.error =
-        'No fue posible acceder a la cámara. Verifique los permisos del navegador.';
+      const nombreError = error?.name || '';
+      if (nombreError === 'NotAllowedError' || nombreError === 'PermissionDeniedError') {
+        this.error = 'Permiso de cámara denegado. Habilite el permiso de cámara en la configuración del navegador/dispositivo e intente nuevamente.';
+      } else if (nombreError === 'NotFoundError' || nombreError === 'DevicesNotFoundError') {
+        this.error = 'No se encontró una cámara disponible en este dispositivo.';
+      } else {
+        this.error = 'No fue posible acceder a la cámara. Verifique los permisos del navegador.';
+      }
     }
   }
 

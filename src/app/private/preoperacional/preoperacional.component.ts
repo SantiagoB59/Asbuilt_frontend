@@ -1183,7 +1183,7 @@ export class PreoperacionalComponent implements OnInit {
             console.error(error);
 
             alert(
-                'No fue posible abrir la cámara o obtener la ubicación.'
+                'No fue posible abrir la cámara o obtener la ubicación. Verifique permisos de cámara/ubicación en el navegador/dispositivo.'
             );
 
         }
@@ -1604,7 +1604,7 @@ export class PreoperacionalComponent implements OnInit {
             console.error("ERROR CAMARA:", err);
 
             alert(
-                "No fue posible abrir la cámara.\n\n" +
+                "No fue posible abrir la cámara. Si el permiso fue denegado, habilítelo en la configuración del navegador/dispositivo.\n\n" +
                 err.message
             );
 
