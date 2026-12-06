@@ -178,4 +178,55 @@ getVehiculosVerificacionKm(): Observable<any[]> {
 }
 
 
+
+  // =========================
+  // HISTORIAL / ANOMALÍAS DE KILOMETRAJE
+  // =========================
+  listarVerificacionesKm(filters?: {
+    vehiculo_id?: number | string;
+    placa?: string;
+    estado?: string;
+    desde?: string;
+    hasta?: string;
+  }): Observable<any[]> {
+    let params = new HttpParams();
+
+    if (filters?.vehiculo_id) {
+      params = params.set('vehiculo_id', String(filters.vehiculo_id));
+    }
+    if (filters?.placa) {
+      params = params.set('placa', filters.placa);
+    }
+    if (filters?.estado) {
+      params = params.set('estado', filters.estado);
+    }
+    if (filters?.desde) {
+      params = params.set('desde', filters.desde);
+    }
+    if (filters?.hasta) {
+      params = params.set('hasta', filters.hasta);
+    }
+
+    return this.http.get<any[]>(`${this.base}/verificaciones-km`, { params });
+  }
+
+  aprobarVerificacionKm(id: number): Observable<any> {
+    return this.http.post(`${this.base}/verificaciones-km/${id}/aprobar`, {});
+  }
+
+  anularVerificacionKm(id: number, motivo: string): Observable<any> {
+    return this.http.post(`${this.base}/verificaciones-km/${id}/anular`, { motivo });
+  }
+
+  corregirVerificacionKm(id: number, km_nuevo: number, motivo: string): Observable<any> {
+    return this.http.post(`${this.base}/verificaciones-km/${id}/corregir`, {
+      km_nuevo,
+      motivo
+    });
+  }
+
+  restaurarVerificacionKm(id: number): Observable<any> {
+    return this.http.post(`${this.base}/verificaciones-km/${id}/restaurar`, {});
+  }
+
 }

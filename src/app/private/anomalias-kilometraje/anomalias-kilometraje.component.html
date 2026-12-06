@@ -1,0 +1,383 @@
+<div class="anomalias-page">
+
+  <!-- ========================================================= -->
+  <!-- HEADER -->
+  <!-- ========================================================= -->
+
+  <header class="page-header">
+
+    <div class="header-text">
+
+      <span class="eyebrow">
+        CONTROL DE LECTURAS
+      </span>
+
+      <h1>
+        Anomalías de lecturas
+      </h1>
+
+      <p>
+        Solo aparecen las lecturas consideradas atípicas. Una lectura normal se
+        aplica automáticamente y no requiere revisión. Si una lectura es muy
+        descabellada, puedes aprobarla, corregirla o anularla.
+      </p>
+
+    </div>
+
+    <div class="header-badge">
+      <span class="header-badge-icon">
+        <i class="fas fa-triangle-exclamation"></i>
+      </span>
+
+      <span>
+        Revisión administrativa
+      </span>
+    </div>
+
+  </header>
+
+
+  <!-- ========================================================= -->
+  <!-- PESTAÑAS -->
+  <!-- ========================================================= -->
+
+  <div class="tabs-shell" role="tablist" aria-label="Tipo de lectura">
+
+    <button
+      type="button"
+      class="tab-button"
+      role="tab"
+      [attr.aria-selected]="tipoActivo === 'VEHICULO'"
+      [class.tab-active]="tipoActivo === 'VEHICULO'"
+      (click)="cambiarTab('VEHICULO')"
+    >
+
+      <span class="tab-icon">
+        <i class="fas fa-truck"></i>
+      </span>
+
+      <span class="tab-text">
+        Kilometraje
+        <small>Vehículos</small>
+      </span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="tab-button"
+      role="tab"
+      [attr.aria-selected]="tipoActivo === 'MAQUINARIA'"
+      [class.tab-active]="tipoActivo === 'MAQUINARIA'"
+      (click)="cambiarTab('MAQUINARIA')"
+    >
+
+      <span class="tab-icon">
+        <i class="fas fa-tractor"></i>
+      </span>
+
+      <span class="tab-text">
+        Horómetro
+        <small>Maquinaria</small>
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- FILTROS -->
+  <!-- ========================================================= -->
+
+  <section class="filter-card">
+
+    <div class="filter-grid">
+
+      <div class="field">
+        <label>
+          {{ tipoActivo === 'VEHICULO' ? 'Placa' : 'Código' }}
+        </label>
+
+        <input
+          type="text"
+          [(ngModel)]="filtros.texto"
+          [placeholder]="tipoActivo === 'VEHICULO' ? 'Buscar placa' : 'Buscar código'"
+        >
+      </div>
+
+      <div class="field">
+        <label>Estado</label>
+
+        <select [(ngModel)]="filtros.estado">
+          <option value="ANOMALO">Anómalas</option>
+          <option value="PENDIENTE">Pendientes de aplicar</option>
+          <option value="VALIDO">Válidas</option>
+          <option value="ANULADO">Anuladas</option>
+          <option value="TODOS">Todas</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Desde</label>
+
+        <input type="date" [(ngModel)]="filtros.desde">
+      </div>
+
+      <div class="field">
+        <label>Hasta</label>
+
+        <input type="date" [(ngModel)]="filtros.hasta">
+      </div>
+
+      <div class="filter-actions">
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="cargar()"
+        >
+          <i class="fas fa-search"></i>
+          Buscar
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="limpiar()"
+        >
+          Limpiar
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================= -->
+  <!-- MENSAJES -->
+  <!-- ========================================================= -->
+
+  <div class="message error" *ngIf="error">
+    <span>
+      <i class="fas fa-circle-exclamation"></i>
+    </span>
+
+    {{ error }}
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- CARGANDO -->
+  <!-- ========================================================= -->
+
+  <div class="loading-state" *ngIf="cargando">
+    <span class="loading-spinner"></span>
+    <span>Cargando lecturas...</span>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- TABLA -->
+  <!-- ========================================================= -->
+
+  <section class="table-card" *ngIf="!cargando">
+
+    <div class="card-header table-header">
+
+      <div>
+        <span class="section-label">
+          HISTORIAL DE LECTURAS
+        </span>
+
+        <h2>
+          {{ tipoActivo === 'VEHICULO' ? 'Kilometraje de vehículos' : 'Horómetro de maquinaria' }}
+        </h2>
+
+        <p>
+          Registros atípicos y movimientos que requieren seguimiento.
+        </p>
+      </div>
+
+      <span class="record-count">
+        {{ registros.length }} registros
+      </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table *ngIf="registros.length > 0">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Activo</th>
+            <th>Usuario</th>
+            <th>Anterior</th>
+            <th>Registrado</th>
+            <th>Diferencia</th>
+            <th>Estado</th>
+            <th>Motivo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let registro of registros">
+
+            <td class="id-cell">
+              #{{ registro.id }}
+            </td>
+
+            <td class="date-cell">
+              {{ fechaRegistro(registro) | date:'yyyy-MM-dd HH:mm' }}
+            </td>
+
+            <td class="asset-cell">
+              <strong>{{ nombreActivo(registro) }}</strong>
+              <small>{{ subtituloActivo(registro) }}</small>
+            </td>
+
+            <td>
+              {{ registro.usuario || '-' }}
+            </td>
+
+            <td>
+              {{ valorAnterior(registro) ?? '-' }} {{ unidad() }}
+            </td>
+
+            <td class="value-cell">
+              {{ valorNuevo(registro) }} {{ unidad() }}
+            </td>
+
+            <td>
+              <span
+                class="delta-value"
+                [class.delta-negative]="(registro.delta || 0) < 0"
+              >
+                {{ signoDiferencia(registro.delta) }}
+              </span>
+            </td>
+
+            <td>
+              <span [ngClass]="claseEstado(registro)">
+                {{ textoEstado(registro) }}
+              </span>
+
+              <div *ngIf="registro.corregido" class="corrected-note">
+                Corregida
+              </div>
+            </td>
+
+            <td class="reason-cell">
+              <div *ngIf="registro.motivo_anomalia">
+                <span class="reason-label anomaly">Anomalía:</span>
+                {{ registro.motivo_anomalia }}
+              </div>
+
+              <div *ngIf="registro.motivo_anulacion">
+                <span class="reason-label annulled">Anulación:</span>
+                {{ registro.motivo_anulacion }}
+              </div>
+
+              <div *ngIf="registro.motivo_correccion">
+                <span class="reason-label corrected">Corrección:</span>
+                {{ registro.motivo_correccion }}
+              </div>
+
+              <span
+                *ngIf="!registro.motivo_anomalia && !registro.motivo_anulacion && !registro.motivo_correccion"
+                class="reason-empty"
+              >
+                -
+              </span>
+            </td>
+
+            <td class="actions-cell">
+
+              <ng-container *ngIf="!registro.anulado">
+
+                <button
+                  *ngIf="esAnomalia(registro)"
+                  type="button"
+                  class="btn-action btn-approve"
+                  (click)="aprobar(registro)"
+                >
+                  <i class="fas fa-check"></i>
+                  Aprobar
+                </button>
+
+                <button
+                  *ngIf="esAnomalia(registro)"
+                  type="button"
+                  class="btn-action btn-correct"
+                  (click)="corregir(registro)"
+                >
+                  <i class="fas fa-pen"></i>
+                  Corregir
+                </button>
+
+                <button
+                  *ngIf="esAnomalia(registro)"
+                  type="button"
+                  class="btn-action btn-annul"
+                  (click)="anular(registro)"
+                >
+                  <i class="fas fa-ban"></i>
+                  Anular
+                </button>
+
+              </ng-container>
+
+              <button
+                *ngIf="registro.anulado"
+                type="button"
+                class="btn-action btn-restore"
+                (click)="restaurar(registro)"
+              >
+                <i class="fas fa-rotate-left"></i>
+                Restaurar
+              </button>
+
+              <span
+                *ngIf="!registro.anulado && !esAnomalia(registro)"
+                class="no-action"
+              >
+                Sin acción
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+
+      <div class="empty-state" *ngIf="registros.length === 0">
+
+        <span class="empty-icon">
+          <i class="fas fa-inbox"></i>
+        </span>
+
+        <h3>
+          No hay lecturas atípicas
+        </h3>
+
+        <p>
+          No se encontraron registros para los filtros seleccionados.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

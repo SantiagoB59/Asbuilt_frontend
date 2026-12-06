@@ -27,6 +27,7 @@ import { AnaliticaComponent } from './analitica/analitica.component';
 import { ControlDiarioComponent } from './control-diario/control-diario.component';
 import { ControlDiarioAdminComponent } from './control-diario-admin/control-diario-admin.component';
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
+import { AnomaliasKilometrajeComponent } from './anomalias-kilometraje/anomalias-kilometraje.component';
 
 const routes: Routes = [
   {
@@ -60,7 +61,8 @@ const routes: Routes = [
       {path: 'control-diario', component: ControlDiarioComponent},
       {path: 'control-diario-admin',component: ControlDiarioAdminComponent},
       {path: 'tanqueo', component: TanqueoComponent},
-      {path: 'tanqueo-admin', component: TanqueoComponent}
+      {path: 'tanqueo-admin', component: TanqueoComponent},
+      { path: 'anomalias-kilometraje', component: AnomaliasKilometrajeComponent }
     ]
   }
 ];

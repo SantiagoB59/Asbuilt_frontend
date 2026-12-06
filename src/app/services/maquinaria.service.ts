@@ -72,4 +72,56 @@ export class MaquinariaService {
   actualizarHoras(id: number, horas: number) {
     return this.http.patch(`${this.base}/${id}/horas`, { horas });
   }
+
+  // =========================
+  // ANOMALÍAS DE HORÓMETRO
+  // =========================
+  listarHorasAnomalias(filters?: {
+    maquinaria_id?: number;
+    codigo?: string;
+    estado?: string;
+    desde?: string;
+    hasta?: string;
+  }): Observable<any[]> {
+    let params = new HttpParams();
+
+    if (filters?.maquinaria_id) {
+      params = params.set('maquinaria_id', String(filters.maquinaria_id));
+    }
+    if (filters?.codigo) {
+      params = params.set('codigo', filters.codigo);
+    }
+    if (filters?.estado) {
+      params = params.set('estado', filters.estado);
+    }
+    if (filters?.desde) {
+      params = params.set('desde', filters.desde);
+    }
+    if (filters?.hasta) {
+      params = params.set('hasta', filters.hasta);
+    }
+
+    return this.http.get<any[]>(`${this.base}/horas-anomalias`, { params });
+  }
+
+  aprobarHorasAnomalia(id: number): Observable<any> {
+    return this.http.post(`${this.base}/horas-anomalias/${id}/aprobar`, {});
+  }
+
+  corregirHorasAnomalia(id: number, horas: number, motivo: string): Observable<any> {
+    return this.http.post(`${this.base}/horas-anomalias/${id}/corregir`, {
+      horas,
+      motivo
+    });
+  }
+
+  anularHorasAnomalia(id: number, motivo: string): Observable<any> {
+    return this.http.post(`${this.base}/horas-anomalias/${id}/anular`, {
+      motivo
+    });
+  }
+
+  restaurarHorasAnomalia(id: number): Observable<any> {
+    return this.http.post(`${this.base}/horas-anomalias/${id}/restaurar`, {});
+  }
 }

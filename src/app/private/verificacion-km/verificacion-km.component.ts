@@ -71,16 +71,40 @@ export class VerificacionKmComponent implements OnInit {
       return;
     }
 
+    const kmActual = Number(v.km_estimado ?? v.km_actual ?? 0);
+    const kmNuevo = Number(v.nuevoKm);
+
+    const confirmado = confirm(
+      `Vas a actualizar el kilometraje de ${v.placa}:\n\n` +
+      `Actual: ${kmActual.toLocaleString()} km\n` +
+      `Nuevo: ${kmNuevo.toLocaleString()} km\n\n` +
+      'Si el valor es normal se aplicará de inmediato. Si es muy atípico, ' +
+      'quedará marcado en Anomalías de lecturas para revisión.\n\n' +
+      '¿Confirmas el cambio?'
+    );
+
+    if (!confirmado) {
+      return;
+    }
+
     this.vehiculoService
-      .actualizarKm(v.placa, Number(v.nuevoKm))
+      .actualizarKm(v.placa, kmNuevo)
       .subscribe({
 
-        next: () => {
+        next: (resp: any) => {
 
-          this.mostrarMensaje(
-            'Kilometraje actualizado correctamente.',
-            'success'
-          );
+          if (resp?.anomalia) {
+            this.mostrarMensaje(
+              'Kilometraje actualizado. La lectura fue marcada como atípica; ' +
+              'puedes revisarla en Anomalías de lecturas.',
+              'warning'
+            );
+          } else {
+            this.mostrarMensaje(
+              'Kilometraje actualizado correctamente.',
+              'success'
+            );
+          }
 
           this.cargarVehiculos();
 

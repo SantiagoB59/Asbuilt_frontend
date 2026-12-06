@@ -180,8 +180,4 @@ getPlanPorMaquinaria(id: number): Observable<any[]> {
 
 }
 
-
-
-
-
 }

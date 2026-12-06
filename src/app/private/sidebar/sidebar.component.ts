@@ -347,6 +347,13 @@ setActiveByUrl(url: string) {
           icon: 'fas fa-gas-pump',
           route: '/dashboard/tanqueo-admin',
           roles: ['admin', 'supervisor']
+        },
+        {
+          key: 'anomalias-kilometraje',
+          label: 'Anomalías lecturas',
+          icon: 'fas fa-tachometer-alt',
+          route: '/dashboard/anomalias-kilometraje',
+          roles: ['admin']
         }
       ]
     },
@@ -419,6 +426,8 @@ setActiveByUrl(url: string) {
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
       case 'tanqueo':
       case 'tanqueo-admin':
+        return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
+      case 'anomalias-kilometraje':
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
 
       default:
