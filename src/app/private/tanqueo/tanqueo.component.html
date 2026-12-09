@@ -74,13 +74,37 @@
   <!-- FORMULARIO (OPERADORES Y ROLES ADMINISTRATIVOS)       -->
   <!-- ===================================================== -->
 
-  <section class="card form-card">
+  <section class="card form-card" #formCard>
 
     <div class="card-header">
       <div>
-        <h2>Nuevo tanqueo</h2>
-        <p>Complete los datos y adjunte la foto o factura.</p>
+        <h2>
+          {{ esEdicion ? 'Editar tanqueo' : 'Nuevo tanqueo' }}
+        </h2>
+        <p>
+          {{
+            esEdicion
+              ? 'Actualice los datos del registro seleccionado.'
+              : 'Complete los datos y adjunte la foto o factura.'
+          }}
+        </p>
       </div>
+
+      <div *ngIf="esEdicion" class="edit-badge">
+        <i class="fas fa-pen"></i>
+        Editando #{{ editandoId }}
+      </div>
+    </div>
+
+    <div *ngIf="esEdicion" class="edit-banner">
+      <i class="fas fa-info-circle"></i>
+      <span>
+        Puede conservar el soporte actual
+        <strong *ngIf="archivoActualNombre">
+          ({{ archivoActualNombre }})
+        </strong>
+        o seleccionar uno nuevo.
+      </span>
     </div>
 
     <div class="form-grid">
@@ -193,7 +217,10 @@
 
       <!-- SOPORTE -->
       <div class="field full">
-        <label>Soporte / imagen del tanqueo *</label>
+        <label>
+          Soporte / imagen del tanqueo
+          <span *ngIf="!esEdicion">*</span>
+        </label>
 
         <div class="evidence-actions">
 
@@ -234,6 +261,10 @@
           </button>
         </div>
 
+        <small *ngIf="esEdicion && !archivo">
+          Si no selecciona un archivo, se conserva el soporte actual.
+        </small>
+
       </div>
 
     </div>
@@ -241,10 +272,23 @@
     <div class="card-actions">
       <button
         type="button"
+        class="btn-secondary"
+        *ngIf="esEdicion"
+        [disabled]="cargando"
+        (click)="cancelarEdicion()">
+        Cancelar
+      </button>
+
+      <button
+        type="button"
         class="btn-primary"
         [disabled]="cargando"
         (click)="guardar()">
-        {{ cargando ? 'Guardando...' : 'Registrar tanqueo' }}
+        {{
+          cargando
+            ? 'Guardando...'
+            : (esEdicion ? 'Guardar cambios' : 'Registrar tanqueo')
+        }}
       </button>
     </div>
 
@@ -265,6 +309,29 @@
       <div class="field">
         <label>Hasta</label>
         <input type="date" [(ngModel)]="fechaHasta" />
+      </div>
+
+      <div class="field" *ngIf="esAdmin">
+        <label>Buscar placa / código</label>
+        <input
+          type="text"
+          placeholder="Ej. ABC123"
+          [(ngModel)]="busquedaActivo" />
+      </div>
+
+      <div class="field" *ngIf="esAdmin">
+        <label>Vehículo / maquinaria</label>
+        <select [(ngModel)]="filtroActivo">
+          <option value="">Todos</option>
+
+          <option
+            *ngFor="let activo of activos"
+            [value]="activo.tipo + '-' + activo.id">
+            {{ activo.tipo === 'VEHICULO' ? 'Vehículo' : 'Maquinaria' }}
+            -
+            {{ activo.nombre }}{{ activo.detalle ? ' · ' + activo.detalle : '' }}
+          </option>
+        </select>
       </div>
 
       <div class="field" *ngIf="esAdmin">
@@ -304,7 +371,7 @@
       </div>
 
       <div class="record-count">
-        {{ tanqueos.length }} registros
+        {{ tanqueosFiltrados.length }} registros
       </div>
     </div>
 
@@ -312,11 +379,11 @@
       Cargando información...
     </div>
 
-    <div *ngIf="!cargandoDatos && tanqueos.length === 0" class="empty">
+    <div *ngIf="!cargandoDatos && tanqueosFiltrados.length === 0" class="empty">
       No hay tanqueos registrados con los filtros seleccionados.
     </div>
 
-    <div class="table-responsive" *ngIf="tanqueos.length > 0">
+    <div class="table-responsive" *ngIf="tanqueosFiltrados.length > 0">
       <table>
         <thead>
           <tr>
@@ -328,11 +395,11 @@
             <th>Costo</th>
             <th>Soporte</th>
             <th>Estado</th>
-            <th *ngIf="esAdmin">Acciones</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let tanqueo of tanqueos">
+          <tr *ngFor="let tanqueo of tanqueosFiltrados">
 
             <td>{{ tanqueo.fecha | date:'dd/MM/yyyy' }}</td>
 
@@ -382,22 +449,42 @@
               </span>
             </td>
 
-            <td *ngIf="esAdmin">
+            <td>
               <div class="row-actions">
                 <button
                   type="button"
-                  class="btn-validar"
-                  (click)="validar(tanqueo)">
-                  <i class="fas fa-check"></i>
-                  Validar
+                  class="btn-editar"
+                  *ngIf="puedeEditar(tanqueo)"
+                  (click)="editar(tanqueo)">
+                  <i class="fas fa-pen"></i>
+                  Editar
                 </button>
+
                 <button
                   type="button"
-                  class="btn-rechazar"
-                  (click)="rechazar(tanqueo)">
-                  <i class="fas fa-times"></i>
-                  Rechazar
+                  class="btn-eliminar"
+                  *ngIf="puedeEditar(tanqueo)"
+                  (click)="eliminar(tanqueo)">
+                  <i class="fas fa-trash"></i>
+                  Eliminar
                 </button>
+
+                <ng-container *ngIf="esAdmin">
+                  <button
+                    type="button"
+                    class="btn-validar"
+                    (click)="validar(tanqueo)">
+                    <i class="fas fa-check"></i>
+                    Validar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-rechazar"
+                    (click)="rechazar(tanqueo)">
+                    <i class="fas fa-times"></i>
+                    Rechazar
+                  </button>
+                </ng-container>
               </div>
             </td>
 

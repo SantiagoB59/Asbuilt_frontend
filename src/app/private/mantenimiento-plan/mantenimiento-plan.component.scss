@@ -212,6 +212,100 @@ $radius-sm: 9px;
 
 
 /* ============================================================
+   ACCIONES DE FILA
+============================================================ */
+
+.row-acciones {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  flex-wrap: wrap;
+
+}
+
+.btn-row {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  min-height: 32px;
+
+  padding: 0 10px;
+
+  border-radius: $radius-sm;
+
+  border: 1px solid transparent;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: .7rem;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background .15s ease,
+    border-color .15s ease,
+    color .15s ease;
+
+}
+
+.btn-row--editar {
+
+  color: #1d4ed8;
+
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+
+}
+
+.btn-row--editar:hover {
+
+  background: $blue;
+
+  border-color: $blue;
+
+  color: #ffffff;
+
+}
+
+.btn-row--eliminar {
+
+  color: $red;
+
+  background: #fef2f2;
+
+  border-color: #fecaca;
+
+}
+
+.btn-row--eliminar:hover {
+
+  background: $red;
+
+  border-color: $red;
+
+  color: #ffffff;
+
+}
+
+
+/* ============================================================
    TARJETA DEL EQUIPO
 ============================================================ */
 

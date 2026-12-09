@@ -4,10 +4,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MantenimientoPlanService } from '../../services/mantenimiento-plan.service';
 import { VehiculoService } from '../../services/vehiculo.service';
 import { MaquinariaService } from '../../services/maquinaria.service';
+import { ToastService } from '../../shared/toast/toast.service';
 
 interface PlanVehiculo {
 
   id: number;
+
+  plan_item_id?: number;
 
   vehiculo_id?: number;
   maquinaria_id?: number;
@@ -80,6 +83,12 @@ export class MantenimientoPlanComponent implements OnInit {
 
   showModal = false;
 
+  editandoId: number | null = null;
+
+  get esEdicion(): boolean {
+    return this.editandoId !== null;
+  }
+
   // =========================
   // FORM
   // =========================
@@ -99,7 +108,8 @@ export class MantenimientoPlanComponent implements OnInit {
     private vehiculoService: VehiculoService,
     private maquinariaService: MaquinariaService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toastService: ToastService
   ) {}
 
   // =========================================================
@@ -504,6 +514,8 @@ cargarPlanItems(): void {
 
   abrirModal(): void {
 
+    this.editandoId = null;
+
     this.resetForm();
 
     if (this.tipo === 'maquinaria') {
@@ -522,7 +534,94 @@ cargarPlanItems(): void {
 
     this.showModal = false;
 
+    this.editandoId = null;
+
     this.resetForm();
+  }
+
+  // =========================================================
+  // EDITAR / ELIMINAR PLAN
+  // =========================================================
+
+  editar(plan: PlanVehiculo): void {
+
+    const planItemId = Number(
+      plan.plan_item_id ?? plan.plan_item?.id
+    );
+
+    this.editandoId = plan.id;
+
+    this.plan_item_id = planItemId || 0;
+
+    this.tipo_control = (
+      plan.tipo_control ||
+      (this.tipo === 'maquinaria' ? 'HORAS' : 'KM')
+    ) as 'KM' | 'DIAS' | 'HORAS';
+
+    this.frecuencia_valor = this.tipo === 'maquinaria'
+      ? (plan.frecuencia_horas || 0)
+      : (plan.frecuencia_valor || 0);
+
+    this.alerta_valor = this.tipo === 'maquinaria'
+      ? (plan.alerta_horas || 0)
+      : (plan.alerta_valor || 0);
+
+    this.notas = plan.descripcion || '';
+
+    this.showModal = true;
+  }
+
+  eliminar(plan: PlanVehiculo): void {
+
+    const confirmado = window.confirm(
+      `¿Eliminar el plan "${plan.nombre}" de este ${this.tipo === 'vehiculo' ? 'vehículo' : 'equipo'}?\n\nEl histórico de mantenimientos se conservará.`
+    );
+
+    if (!confirmado) {
+
+      return;
+    }
+
+    const peticion = this.tipo === 'maquinaria'
+      ? this.service.eliminarPlanMaquinaria(plan.id)
+      : this.service.eliminarPlan(plan.id);
+
+    peticion.subscribe({
+
+      next: () => {
+
+        this.toastService.success(
+          'Plan de mantenimiento eliminado.'
+        );
+
+        this.cargarPlanes();
+      },
+
+      error: (err) => {
+
+        console.error(
+          'Error eliminando plan:',
+          err
+        );
+
+        this.toastService.error(
+          err?.error?.error ||
+          'No fue posible eliminar el plan.'
+        );
+      }
+    });
+  }
+
+  private cargarPlanes(): void {
+
+    if (this.tipo === 'maquinaria') {
+
+      this.cargarPlanesMaquinaria();
+
+    } else {
+
+      this.cargarPlanesVehiculo();
+    }
   }
 
   // =========================================================
@@ -633,11 +732,23 @@ cargarPlanItems(): void {
     // Validación básica
     if (!this.plan_item_id) {
 
-      console.warn(
+      this.toastService.warning(
         'Debe seleccionar un mantenimiento.'
       );
 
       return;
+    }
+
+    if (!this.esPlanCorrectivo) {
+
+      if (!this.frecuencia_valor || this.frecuencia_valor <= 0) {
+
+        this.toastService.warning(
+          'Indique cada cuánto debe realizarse el mantenimiento.'
+        );
+
+        return;
+      }
     }
 
     // =======================================================
@@ -670,28 +781,44 @@ cargarPlanItems(): void {
         data
       );
 
-      this.service
-        .crearPlan(
-          this.entityId,
+      const peticion = this.editandoId
+        ? this.service.actualizarPlan(
+          this.editandoId,
           data
         )
-        .subscribe({
+        : this.service.crearPlan(
+          this.entityId,
+          data
+        );
 
-          next: () => {
+      peticion.subscribe({
 
-            this.cerrarModal();
+        next: () => {
 
-            this.cargarPlanesVehiculo();
-          },
+          this.toastService.success(
+            this.esEdicion
+              ? 'Plan actualizado correctamente.'
+              : 'Plan creado correctamente.'
+          );
 
-          error: (err) => {
+          this.cerrarModal();
 
-            console.error(
-              'Error creando plan del vehículo:',
-              err
-            );
-          }
-        });
+          this.cargarPlanesVehiculo();
+        },
+
+        error: (err) => {
+
+          console.error(
+            'Error guardando plan del vehículo:',
+            err
+          );
+
+          this.toastService.error(
+            err?.error?.error ||
+            'No fue posible guardar el plan.'
+          );
+        }
+      });
     }
 
     // =======================================================
@@ -721,28 +848,44 @@ cargarPlanItems(): void {
         data
       );
 
-      this.service
-        .crearPlanMaquinaria(
-          this.entityId,
+      const peticion = this.editandoId
+        ? this.service.actualizarPlanMaquinaria(
+          this.editandoId,
           data
         )
-        .subscribe({
+        : this.service.crearPlanMaquinaria(
+          this.entityId,
+          data
+        );
 
-          next: () => {
+      peticion.subscribe({
 
-            this.cerrarModal();
+        next: () => {
 
-            this.cargarPlanesMaquinaria();
-          },
+          this.toastService.success(
+            this.esEdicion
+              ? 'Plan actualizado correctamente.'
+              : 'Plan creado correctamente.'
+          );
 
-          error: (err) => {
+          this.cerrarModal();
 
-            console.error(
-              'Error creando plan de maquinaria:',
-              err
-            );
-          }
-        });
+          this.cargarPlanesMaquinaria();
+        },
+
+        error: (err) => {
+
+          console.error(
+            'Error guardando plan de maquinaria:',
+            err
+          );
+
+          this.toastService.error(
+            err?.error?.error ||
+            'No fue posible guardar el plan.'
+          );
+        }
+      });
     }
   }
 

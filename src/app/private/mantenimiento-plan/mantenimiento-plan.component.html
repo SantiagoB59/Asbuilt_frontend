@@ -175,6 +175,8 @@
 
             <th>Estado</th>
 
+            <th>Acciones</th>
+
           </tr>
 
         </thead>
@@ -420,6 +422,37 @@
 
             </td>
 
+
+            <!-- ACCIONES -->
+
+            <td>
+
+              <div class="row-acciones">
+
+                <button
+                  type="button"
+                  class="btn-row btn-row--editar"
+                  (click)="editar(p)">
+
+                  <i class="fas fa-pen"></i>
+                  Editar
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-row btn-row--eliminar"
+                  (click)="eliminar(p)">
+
+                  <i class="fas fa-trash"></i>
+                  Eliminar
+
+                </button>
+
+              </div>
+
+            </td>
+
           </tr>
 
         </tbody>
@@ -497,12 +530,16 @@
 
           <i class="fas fa-tools"></i>
 
-          Programar mantenimiento
+          {{ esEdicion ? 'Editar mantenimiento' : 'Programar mantenimiento' }}
 
         </h2>
 
         <p class="modal-subtitle">
-          Configure la programación preventiva del equipo.
+          {{
+            esEdicion
+              ? 'Actualice la programación del plan seleccionado.'
+              : 'Configure la programación preventiva del equipo.'
+          }}
         </p>
 
       </div>
@@ -540,6 +577,7 @@
         <select
           [(ngModel)]="plan_item_id"
           (change)="onPlanItemChange()"
+          [disabled]="esEdicion"
           class="form-input">
 
           <option value="0">
@@ -557,7 +595,11 @@
         </select>
 
         <small class="form-help">
-          Seleccione el mantenimiento que desea programar.
+          {{
+            esEdicion
+              ? 'El mantenimiento del plan no se puede cambiar; puede ajustar frecuencia y alerta.'
+              : 'Seleccione el mantenimiento que desea programar.'
+          }}
         </small>
 
       </div>
@@ -1028,7 +1070,7 @@
 
         <i class="fas fa-save"></i>
 
-        Guardar mantenimiento
+        {{ esEdicion ? 'Guardar cambios' : 'Guardar mantenimiento' }}
 
       </button>
 

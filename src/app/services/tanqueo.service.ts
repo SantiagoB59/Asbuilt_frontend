@@ -220,6 +220,102 @@ export class TanqueoService {
   }
 
   // =========================================================
+  // ACTUALIZAR / ELIMINAR TANQUEO
+  // =========================================================
+
+  actualizarTanqueo(
+    id: number,
+    data: {
+      fecha: string;
+      galones: number;
+      vehiculoId?: number | null;
+      maquinariaId?: number | null;
+      precioGalon?: number | null;
+      tipoCombustible?: string;
+      estacion?: string;
+      numeroFactura?: string;
+      kmActual?: number | null;
+      horometroActual?: number | null;
+      archivo?: File | null;
+      observaciones?: string;
+    }
+  ): Observable<Tanqueo> {
+
+    const formData = new FormData();
+
+    formData.append('fecha', data.fecha);
+    formData.append('galones', String(data.galones));
+
+    if (data.vehiculoId) {
+      formData.append(
+        'vehiculo_id',
+        String(data.vehiculoId)
+      );
+    }
+
+    if (data.maquinariaId) {
+      formData.append(
+        'maquinaria_id',
+        String(data.maquinariaId)
+      );
+    }
+
+    formData.append(
+      'precio_galon',
+      data.precioGalon !== null
+        && data.precioGalon !== undefined
+        ? String(data.precioGalon)
+        : ''
+    );
+
+    formData.append(
+      'tipo_combustible',
+      data.tipoCombustible || 'DIESEL'
+    );
+
+    formData.append('estacion', data.estacion || '');
+    formData.append(
+      'numero_factura',
+      data.numeroFactura || ''
+    );
+    formData.append(
+      'observaciones',
+      data.observaciones || ''
+    );
+
+    formData.append(
+      'km_actual',
+      data.kmActual !== null
+        && data.kmActual !== undefined
+        ? String(data.kmActual)
+        : ''
+    );
+
+    formData.append(
+      'horometro_actual',
+      data.horometroActual !== null
+        && data.horometroActual !== undefined
+        ? String(data.horometroActual)
+        : ''
+    );
+
+    if (data.archivo) {
+      formData.append('archivo', data.archivo);
+    }
+
+    return this.http.put<Tanqueo>(
+      `${this.apiUrl}/${id}`,
+      formData
+    );
+  }
+
+  eliminarTanqueo(id: number): Observable<any> {
+    return this.http.delete<any>(
+      `${this.apiUrl}/${id}`
+    );
+  }
+
+  // =========================================================
   // CONSULTAS OPERADOR
   // =========================================================
 

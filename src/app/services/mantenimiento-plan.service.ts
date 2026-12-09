@@ -38,6 +38,21 @@ export class MantenimientoPlanService {
     );
   }
 
+  actualizarPlan(id: number, data: any): Observable<any> {
+
+    return this.http.put(
+      `${this.api}/api/plan/${id}`,
+      data
+    );
+  }
+
+  eliminarPlan(id: number): Observable<any> {
+
+    return this.http.delete(
+      `${this.api}/api/plan/${id}`
+    );
+  }
+
   // =========================================
   // 🏗️ PLAN MAQUINARIA
   // =========================================
@@ -65,6 +80,24 @@ export class MantenimientoPlanService {
     return this.http.put(
       `${this.api}/api/maquinaria/plan/${id}/completar`,
       {}
+    );
+  }
+
+  actualizarPlanMaquinaria(
+    id: number,
+    data: any
+  ): Observable<any> {
+
+    return this.http.put(
+      `${this.api}/api/maquinaria/plan/${id}`,
+      data
+    );
+  }
+
+  eliminarPlanMaquinaria(id: number): Observable<any> {
+
+    return this.http.delete(
+      `${this.api}/api/maquinaria/plan/${id}`
     );
   }
 

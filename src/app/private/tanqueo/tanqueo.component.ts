@@ -36,6 +36,18 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   // =========================================================
 
   esAdmin = false;
+  usuarioId: number | null = null;
+
+  // =========================================================
+  // EDICIÓN
+  // =========================================================
+
+  editandoId: number | null = null;
+  archivoActualNombre = '';
+
+  get esEdicion(): boolean {
+    return this.editandoId !== null;
+  }
 
   // =========================================================
   // FORMULARIO
@@ -74,6 +86,32 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   fechaDesde = '';
   fechaHasta = '';
   estadoFiltro = '';
+  filtroActivo = '';
+  busquedaActivo = '';
+
+  get tanqueosFiltrados(): Tanqueo[] {
+    const termino = this.busquedaActivo
+      .trim()
+      .toLowerCase();
+
+    if (!termino) {
+      return this.tanqueos;
+    }
+
+    return this.tanqueos.filter((tanqueo) => {
+      const valores = [
+        tanqueo.activo_nombre,
+        tanqueo.tipo_activo,
+        tanqueo.usuario
+      ];
+
+      return valores.some((valor) =>
+        String(valor ?? '')
+          .toLowerCase()
+          .includes(termino)
+      );
+    });
+  }
 
   // =========================================================
   // ESTADOS
@@ -95,6 +133,9 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   @ViewChild('videoCamara')
   videoCamara?: ElementRef<HTMLVideoElement>;
 
+  @ViewChild('formCard')
+  formCard?: ElementRef<HTMLElement>;
+
   private streamCamara: MediaStream | null = null;
 
   constructor(
@@ -115,6 +156,8 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       'administrador',
       'supervisor'
     ].includes(rol);
+
+    this.usuarioId = usuario?.id ?? null;
 
     this.fecha = this.obtenerFechaActual();
 
@@ -244,6 +287,8 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     this.fechaDesde = '';
     this.fechaHasta = '';
     this.estadoFiltro = '';
+    this.filtroActivo = '';
+    this.busquedaActivo = '';
     this.aplicarFiltros();
   }
 
@@ -260,6 +305,19 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
     if (this.estadoFiltro) {
       filtros.estado = this.estadoFiltro;
+    }
+
+    if (this.filtroActivo) {
+      const [tipo, id] = this.filtroActivo.split('-');
+      const activoId = Number(id);
+
+      if (activoId) {
+        if (tipo === 'VEHICULO') {
+          filtros.vehiculo_id = activoId;
+        } else if (tipo === 'MAQUINARIA') {
+          filtros.maquinaria_id = activoId;
+        }
+      }
     }
 
     return filtros;
@@ -324,7 +382,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       return;
     }
 
-    if (!this.archivo) {
+    if (!this.esEdicion && !this.archivo) {
       this.error =
         'Adjunte la imagen o soporte del tanqueo.';
       return;
@@ -339,7 +397,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
     this.cargando = true;
 
-    this.tanqueoService.crearTanqueo({
+    const datos = {
       fecha: this.fecha,
       galones: this.galones,
       vehiculoId: activo.tipo === 'VEHICULO'
@@ -358,25 +416,40 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       horometroActual: activo.unidad === 'HORAS'
         ? this.horometroActual
         : null,
-      archivo: this.archivo,
       observaciones: this.observaciones
-    }).subscribe({
+    };
+
+    const peticion = this.esEdicion
+      ? this.tanqueoService.actualizarTanqueo(
+        this.editandoId as number,
+        { ...datos, archivo: this.archivo }
+      )
+      : this.tanqueoService.crearTanqueo({
+        ...datos,
+        archivo: this.archivo as File
+      });
+
+    peticion.subscribe({
       next: () => {
         this.cargando = false;
-        this.mensaje =
-          'Tanqueo registrado correctamente.';
-        this.toastService.success('Tanqueo registrado correctamente.');
+
+        const texto = this.esEdicion
+          ? 'Tanqueo actualizado correctamente.'
+          : 'Tanqueo registrado correctamente.';
+
+        this.mensaje = texto;
+        this.toastService.success(texto);
 
         this.limpiarFormulario();
         this.cargarTanqueos();
         this.cargarMetricas();
       },
       error: (err) => {
-        console.error('Error registrando tanqueo:', err);
+        console.error('Error guardando tanqueo:', err);
         this.cargando = false;
         this.error =
           err?.error?.error ||
-          'No fue posible registrar el tanqueo.';
+          'No fue posible guardar el tanqueo.';
         this.toastService.error(this.error);
       }
     });
@@ -393,6 +466,9 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     this.kmActual = null;
     this.horometroActual = null;
     this.observaciones = '';
+
+    this.editandoId = null;
+    this.archivoActualNombre = '';
 
     this.eliminarFoto();
   }
@@ -559,6 +635,140 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     }
 
     this.mostrarCamara = false;
+  }
+
+  // =========================================================
+  // EDICIÓN / ELIMINACIÓN
+  // =========================================================
+
+  editar(tanqueo: Tanqueo): void {
+    this.mensaje = '';
+    this.error = '';
+
+    const tipo: 'VEHICULO' | 'MAQUINARIA' =
+      tanqueo.tipo_activo === 'MAQUINARIA'
+        ? 'MAQUINARIA'
+        : 'VEHICULO';
+
+    const activoId = tanqueo.activo_id ?? (
+      tipo === 'MAQUINARIA'
+        ? tanqueo.maquinaria_id
+        : tanqueo.vehiculo_id
+    );
+
+    if (!activoId) {
+      this.error = 'El tanqueo no tiene un activo asociado.';
+      return;
+    }
+
+    const valor = `${tipo}-${activoId}`;
+
+    if (!this.activos.some(
+      item => `${item.tipo}-${item.id}` === valor
+    )) {
+      this.activos = [
+        ...this.activos,
+        {
+          tipo,
+          id: activoId,
+          nombre: tanqueo.activo_nombre ||
+            `${tipo === 'MAQUINARIA' ? 'Maquinaria' : 'Vehículo'} ${activoId}`,
+          detalle: '',
+          lectura: tanqueo.lectura ?? null,
+          unidad: tipo === 'MAQUINARIA' ? 'HORAS' : 'KM'
+        }
+      ];
+    }
+
+    this.editandoId = tanqueo.id;
+    this.archivoActualNombre = tanqueo.archivo_nombre || '';
+
+    this.fecha = (tanqueo.fecha || '').slice(0, 10) ||
+      this.obtenerFechaActual();
+
+    this.activoSeleccionado = valor;
+    this.galones = tanqueo.galones ?? null;
+    this.precioGalon = tanqueo.precio_galon ?? null;
+    this.tipoCombustible = tanqueo.tipo_combustible || 'DIESEL';
+    this.estacion = tanqueo.estacion || '';
+    this.numeroFactura = tanqueo.numero_factura || '';
+    this.observaciones = tanqueo.observaciones || '';
+
+    if (tipo === 'VEHICULO') {
+      this.kmActual =
+        tanqueo.km_actual ?? tanqueo.lectura ?? null;
+      this.horometroActual = null;
+    } else {
+      this.horometroActual =
+        tanqueo.horometro_actual ?? tanqueo.lectura ?? null;
+      this.kmActual = null;
+    }
+
+    this.eliminarFoto();
+
+    setTimeout(() => {
+      this.formCard?.nativeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 50);
+  }
+
+  cancelarEdicion(): void {
+    this.limpiarFormulario();
+    this.mensaje = '';
+    this.error = '';
+  }
+
+  puedeEditar(tanqueo: Tanqueo): boolean {
+    if (this.esAdmin) {
+      return true;
+    }
+
+    return (
+      tanqueo.usuario_id === this.usuarioId &&
+      String(tanqueo.estado || '').toUpperCase() !== 'VALIDADO'
+    );
+  }
+
+  eliminar(tanqueo: Tanqueo): void {
+    const fecha = tanqueo.fecha
+      ? new Date(
+        `${tanqueo.fecha.slice(0, 10)}T00:00:00`
+      ).toLocaleDateString('es-CO')
+      : '';
+
+    const activo = tanqueo.activo_nombre || 'este activo';
+
+    const confirmado = window.confirm(
+      `¿Eliminar el tanqueo del ${fecha} para ${activo}? Esta acción no se puede deshacer.`
+    );
+
+    if (!confirmado) {
+      return;
+    }
+
+    this.tanqueoService
+      .eliminarTanqueo(tanqueo.id)
+      .subscribe({
+        next: () => {
+          this.toastService.success('Tanqueo eliminado correctamente.');
+          this.mensaje = 'Tanqueo eliminado correctamente.';
+
+          if (this.editandoId === tanqueo.id) {
+            this.limpiarFormulario();
+          }
+
+          this.cargarTanqueos();
+          this.cargarMetricas();
+        },
+        error: (err) => {
+          this.error =
+            err?.error?.error ||
+            'No fue posible eliminar el tanqueo.';
+          this.toastService.error(this.error);
+        }
+      });
   }
 
   // =========================================================

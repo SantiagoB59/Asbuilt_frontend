@@ -329,7 +329,9 @@ $radius-sm: 8px;
 .btn-file,
 .btn-evidence,
 .btn-validar,
-.btn-rechazar {
+.btn-rechazar,
+.btn-editar,
+.btn-eliminar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -578,10 +580,64 @@ td small {
 }
 
 .btn-validar,
-.btn-rechazar {
+.btn-rechazar,
+.btn-editar,
+.btn-eliminar {
   min-height: 32px;
   padding: 0 10px;
   font-size: 0.7rem;
+}
+
+.btn-editar {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+
+  &:hover {
+    background: $blue;
+    border-color: $blue;
+    color: #ffffff;
+  }
+}
+
+.btn-eliminar {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: $red;
+
+  &:hover {
+    background: $red;
+    border-color: $red;
+    color: #ffffff;
+  }
+}
+
+.edit-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: $radius-sm;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.edit-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 22px 4px;
+  padding: 11px 14px;
+  border: 1px solid #bfdbfe;
+  border-radius: $radius-sm;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .btn-validar {
