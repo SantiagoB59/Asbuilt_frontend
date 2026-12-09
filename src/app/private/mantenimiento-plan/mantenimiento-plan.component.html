@@ -564,10 +564,44 @@
 
 
       <!-- ================================================= -->
+      <!-- NOTA CORRECTIVO -->
+      <!-- ================================================= -->
+
+      <div
+        class="form-group"
+        *ngIf="esPlanCorrectivo">
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
+
+          <div class="font-bold mb-1">
+
+            <i class="fas fa-circle-exclamation"></i>
+
+            Mantenimiento correctivo
+
+          </div>
+
+          <p class="text-sm">
+
+            Este mantenimiento corresponde a una falla del equipo.
+            No se programa por kilometraje ni por horómetro y no
+            genera alertas por frecuencia; se registra por evento
+            para mantener la trazabilidad.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
       <!-- TIPO DE CONTROL -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div
+        class="form-group"
+        *ngIf="!esPlanCorrectivo">
 
         <label>
           Tipo de control
@@ -644,7 +678,9 @@
       <!-- FRECUENCIA -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div
+        class="form-group"
+        *ngIf="!esPlanCorrectivo">
 
         <label>
           ¿Cada cuánto debe realizarse?
@@ -700,7 +736,9 @@
       <!-- ALERTA -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div
+        class="form-group"
+        *ngIf="!esPlanCorrectivo">
 
         <label>
           ¿Cuándo desea recibir alerta?
@@ -761,7 +799,7 @@
 
       <div
         class="programacion-resumen"
-        *ngIf="frecuencia_valor > 0">
+        *ngIf="frecuencia_valor > 0 && !esPlanCorrectivo">
 
 
         <div class="resumen-header">

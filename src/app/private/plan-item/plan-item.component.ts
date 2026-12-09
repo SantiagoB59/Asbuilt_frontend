@@ -223,15 +223,35 @@ export class PlanItemComponent implements OnInit {
             }
           );
 
-          frecuencia?.setValidators([
-            Validators.required,
-            Validators.min(1)
-          ]);
+          if (this.esCorrectivo()) {
 
-          alerta?.setValidators([
-            Validators.required,
-            Validators.min(0)
-          ]);
+            // Un correctivo no se programa por
+            // kilometraje ni horómetro.
+            frecuencia?.clearValidators();
+
+            alerta?.clearValidators();
+
+            frecuencia?.setValue(null, {
+              emitEvent: false
+            });
+
+            alerta?.setValue(null, {
+              emitEvent: false
+            });
+
+          } else {
+
+            frecuencia?.setValidators([
+              Validators.required,
+              Validators.min(1)
+            ]);
+
+            alerta?.setValidators([
+              Validators.required,
+              Validators.min(0)
+            ]);
+
+          }
 
         } else {
 
@@ -286,6 +306,89 @@ export class PlanItemComponent implements OnInit {
         alerta?.updateValueAndValidity();
 
       });
+
+    // ==========================================
+    // CAMBIO TIPO DE MANTENIMIENTO
+    // ==========================================
+
+    this.form.get('tipo_mantenimiento')?.valueChanges
+      .subscribe(() => {
+
+        this.aplicarReglasFrecuencia();
+
+      });
+
+  }
+
+  // =====================================================
+  // REGLAS DE FRECUENCIA / ALERTA
+  // =====================================================
+
+  esCorrectivo(): boolean {
+
+    return (
+      this.form.get('tipo_mantenimiento')?.value ===
+      'CORRECTIVO'
+    );
+
+  }
+
+  aplicarReglasFrecuencia(): void {
+
+    const frecuencia =
+      this.form.get('frecuencia_valor');
+
+    const alerta =
+      this.form.get('alerta_valor');
+
+    const tipoActivo =
+      this.form.get('tipo_activo')?.value;
+
+    if (this.esCorrectivo()) {
+
+      // =====================================
+      // CORRECTIVO: sin programación
+      // =====================================
+
+      frecuencia?.setValue(null, {
+        emitEvent: false
+      });
+
+      alerta?.setValue(null, {
+        emitEvent: false
+      });
+
+      frecuencia?.clearValidators();
+
+      alerta?.clearValidators();
+
+    } else if (tipoActivo === 'MAQUINARIA') {
+
+      frecuencia?.setValidators([
+        Validators.required,
+        Validators.min(1)
+      ]);
+
+      alerta?.setValidators([
+        Validators.required,
+        Validators.min(0)
+      ]);
+
+    } else {
+
+      frecuencia?.clearValidators();
+
+      alerta?.clearValidators();
+
+    }
+
+    frecuencia?.updateValueAndValidity({
+      emitEvent: false
+    });
+
+    alerta?.updateValueAndValidity({
+      emitEvent: false
+    });
 
   }
 
@@ -574,6 +677,8 @@ export class PlanItemComponent implements OnInit {
 
     this.form.enable();
 
+    this.aplicarReglasFrecuencia();
+
     this.showModal = true;
 
   }
@@ -641,6 +746,8 @@ export class PlanItemComponent implements OnInit {
         true
 
     });
+
+    this.aplicarReglasFrecuencia();
 
     // ==========================================
     // CARGAR ACTIVIDADES
@@ -768,6 +875,8 @@ tipo_maquinaria_id:
 
     });
 
+    this.aplicarReglasFrecuencia();
+
     this.actividades.clear();
 
     if (
@@ -882,6 +991,21 @@ tipo_maquinaria_id:
         payload.tipo_control === 'KM'
           ? payload.alerta_valor
           : null;
+
+    }
+
+    // ==========================================
+    // CORRECTIVO: SIN FRECUENCIA NI ALERTA
+    // ==========================================
+
+    if (
+      payload.tipo_mantenimiento ===
+      'CORRECTIVO'
+    ) {
+
+      payload.frecuencia_valor = null;
+
+      payload.alerta_valor = null;
 
     }
 

@@ -582,7 +582,8 @@
                         <!-- CONTROL -->
                         <!-- ================================= -->
 
-                        <div class="form-field">
+                        <div class="form-field"
+                            *ngIf="form.get('tipo_mantenimiento')?.value !== 'CORRECTIVO'">
 
                             <label>
                                 Tipo control *
@@ -638,9 +639,41 @@
                 <!-- CONFIGURACIÓN VEHÍCULO -->
                 <!-- ========================================= -->
 
+                <!-- ========================================= -->
+                <!-- NOTA CORRECTIVO -->
+                <!-- ========================================= -->
+
+                <div class="form-section" *ngIf="
+                    form.get('tipo_mantenimiento')?.value ===
+                    'CORRECTIVO'
+                ">
+
+                    <div class="form-section-title">
+
+                        <i class="fas fa-circle-exclamation"></i>
+
+                        Mantenimiento correctivo
+
+                    </div>
+
+                    <p class="text-sm text-gray-600">
+
+                        Un mantenimiento correctivo corresponde a una
+                        falla del vehículo o la máquina. No se programa
+                        por kilometraje ni por horómetro y no genera
+                        alertas por frecuencia: se registra por evento
+                        para mantener la trazabilidad.
+
+                    </p>
+
+                </div>
+
+
                 <div class="form-section" *ngIf="
                     form.get('tipo_activo')?.value ===
-                    'VEHICULO'
+                    'VEHICULO' &&
+                    form.get('tipo_mantenimiento')?.value !==
+                    'CORRECTIVO'
                 ">
 
                     <div class="form-section-title">
@@ -723,7 +756,9 @@
 
                 <div class="form-section" *ngIf="
                     form.get('tipo_activo')?.value ===
-                    'MAQUINARIA'
+                    'MAQUINARIA' &&
+                    form.get('tipo_mantenimiento')?.value !==
+                    'CORRECTIVO'
                 ">
 
                     <div class="form-section-title">

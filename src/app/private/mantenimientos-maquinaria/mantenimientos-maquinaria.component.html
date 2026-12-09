@@ -357,7 +357,11 @@
 
             <div class="text-sm text-slate-500">
 
-              {{ p.plan_item?.descripcion }}
+              Tipo: {{ getTipoTexto(p.plan_item?.tipo_mantenimiento || '') }}
+
+              <span *ngIf="p.plan_item?.descripcion">
+                · {{ p.plan_item?.descripcion }}
+              </span>
 
             </div>
 
@@ -370,6 +374,10 @@
           <span>
 
             🔧 {{ planSeleccionado.plan_item?.nombre }}
+
+            <span class="text-sm text-slate-600">
+              · {{ getTipoTexto(planSeleccionado.plan_item?.tipo_mantenimiento || '') }}
+            </span>
 
           </span>
 
@@ -399,15 +407,53 @@
       <!-- ========================= -->
       <div class="form-group">
 
-        <label>Horómetro</label>
+        <label>
+
+          {{ esCorrectivo
+            ? 'Horómetro al momento del mantenimiento'
+            : 'Horómetro'
+          }}
+
+        </label>
 
         <input type="number" [(ngModel)]="nuevo.horas" class="form-input">
 
-        <small class="form-help">
+        <small class="form-help" *ngIf="!esCorrectivo">
 
           Horas registradas al momento del mantenimiento.
 
         </small>
+
+        <small class="form-help" *ngIf="esCorrectivo">
+
+          Registra el horómetro que marcaba la máquina cuando se hizo el mantenimiento. Se usa solo para
+          trazabilidad; no altera el horómetro actual ni reinicia el plan.
+
+        </small>
+
+      </div>
+
+      <!-- ========================= -->
+      <!-- NOTA CORRECTIVO -->
+      <!-- ========================= -->
+      <div class="form-group" *ngIf="esCorrectivo">
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
+
+          <div class="font-bold mb-1">
+
+            🔧 Mantenimiento correctivo
+
+          </div>
+
+          <p class="text-sm">
+
+            Este mantenimiento corresponde a una falla de la máquina. El horómetro se guarda solo para trazabilidad y
+            no altera el horómetro actual ni reinicia el plan.
+
+          </p>
+
+        </div>
 
       </div>
 

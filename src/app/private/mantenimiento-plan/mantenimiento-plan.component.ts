@@ -546,6 +546,24 @@ cargarPlanItems(): void {
   }
 
   // =========================================================
+  // PLAN SELECCIONADO ES CORRECTIVO
+  // =========================================================
+
+  get esPlanCorrectivo(): boolean {
+
+    const plan = this.planItems.find(
+      p => p.id == this.plan_item_id
+    );
+
+    return String(
+      plan?.tipo_mantenimiento || ''
+    )
+      .trim()
+      .toUpperCase() === 'CORRECTIVO';
+
+  }
+
+  // =========================================================
   // CAMBIO PLAN ITEM
   // =========================================================
 
@@ -556,6 +574,19 @@ cargarPlanItems(): void {
     );
 
     if (!plan) {
+
+      this.frecuencia_valor = 0;
+
+      this.alerta_valor = 0;
+
+      return;
+    }
+
+    // =========================
+    // CORRECTIVO: SIN FRECUENCIA
+    // =========================
+
+    if (this.esPlanCorrectivo) {
 
       this.frecuencia_valor = 0;
 
@@ -624,10 +655,14 @@ cargarPlanItems(): void {
           this.tipo_control,
 
         frecuencia_valor:
-          this.frecuencia_valor,
+          this.esPlanCorrectivo
+            ? null
+            : this.frecuencia_valor,
 
         alerta_valor:
-          this.alerta_valor
+          this.esPlanCorrectivo
+            ? null
+            : this.alerta_valor
       };
 
       console.log(
@@ -671,10 +706,14 @@ cargarPlanItems(): void {
           this.plan_item_id,
 
         frecuencia_horas:
-          this.frecuencia_valor,
+          this.esPlanCorrectivo
+            ? null
+            : this.frecuencia_valor,
 
         alerta_horas:
-          this.alerta_valor
+          this.esPlanCorrectivo
+            ? null
+            : this.alerta_valor
       };
 
       console.log(

@@ -6,8 +6,6 @@
 
   <header class="page-header">
     <div class="header-content">
-      <span class="eyebrow">OPERACIÓN · COMBUSTIBLE</span>
-
       <h1>
         Tanqueo y control de combustible
       </h1>
@@ -25,10 +23,12 @@
   <!-- ===================================================== -->
 
   <div *ngIf="mensaje" class="message success">
+    <i class="fas fa-check-circle"></i>
     {{ mensaje }}
   </div>
 
   <div *ngIf="error" class="message error">
+    <i class="fas fa-exclamation-triangle"></i>
     {{ error }}
   </div>
 
@@ -38,20 +38,19 @@
 
   <section class="metrics-section" *ngIf="metricas as m">
 
-    <div class="metric-card">
-      <span class="metric-label">Galones reportados</span>
+    <div class="metric-card metric-card--green">
       <strong>{{ m.resumen.total_galones | number:'1.2-2' }}</strong>
+      <span class="metric-label">Galones reportados</span>
       <small>galones</small>
     </div>
 
-    <div class="metric-card">
-      <span class="metric-label">Costo total</span>
+    <div class="metric-card metric-card--orange">
       <strong>${{ m.resumen.total_costo | number:'1.0-0' }}</strong>
+      <span class="metric-label">Costo total</span>
       <small>según precio registrado</small>
     </div>
 
-    <div class="metric-card">
-      <span class="metric-label">Rendimiento promedio</span>
+    <div class="metric-card metric-card--blue">
       <strong>
         {{
           m.resumen.rendimiento_promedio !== null
@@ -59,12 +58,13 @@
             : '—'
         }}
       </strong>
+      <span class="metric-label">Rendimiento promedio</span>
       <small>km u horas por galón</small>
     </div>
 
     <div class="metric-card">
-      <span class="metric-label">Tanqueos</span>
       <strong>{{ m.resumen.tanqueos }}</strong>
+      <span class="metric-label">Tanqueos</span>
       <small>{{ m.resumen.activos }} activos</small>
     </div>
 
@@ -201,11 +201,13 @@
             type="button"
             class="btn-camera"
             (click)="abrirCamara()">
-            📷 Tomar foto
+            <i class="fas fa-camera"></i>
+            Tomar foto
           </button>
 
           <label class="btn-file">
-            🖼️ Seleccionar imagen
+            <i class="fas fa-image"></i>
+            Seleccionar imagen
             <input
               type="file"
               accept="image/*,application/pdf"
@@ -300,6 +302,10 @@
         </h2>
         <p>Registros reportados con su soporte.</p>
       </div>
+
+      <div class="record-count">
+        {{ tanqueos.length }} registros
+      </div>
     </div>
 
     <div *ngIf="cargandoDatos" class="loading">
@@ -365,7 +371,8 @@
                 type="button"
                 class="btn-evidence"
                 (click)="verSoporte(tanqueo)">
-                Ver imagen
+                <i class="fas fa-image"></i>
+                Ver
               </button>
             </td>
 
@@ -381,12 +388,14 @@
                   type="button"
                   class="btn-validar"
                   (click)="validar(tanqueo)">
+                  <i class="fas fa-check"></i>
                   Validar
                 </button>
                 <button
                   type="button"
                   class="btn-rechazar"
                   (click)="rechazar(tanqueo)">
+                  <i class="fas fa-times"></i>
                   Rechazar
                 </button>
               </div>
@@ -410,6 +419,10 @@
         <p>
           Calculado con la lectura capturada entre tanqueos.
         </p>
+      </div>
+
+      <div class="record-count">
+        {{ metricas?.por_activo?.length || 0 }} activos
       </div>
     </div>
 
@@ -473,7 +486,8 @@
 
       <div class="camera-actions">
         <button type="button" class="btn-primary" (click)="tomarFoto()">
-          📷 Capturar
+          <i class="fas fa-camera"></i>
+          Capturar
         </button>
         <button type="button" class="btn-secondary" (click)="cerrarCamara()">
           Cancelar
