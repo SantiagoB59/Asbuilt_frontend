@@ -285,13 +285,6 @@ export class ActivoOperadorComponent
     const nuevoEstado = !item.activo;
     const accion = nuevoEstado ? 'activar' : 'desactivar';
 
-    if (!nuevoEstado) {
-      const confirmado = window.confirm(
-        '¿Está seguro de desactivar esta asignación? El activo dejará de aparecer asignado.'
-      );
-      if (!confirmado) return;
-    }
-
     this.activoOperadorService
       .cambiarEstado(item.id, nuevoEstado)
       .pipe(
@@ -318,11 +311,6 @@ export class ActivoOperadorComponent
   }
 
   eliminar(item: any): void {
-    const confirmado = window.confirm(
-      '¿Está seguro de eliminar esta asignación? Esta acción no se puede deshacer.'
-    );
-    if (!confirmado) return;
-
     this.eliminando = true;
 
     this.activoOperadorService

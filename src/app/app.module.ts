@@ -14,6 +14,8 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { ToastContainerComponent } from './shared/toast/toast-container.component';
+import { ConfirmationDialogComponent } from './shared/confirmation/confirmation-dialog.component';
+import { ConfirmationInterceptor } from './shared/confirmation/confirmation.interceptor';
 
 registerLocaleData(localeEs);
 
@@ -21,6 +23,7 @@ registerLocaleData(localeEs);
   declarations: [
     AppComponent,
     ToastContainerComponent,
+    ConfirmationDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -32,6 +35,11 @@ registerLocaleData(localeEs);
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ConfirmationInterceptor,
       multi: true
     }
   ],

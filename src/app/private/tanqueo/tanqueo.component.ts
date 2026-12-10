@@ -800,22 +800,6 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   }
 
   eliminar(tanqueo: Tanqueo): void {
-    const fecha = tanqueo.fecha
-      ? new Date(
-        `${tanqueo.fecha.slice(0, 10)}T00:00:00`
-      ).toLocaleDateString('es-CO')
-      : '';
-
-    const activo = tanqueo.activo_nombre || 'este activo';
-
-    const confirmado = window.confirm(
-      `¿Eliminar el tanqueo del ${fecha} para ${activo}? Esta acción no se puede deshacer.`
-    );
-
-    if (!confirmado) {
-      return;
-    }
-
     this.tanqueoService
       .eliminarTanqueo(tanqueo.id)
       .subscribe({

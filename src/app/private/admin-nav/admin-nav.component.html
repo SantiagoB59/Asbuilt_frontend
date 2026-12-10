@@ -1,0 +1,72 @@
+<nav class="admin-nav" *ngIf="esAdmin && menuVisible.length">
+
+  <div class="admin-nav-inner">
+
+    <div class="admin-brand">
+      <i class="fas fa-shield-halved"></i>
+      <span>Administración</span>
+    </div>
+
+    <div class="admin-groups">
+
+      <div
+        class="admin-group"
+        *ngFor="let group of menuVisible"
+        [class.active]="isGroupActive(group)">
+
+        <button
+          type="button"
+          class="admin-group-btn"
+          [class.open]="openMenu === group.key"
+          [attr.aria-expanded]="openMenu === group.key"
+          (click)="toggleGroup(group)">
+
+          <i [class]="group.icon"></i>
+          <span>{{ group.label }}</span>
+          <i
+            class="fas fa-chevron-down admin-chevron"
+            [class.rotated]="openMenu === group.key">
+          </i>
+
+        </button>
+
+        <div
+          class="admin-dropdown"
+          *ngIf="openMenu === group.key">
+
+          <button
+            type="button"
+            class="admin-item"
+            *ngFor="let item of group.children"
+            [class.active]="isItemActive(item)"
+            (click)="navegar(item)">
+
+            <span class="admin-item-icon">
+              <i [class]="item.icon"></i>
+            </span>
+
+            <span class="admin-item-label">
+              {{ item.label }}
+            </span>
+
+            <i
+              class="fas fa-chevron-right admin-item-arrow"
+              *ngIf="isItemActive(item)">
+            </i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="admin-mode">
+      <i class="fas fa-user-shield"></i>
+      <span>Modo administrador</span>
+    </div>
+
+  </div>
+
+</nav>

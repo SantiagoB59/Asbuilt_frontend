@@ -38,6 +38,10 @@ export class ToastService {
   }
 
   error(message: string, duration = 4500): void {
+    if (String(message || '').toLowerCase().includes('operación cancelada')) {
+      return;
+    }
+
     this.show(message, 'error', duration);
   }
 

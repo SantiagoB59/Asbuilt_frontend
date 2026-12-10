@@ -29,8 +29,6 @@ export class ConsorciosComponent implements OnInit, OnDestroy {
   editandoId: number | null = null;
   consorcioEditando: Consorcio | null = null;
 
-  showConfirm = false;
-  consorcioParaEliminar: Consorcio | null = null;
 
   formulario = {
     nombre: '',
@@ -239,29 +237,12 @@ export class ConsorciosComponent implements OnInit, OnDestroy {
     });
   }
 
-  pedirEliminar(consorcio: Consorcio): void {
-    this.consorcioParaEliminar = consorcio;
-    this.showConfirm = true;
-  }
-
-  cancelarEliminar(): void {
-    this.consorcioParaEliminar = null;
-    this.showConfirm = false;
-  }
-
-  confirmarEliminar(): void {
-    const consorcio = this.consorcioParaEliminar;
-
-    if (!consorcio) {
-      return;
-    }
-
+  eliminar(consorcio: Consorcio): void {
     this.consorcioService.eliminar(consorcio.id).subscribe({
       next: () => {
         this.toastService.success(
           'Consorcio desactivado correctamente.'
         );
-        this.cancelarEliminar();
         this.cargar();
       },
       error: (err) => {

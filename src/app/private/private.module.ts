@@ -37,6 +37,7 @@ import { ControlDiarioComponent } from './control-diario/control-diario.componen
 import { ControlDiarioAdminComponent } from './control-diario-admin/control-diario-admin.component';
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
+import { AdminNavComponent } from './admin-nav/admin-nav.component';
 
 @NgModule({
   declarations: [
@@ -68,7 +69,8 @@ import { ConsorciosComponent } from './consorcios/consorcios.component';
     ControlDiarioComponent,
     ControlDiarioAdminComponent,
     TanqueoComponent,
-    ConsorciosComponent
+    ConsorciosComponent,
+    AdminNavComponent
   ],
   imports: [
     CommonModule,

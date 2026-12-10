@@ -289,9 +289,6 @@ export class AlertasComponent implements OnInit {
   // ACCIONES (RESOLVER / IGNORAR)
   // =====================================================
   resolver(id: number): void {
-    const confirmar = confirm('¿Deseas resolver esta alerta?');
-    if (!confirmar) return;
-
     this.alertasService
       .resolver(id)
       .subscribe({
@@ -306,9 +303,6 @@ export class AlertasComponent implements OnInit {
   }
 
   ignorar(id: number): void {
-    const confirmar = confirm('¿Deseas ignorar esta alerta?');
-    if (!confirmar) return;
-
     this.alertasService
       .ignorar(id)
       .subscribe({

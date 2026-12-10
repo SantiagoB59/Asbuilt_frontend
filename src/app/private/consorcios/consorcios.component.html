@@ -227,7 +227,7 @@
                     type="button"
                     class="btn-row btn-row--eliminar"
                     *ngIf="consorcio.activo !== false"
-                    (click)="pedirEliminar(consorcio)">
+                    (click)="eliminar(consorcio)">
                     <i class="fas fa-trash"></i>
                     Desactivar
                   </button>
@@ -451,47 +451,6 @@
         </div>
 
       </form>
-
-    </div>
-
-  </div>
-
-  <!-- ===================================================== -->
-  <!-- CONFIRMAR DESACTIVACIÓN                               -->
-  <!-- ===================================================== -->
-
-  <div *ngIf="showConfirm" class="modal-backdrop">
-
-    <div class="confirm-modal">
-
-      <div class="confirm-icon">
-        <i class="fas fa-exclamation-triangle"></i>
-      </div>
-
-      <h4>
-        ¿Desactivar el consorcio
-        <strong>{{ consorcioParaEliminar?.nombre }}</strong>?
-      </h4>
-
-      <p>
-        Los tanqueos y preoperacionales históricos se conservarán.
-      </p>
-
-      <div class="confirm-actions">
-        <button
-          type="button"
-          class="btn-cancel"
-          (click)="cancelarEliminar()">
-          Cancelar
-        </button>
-
-        <button
-          type="button"
-          class="btn-danger"
-          (click)="confirmarEliminar()">
-          Sí, desactivar
-        </button>
-      </div>
 
     </div>
 

@@ -150,7 +150,6 @@ setActiveByUrl(url: string) {
   );
 
 
-  // ✅ Solo cambia si encontró una ruta válida
   if (match) {
 
     this.activeSection = match.key;
@@ -164,6 +163,10 @@ setActiveByUrl(url: string) {
 
     });
 
+  } else {
+    // Rutas administrativas: la barra superior maneja el estado.
+    this.activeSection = '';
+    this.openMenu = null;
   }
 
 
@@ -180,13 +183,6 @@ setActiveByUrl(url: string) {
       icon: 'fas fa-map-marked-alt',
       route: '/dashboard',
       roles: ['admin', 'supervisor']
-    },
-    {
-          key: 'analitica',
-          label: 'Analítica',
-          icon: 'fas fa-chart-line',
-          route: '/dashboard/analitica',
-          roles: ['admin']
     },
     {
       key: 'operaciones',
@@ -240,49 +236,6 @@ setActiveByUrl(url: string) {
       ]
     },
     {
-      key: 'creacion',
-      label: 'Creación',
-      icon: 'fas fa-plus-circle',
-      roles: ['admin'],
-      children: [
-        {
-          key: 'vehiculos',
-          label: 'Crear Vehículos',
-          icon: 'fas fa-bus',
-          route: '/dashboard/vehiculos',
-          roles: ['admin']
-        },
-        {
-          key: 'maquinaria',
-          label: 'Crear Maquinaria',
-          icon: 'fas fa-cogs',
-          route: '/dashboard/maquinaria',
-          roles: ['admin']
-        },
-        {
-          key: 'plan-items',
-          label: 'Crear Mantenimientos',
-          icon: 'fas fa-list',
-          route: '/dashboard/plan-items',
-          roles: ['admin']
-        },
-        {
-          key: 'usuarios',
-          label: 'Crear Usuarios',
-          icon: 'fas fa-users',
-          route: '/dashboard/usuarios',
-          roles: ['admin']
-        },
-        {
-          key: 'consorcios',
-          label: 'Consorcios',
-          icon: 'fas fa-building',
-          route: '/dashboard/consorcios',
-          roles: ['admin', 'administrador', 'supervisor']
-        }
-      ]
-    },
-    {
       // Flujos que se ejecutan "como operador": se elige un
       // vehículo asignado y se preopera / factura / tanquea.
       key: 'operacionDiaria',
@@ -312,57 +265,6 @@ setActiveByUrl(url: string) {
           roles: ['operador', 'admin', 'administrador', 'supervisor']
         }
       ]
-    },
-    {
-      // Paneles de revisión y configuración: solo administración.
-      key: 'controlAdministrativo',
-      label: 'Control administrativo',
-      icon: 'fas fa-user-cog',
-      roles: ['admin', 'supervisor'],
-      children: [
-        {
-          key: 'panel_preoperacional',
-          label: 'Panel Preoperacional',
-          icon: 'fas fa-user-cog',
-          route: '/dashboard/preoperacional-admin',
-          roles: ['admin']
-        },
-        {
-          key: 'operadores',
-          label: 'Asignar vehículos / operadores',
-          icon: 'fas fa-user-cog',
-          route: '/dashboard/activo-operador',
-          roles: ['admin']
-        },
-        {
-          key: 'reportes-preoperacionales',
-          label: 'Reportes Preoperacionales',
-          icon: 'fas fa-file-alt',
-          route: '/dashboard/reportes-preoperacionales',
-          roles: ['admin']
-        },
-        {
-          key: 'control-diario-admin',
-          label: 'Control del Facturero',
-          icon: 'fas fa-map-marked-alt',
-          route: '/dashboard/control-diario-admin',
-          roles: ['admin']
-        },
-        {
-          key: 'tanqueo-admin',
-          label: 'Control de tanqueos',
-          icon: 'fas fa-gas-pump',
-          route: '/dashboard/tanqueo-admin',
-          roles: ['admin', 'supervisor']
-        }
-      ]
-    },
-    {
-      key: 'reportes',
-      label: 'Reportes',
-      icon: 'fas fa-file-excel',
-      route: '/dashboard/reportes',
-      roles: ['admin', 'supervisor']
     }
   ];
   // =========================
