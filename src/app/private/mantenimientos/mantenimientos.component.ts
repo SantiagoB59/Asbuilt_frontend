@@ -89,8 +89,12 @@ export class MantenimientosComponent implements OnInit {
   // =========================
   // CARGAR LISTADO
   // =========================
+  paginaMantenimientos = 1;
+  pageSizeMantenimientos = 10;
+
   cargarDatos(): void {
 
+    this.paginaMantenimientos = 1;
     this.loading = true;
 
     this.mantenimientoService.listar({

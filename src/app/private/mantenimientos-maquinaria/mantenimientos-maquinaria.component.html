@@ -135,7 +135,7 @@
 
         <tbody>
 
-  <tr *ngFor="let m of mantenimientos" class="table-row">
+  <tr *ngFor="let m of mantenimientos | paginate: paginaMantenimientos:pageSizeMantenimientos" class="table-row">
 
     <!-- MAQUINARIA -->
     <td>
@@ -233,6 +233,14 @@
       </table>
 
     </div>
+
+    <app-pagination
+      [total]="mantenimientos.length"
+      [page]="paginaMantenimientos"
+      [pageSize]="pageSizeMantenimientos"
+      (pageChange)="paginaMantenimientos = $event"
+      (pageSizeChange)="pageSizeMantenimientos = $event; paginaMantenimientos = 1">
+    </app-pagination>
 
   </div>
 

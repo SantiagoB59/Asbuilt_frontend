@@ -22,6 +22,7 @@ export interface Vehiculo {
 
   gps_id?: string;
   estado?: EstadoVehiculo;
+  sistema_activo?: boolean;
   notas?: string;
 
   foto_url?: string;

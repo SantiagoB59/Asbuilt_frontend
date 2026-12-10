@@ -475,7 +475,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let tanqueo of tanqueosFiltrados">
+          <tr *ngFor="let tanqueo of tanqueosFiltrados | paginate: paginaTanqueos:pageSizeTanqueos">
 
             <td>{{ tanqueo.fecha | date:'dd/MM/yyyy' }}</td>
 
@@ -533,36 +533,41 @@
               <div class="row-actions">
                 <button
                   type="button"
-                  class="btn-editar"
+                  class="btn-accion btn-accion--editar"
                   *ngIf="puedeEditar(tanqueo)"
+                  title="Editar tanqueo"
+                  aria-label="Editar tanqueo"
                   (click)="editar(tanqueo)">
                   <i class="fas fa-pen"></i>
-                  Editar
                 </button>
 
                 <button
                   type="button"
-                  class="btn-eliminar"
+                  class="btn-accion btn-accion--eliminar"
                   *ngIf="puedeEditar(tanqueo)"
+                  title="Eliminar tanqueo"
+                  aria-label="Eliminar tanqueo"
                   (click)="eliminar(tanqueo)">
                   <i class="fas fa-trash"></i>
-                  Eliminar
                 </button>
 
                 <ng-container *ngIf="esAdmin">
                   <button
                     type="button"
-                    class="btn-validar"
+                    class="btn-accion btn-accion--validar"
+                    title="Validar tanqueo"
+                    aria-label="Validar tanqueo"
                     (click)="validar(tanqueo)">
                     <i class="fas fa-check"></i>
-                    Validar
                   </button>
+
                   <button
                     type="button"
-                    class="btn-rechazar"
+                    class="btn-accion btn-accion--rechazar"
+                    title="Rechazar tanqueo"
+                    aria-label="Rechazar tanqueo"
                     (click)="rechazar(tanqueo)">
-                    <i class="fas fa-times"></i>
-                    Rechazar
+                    <i class="fas fa-ban"></i>
                   </button>
                 </ng-container>
               </div>
@@ -572,6 +577,15 @@
         </tbody>
       </table>
     </div>
+
+    <app-pagination
+      [total]="tanqueosFiltrados.length"
+      [page]="paginaTanqueos"
+      [pageSize]="pageSizeTanqueos"
+      (pageChange)="paginaTanqueos = $event"
+      (pageSizeChange)="pageSizeTanqueos = $event; paginaTanqueos = 1">
+    </app-pagination>
+
   </section>
 
   <!-- ===================================================== -->

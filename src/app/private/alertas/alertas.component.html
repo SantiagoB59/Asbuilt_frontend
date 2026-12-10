@@ -643,9 +643,11 @@
               <td *ngIf="pestanaActiva === 'VERIFICAR'" class="actions">
 
                 <button *ngIf="alerta.estado === 'ACTIVA'" type="button" class="action-btn action-btn--resolve"
+                  title="Resolver alerta"
+                  aria-label="Resolver alerta"
                   (click)="abrirResolver(alerta)">
 
-                  Resolver
+                  <i class="fas fa-check"></i>
 
                 </button>
 

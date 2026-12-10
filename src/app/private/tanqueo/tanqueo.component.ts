@@ -97,6 +97,9 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   filtroConsorcio: number | null = null;
   busquedaActivo = '';
 
+  paginaTanqueos = 1;
+  pageSizeTanqueos = 10;
+
   get tanqueosFiltrados(): Tanqueo[] {
     const termino = this.busquedaActivo
       .trim()
@@ -308,6 +311,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   }
 
   aplicarFiltros(): void {
+    this.paginaTanqueos = 1;
     this.cargarTanqueos();
     this.cargarMetricas();
   }

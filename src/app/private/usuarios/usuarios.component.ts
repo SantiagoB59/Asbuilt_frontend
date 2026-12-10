@@ -80,8 +80,12 @@ export class UsuariosComponent implements OnInit {
   // CARGAR USUARIOS
   // =====================================================
 
+  paginaUsuarios = 1;
+  pageSizeUsuarios = 10;
+
   cargarDatos(): void {
 
+    this.paginaUsuarios = 1;
     this.cargando = true;
 
     this.usuarioService

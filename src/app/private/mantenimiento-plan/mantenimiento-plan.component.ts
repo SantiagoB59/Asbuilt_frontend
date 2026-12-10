@@ -101,6 +101,10 @@ export class MantenimientoPlanComponent implements OnInit {
 
   alerta_valor = 0;
 
+  lecturaRealizada: number | null = null;
+
+  fechaRealizado = '';
+
   notas = '';
 
   constructor(
@@ -585,6 +589,14 @@ cargarPlanItems(): void {
       ? (plan.alerta_horas || 0)
       : (plan.alerta_valor || 0);
 
+    this.lecturaRealizada = this.tipo === 'maquinaria'
+      ? ((plan as any).ultima_horas ?? null)
+      : ((plan as any).ultimo_km ?? null);
+
+    this.fechaRealizado = (
+      (plan as any).ultima_fecha || ''
+    ).slice(0, 10) || this.fechaHoy();
+
     this.notas = plan.descripcion || '';
 
     this.showModal = true;
@@ -638,6 +650,15 @@ cargarPlanItems(): void {
   // RESET FORM
   // =========================================================
 
+  private fechaHoy(): string {
+    const hoy = new Date();
+    const year = hoy.getFullYear();
+    const month = String(hoy.getMonth() + 1).padStart(2, '0');
+    const day = String(hoy.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
   resetForm(): void {
 
     this.plan_item_id = 0;
@@ -650,6 +671,10 @@ cargarPlanItems(): void {
     this.frecuencia_valor = 0;
 
     this.alerta_valor = 0;
+
+    this.lecturaRealizada = null;
+
+    this.fechaRealizado = '';
 
     this.notas = '';
   }
@@ -700,6 +725,12 @@ cargarPlanItems(): void {
       this.frecuencia_valor = 0;
 
       this.alerta_valor = 0;
+
+      this.lecturaRealizada = this.tipo === 'maquinaria'
+        ? (this.maquinaria?.horometro_actual ?? null)
+        : (this.vehiculo?.km_actual ?? null);
+
+      this.fechaRealizado = this.fechaHoy();
 
       return;
     }
@@ -783,7 +814,17 @@ cargarPlanItems(): void {
         alerta_valor:
           this.esPlanCorrectivo
             ? null
-            : this.alerta_valor
+            : this.alerta_valor,
+
+        kilometraje_realizado:
+          this.esPlanCorrectivo
+            ? this.lecturaRealizada
+            : undefined,
+
+        fecha_realizado:
+          this.esPlanCorrectivo
+            ? this.fechaRealizado
+            : undefined
       };
 
       console.log(
@@ -850,7 +891,17 @@ cargarPlanItems(): void {
         alerta_horas:
           this.esPlanCorrectivo
             ? null
-            : this.alerta_valor
+            : this.alerta_valor,
+
+        horometro_realizado:
+          this.esPlanCorrectivo
+            ? this.lecturaRealizada
+            : undefined,
+
+        fecha_realizado:
+          this.esPlanCorrectivo
+            ? this.fechaRealizado
+            : undefined
       };
 
       console.log(
@@ -959,6 +1010,16 @@ cargarPlanItems(): void {
   // =========================================================
   // BADGES
   // =========================================================
+
+  esCorrectivo(plan: any): boolean {
+    const tipo = String(
+      plan?.tipo_mantenimiento
+      || plan?.plan_item?.tipo_mantenimiento
+      || ''
+    ).trim().toUpperCase();
+
+    return tipo === 'CORRECTIVO' || tipo === 'CR';
+  }
 
   estadoClass(estado: string): string {
 

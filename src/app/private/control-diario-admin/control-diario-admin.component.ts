@@ -49,6 +49,9 @@ export class ControlDiarioAdminComponent implements OnInit {
 
   controlesFiltrados: ControlDiario[] = [];
 
+  paginaControles = 1;
+  pageSizeControles = 10;
+
   activos: FiltroActivo[] = [];
 
   operadores: FiltroOperador[] = [];
@@ -175,6 +178,8 @@ export class ControlDiarioAdminComponent implements OnInit {
 
           this.controlesFiltrados =
             [...this.controles];
+
+          this.paginaControles = 1;
 
           this.construirFiltros();
 

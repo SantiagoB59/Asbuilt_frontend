@@ -615,7 +615,7 @@
 
           <tr
             *ngFor="
-              let control of controles;
+              let control of controles | paginate: paginaControles:pageSizeControles;
               trackBy: trackById
             "
           >
@@ -744,9 +744,11 @@
               <button
                 type="button"
                 class="btn-review"
+                title="Revisar control"
+                aria-label="Revisar control"
                 (click)="abrirDetalle(control)"
               >
-                Revisar
+                <i class="fas fa-eye"></i>
               </button>
 
             </td>
@@ -758,6 +760,14 @@
       </table>
 
     </div>
+
+    <app-pagination
+      [total]="controles.length"
+      [page]="paginaControles"
+      [pageSize]="pageSizeControles"
+      (pageChange)="paginaControles = $event"
+      (pageSizeChange)="pageSizeControles = $event; paginaControles = 1">
+    </app-pagination>
 
   </section>
 

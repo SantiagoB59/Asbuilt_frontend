@@ -38,6 +38,7 @@ import { ControlDiarioAdminComponent } from './control-diario-admin/control-diar
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
 import { AdminNavComponent } from './admin-nav/admin-nav.component';
+import { PaginationModule } from '../shared/pagination/pagination.module';
 
 @NgModule({
   declarations: [
@@ -78,6 +79,7 @@ import { AdminNavComponent } from './admin-nav/admin-nav.component';
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,
+    PaginationModule
   ]
 })
 export class PrivateModule { }

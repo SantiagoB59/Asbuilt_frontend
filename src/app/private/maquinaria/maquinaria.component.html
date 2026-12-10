@@ -140,7 +140,7 @@
             </tr>
 
             <!-- MAQUINARIA -->
-            <tr *ngFor="let m of maquinaria" class="table-row">
+            <tr *ngFor="let m of maquinaria | paginate: paginaMaquinaria:pageSizeMaquinaria" class="table-row">
 
               <!-- ==================================================
                CÓDIGO
@@ -211,6 +211,12 @@
                   {{ m.estado }}
                 </span>
 
+                <span
+                  *ngIf="m.sistema_activo === false"
+                  class="badge badge-congelado">
+                  CONGELADO
+                </span>
+
               </td>
 
 
@@ -234,6 +240,20 @@
                   <i class="fas fa-trash-alt"></i>
                 </button>
 
+                <button
+                  type="button"
+                  class="action-btn"
+                  [ngClass]="m.sistema_activo === false ? 'action-btn--unfreeze' : 'action-btn--freeze'"
+                  [title]="m.sistema_activo === false ? 'Reactivar sistema' : 'Congelar sistema'"
+                  [attr.aria-label]="m.sistema_activo === false ? 'Reactivar sistema' : 'Congelar sistema'"
+                  (click)="alternarSistema(m)">
+
+                  <i
+                    class="fas"
+                    [ngClass]="m.sistema_activo === false ? 'fa-play-circle' : 'fa-snowflake'"></i>
+
+                </button>
+
               </td>
 
             </tr>
@@ -243,6 +263,14 @@
         </table>
 
       </div>
+
+      <app-pagination
+        [total]="maquinaria.length"
+        [page]="paginaMaquinaria"
+        [pageSize]="pageSizeMaquinaria"
+        (pageChange)="paginaMaquinaria = $event"
+        (pageSizeChange)="pageSizeMaquinaria = $event; paginaMaquinaria = 1">
+      </app-pagination>
 
     </div>
   </section>

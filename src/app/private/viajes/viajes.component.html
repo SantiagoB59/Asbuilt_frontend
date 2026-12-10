@@ -118,15 +118,29 @@
           <!-- ACTIONS -->
           <div class="actions">
 
-            <button class="btn-play" *ngIf="v.estado === 'PROGRAMADO'" (click)="iniciar(v.id!)">
+            <button
+              class="btn-play"
+              title="Iniciar viaje"
+              aria-label="Iniciar viaje"
+              *ngIf="v.estado === 'PROGRAMADO'"
+              (click)="iniciar(v.id!)">
               <i class="fas fa-play"></i>
             </button>
 
-            <button class="btn-stop" *ngIf="v.estado === 'EN_RUTA'" (click)="finalizar(v.id!)">
+            <button
+              class="btn-stop"
+              title="Finalizar viaje"
+              aria-label="Finalizar viaje"
+              *ngIf="v.estado === 'EN_RUTA'"
+              (click)="finalizar(v.id!)">
               <i class="fas fa-flag-checkered"></i>
             </button>
 
-            <button class="btn-delete" (click)="eliminar(v.id!)">
+            <button
+              class="btn-delete"
+              title="Eliminar viaje"
+              aria-label="Eliminar viaje"
+              (click)="eliminar(v.id!)">
               <i class="fas fa-trash"></i>
             </button>
 

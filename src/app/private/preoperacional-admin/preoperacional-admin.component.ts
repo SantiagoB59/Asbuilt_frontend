@@ -69,8 +69,12 @@ export class PreoperacionalAdminComponent implements OnInit {
   // =====================================
 
 
+  paginaInspecciones = 1;
+  pageSizeInspecciones = 10;
+
   listar() {
 
+    this.paginaInspecciones = 1;
     this.cargando = true;
     this.error = '';
 

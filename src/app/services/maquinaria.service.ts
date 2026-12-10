@@ -61,6 +61,12 @@ export class MaquinariaService {
     return this.http.delete(`${this.base}/${id}`);
   }
 
+  cambiarSistema(id: number, habilitado: boolean) {
+    return this.http.put(`${this.base}/${id}/sistema`, {
+      habilitado
+    });
+  }
+
   getCamposTipo(tipoId: number): Observable<any[]> {
     return this.http.get<any[]>(
       `${this.base}/tipos-maquinaria/${tipoId}/campos`

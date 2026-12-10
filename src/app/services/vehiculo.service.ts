@@ -124,6 +124,12 @@ export class VehiculoService {
     return this.http.delete(`${this.base}/${placa}`);
   }
 
+  cambiarSistema(placa: string, habilitado: boolean) {
+    return this.http.put(`${this.base}/${placa}/sistema`, {
+      habilitado
+    });
+  }
+
   // =========================
   // TIPOS
   // =========================

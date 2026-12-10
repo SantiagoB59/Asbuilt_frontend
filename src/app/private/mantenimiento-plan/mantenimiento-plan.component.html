@@ -226,11 +226,15 @@
 
             <td>
 
-              <span class="control-badge">
+              <ng-container *ngIf="!esCorrectivo(p); else noAplica">
 
-                {{ p.tipo_control }}
+                <span class="control-badge">
 
-              </span>
+                  {{ p.tipo_control }}
+
+                </span>
+
+              </ng-container>
 
             </td>
 
@@ -239,41 +243,45 @@
 
             <td>
 
-              <ng-container *ngIf="p.tipo_control === 'KM'">
+              <ng-container *ngIf="!esCorrectivo(p); else noAplica">
 
-                <strong>
-                  {{ p.frecuencia_valor | number }}
-                </strong>
+                <ng-container *ngIf="p.tipo_control === 'KM'">
 
-                <span class="unit">
-                  km
-                </span>
+                  <strong>
+                    {{ p.frecuencia_valor | number }}
+                  </strong>
 
-              </ng-container>
+                  <span class="unit">
+                    km
+                  </span>
 
-
-              <ng-container *ngIf="p.tipo_control === 'HORAS'">
-
-                <strong>
-                  {{ p.frecuencia_horas | number }}
-                </strong>
-
-                <span class="unit">
-                  horas
-                </span>
-
-              </ng-container>
+                </ng-container>
 
 
-              <ng-container *ngIf="p.tipo_control === 'DIAS'">
+                <ng-container *ngIf="p.tipo_control === 'HORAS'">
 
-                <strong>
-                  {{ p.frecuencia_valor | number }}
-                </strong>
+                  <strong>
+                    {{ p.frecuencia_horas | number }}
+                  </strong>
 
-                <span class="unit">
-                  días
-                </span>
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="p.tipo_control === 'DIAS'">
+
+                  <strong>
+                    {{ p.frecuencia_valor | number }}
+                  </strong>
+
+                  <span class="unit">
+                    días
+                  </span>
+
+                </ng-container>
 
               </ng-container>
 
@@ -284,39 +292,84 @@
 
             <td>
 
-              <ng-container *ngIf="p.tipo_control === 'KM'">
+              <ng-container *ngIf="esCorrectivo(p); else actualNormal">
 
-                <strong>
-                  {{ p.km_total | number }}
-                </strong>
+                <ng-container *ngIf="tipo === 'maquinaria'">
 
-                <span class="unit">
-                  km
-                </span>
+                  <strong>
+                    {{
+                      p.ultima_horas !== null && p.ultima_horas !== undefined
+                        ? (p.ultima_horas | number:'1.1-1')
+                        : '—'
+                    }}
+                  </strong>
+
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="tipo !== 'maquinaria'">
+
+                  <strong>
+                    {{
+                      p.ultimo_km !== null && p.ultimo_km !== undefined
+                        ? (p.ultimo_km | number:'1.0-0')
+                        : '—'
+                    }}
+                  </strong>
+
+                  <span class="unit">
+                    km
+                  </span>
+
+                </ng-container>
+
+                <small *ngIf="p.ultima_fecha">
+                  Realizado: {{ p.ultima_fecha | date:'dd/MM/yyyy' }}
+                </small>
 
               </ng-container>
 
+              <ng-template #actualNormal>
 
-              <ng-container *ngIf="p.tipo_control === 'HORAS'">
+                <ng-container *ngIf="p.tipo_control === 'KM'">
 
-                <strong>
-                  {{ p.horometro_actual | number }}
-                </strong>
+                  <strong>
+                    {{ p.km_total | number }}
+                  </strong>
 
-                <span class="unit">
-                  horas
-                </span>
+                  <span class="unit">
+                    km
+                  </span>
 
-              </ng-container>
+                </ng-container>
 
 
-              <ng-container *ngIf="p.tipo_control === 'DIAS'">
+                <ng-container *ngIf="p.tipo_control === 'HORAS'">
 
-                <span class="date-value">
-                  {{ p.ultima_fecha || '-' }}
-                </span>
+                  <strong>
+                    {{ p.horometro_actual | number }}
+                  </strong>
 
-              </ng-container>
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="p.tipo_control === 'DIAS'">
+
+                  <span class="date-value">
+                    {{ p.ultima_fecha || '-' }}
+                  </span>
+
+                </ng-container>
+
+              </ng-template>
 
             </td>
 
@@ -325,37 +378,41 @@
 
             <td>
 
-              <ng-container *ngIf="p.tipo_control === 'KM'">
+              <ng-container *ngIf="!esCorrectivo(p); else noAplica">
 
-                <strong>
-                  {{ p.programado | number }}
-                </strong>
+                <ng-container *ngIf="p.tipo_control === 'KM'">
 
-                <span class="unit">
-                  km
-                </span>
+                  <strong>
+                    {{ p.programado | number }}
+                  </strong>
 
-              </ng-container>
+                  <span class="unit">
+                    km
+                  </span>
 
-
-              <ng-container *ngIf="p.tipo_control === 'HORAS'">
-
-                <strong>
-                  {{ p.horas_programadas | number }}
-                </strong>
-
-                <span class="unit">
-                  horas
-                </span>
-
-              </ng-container>
+                </ng-container>
 
 
-              <ng-container *ngIf="p.tipo_control === 'DIAS'">
+                <ng-container *ngIf="p.tipo_control === 'HORAS'">
 
-                <span class="date-value">
-                  {{ p.programado }}
-                </span>
+                  <strong>
+                    {{ p.horas_programadas | number }}
+                  </strong>
+
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="p.tipo_control === 'DIAS'">
+
+                  <span class="date-value">
+                    {{ p.programado }}
+                  </span>
+
+                </ng-container>
 
               </ng-container>
 
@@ -365,43 +422,47 @@
             <!-- RESTANTE -->
 
             <td
-              [class.km-critico]="p.estado === 'PENDIENTE' || p.estado === 'VENCIDO'">
+              [class.km-critico]="!esCorrectivo(p) && (p.estado === 'PENDIENTE' || p.estado === 'VENCIDO')">
 
-              <ng-container *ngIf="p.tipo_control === 'KM'">
+              <ng-container *ngIf="!esCorrectivo(p); else noAplica">
 
-                <strong>
-                  {{ p.restante | number }}
-                </strong>
+                <ng-container *ngIf="p.tipo_control === 'KM'">
 
-                <span class="unit">
-                  km
-                </span>
+                  <strong>
+                    {{ p.restante | number }}
+                  </strong>
 
-              </ng-container>
+                  <span class="unit">
+                    km
+                  </span>
 
-
-              <ng-container *ngIf="p.tipo_control === 'HORAS'">
-
-                <strong>
-                  {{ p.horas_restantes | number }}
-                </strong>
-
-                <span class="unit">
-                  horas
-                </span>
-
-              </ng-container>
+                </ng-container>
 
 
-              <ng-container *ngIf="p.tipo_control === 'DIAS'">
+                <ng-container *ngIf="p.tipo_control === 'HORAS'">
 
-                <strong>
-                  {{ p.restante }}
-                </strong>
+                  <strong>
+                    {{ p.horas_restantes | number }}
+                  </strong>
 
-                <span class="unit">
-                  días
-                </span>
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="p.tipo_control === 'DIAS'">
+
+                  <strong>
+                    {{ p.restante }}
+                  </strong>
+
+                  <span class="unit">
+                    días
+                  </span>
+
+                </ng-container>
 
               </ng-container>
 
@@ -414,9 +475,9 @@
 
               <span
                 class="status-badge"
-                [ngClass]="estadoClass(p.estado)">
+                [ngClass]="esCorrectivo(p) ? 'badge-no-aplica' : estadoClass(p.estado)">
 
-                {{ p.estado }}
+                {{ esCorrectivo(p) ? 'NO APLICA' : p.estado }}
 
               </span>
 
@@ -432,20 +493,22 @@
                 <button
                   type="button"
                   class="btn-row btn-row--editar"
+                  title="Editar plan"
+                  aria-label="Editar plan"
                   (click)="editar(p)">
 
                   <i class="fas fa-pen"></i>
-                  Editar
 
                 </button>
 
                 <button
                   type="button"
                   class="btn-row btn-row--eliminar"
+                  title="Eliminar plan"
+                  aria-label="Eliminar plan"
                   (click)="eliminar(p)">
 
                   <i class="fas fa-trash"></i>
-                  Eliminar
 
                 </button>
 
@@ -458,6 +521,10 @@
         </tbody>
 
       </table>
+
+      <ng-template #noAplica>
+        <span class="no-aplica">No aplica</span>
+      </ng-template>
 
     </div>
 
@@ -633,6 +700,55 @@
           </p>
 
         </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- DATOS DE REALIZACIÓN - CORRECTIVO                 -->
+      <!-- ================================================= -->
+
+      <div
+        class="form-group"
+        *ngIf="esPlanCorrectivo">
+
+        <label>
+          {{
+            tipo === 'maquinaria'
+              ? 'Horómetro al realizarse'
+              : 'Kilometraje al realizarse'
+          }}
+        </label>
+
+        <input
+          type="number"
+          min="0"
+          step="0.1"
+          placeholder="Lectura del activo cuando se realizó"
+          [(ngModel)]="lecturaRealizada"
+          class="form-input" />
+
+        <small class="form-help">
+          Se guarda para trazabilidad del mantenimiento correctivo.
+        </small>
+
+      </div>
+
+
+      <div
+        class="form-group"
+        *ngIf="esPlanCorrectivo">
+
+        <label>Fecha de realización</label>
+
+        <input
+          type="date"
+          [(ngModel)]="fechaRealizado"
+          class="form-input" />
+
+        <small class="form-help">
+          Fecha en la que se realizó el mantenimiento correctivo.
+        </small>
 
       </div>
 

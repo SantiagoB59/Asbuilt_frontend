@@ -1170,3 +1170,112 @@ td small {
 .modal-message {
   margin: 12px 22px 0;
 }
+
+/* =========================================================
+   ACCIONES COMPACTAS DE TANQUEO
+   ========================================================= */
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.btn-accion {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.15s ease,
+    box-shadow 0.16s ease;
+}
+
+.btn-accion i {
+  line-height: 1;
+}
+
+.btn-accion:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+}
+
+.btn-accion:active {
+  transform: translateY(0);
+}
+
+.btn-accion:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-accion--editar {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary-border);
+}
+
+.btn-accion--editar:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-accion--eliminar {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-dark);
+  border-color: var(--color-danger-border);
+}
+
+.btn-accion--eliminar:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.btn-accion--validar {
+  background: var(--color-success-soft);
+  color: var(--color-success-dark);
+  border-color: var(--color-success-border);
+}
+
+.btn-accion--validar:hover {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-white);
+}
+
+.btn-accion--rechazar {
+  background: var(--color-warning-soft);
+  color: var(--color-warning-dark);
+  border-color: var(--color-warning-border);
+}
+
+.btn-accion--rechazar:hover {
+  background: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-white);
+}
+
+@media (max-width: 640px) {
+  .btn-accion {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    font-size: 0.63rem;
+  }
+}

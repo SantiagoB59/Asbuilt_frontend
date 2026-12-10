@@ -1662,3 +1662,22 @@ $radius-sm: var(--radius-md);
   }
 
 }
+.no-aplica {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-slate-alt);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.badge-no-aplica {
+  color: var(--color-slate-alt);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}

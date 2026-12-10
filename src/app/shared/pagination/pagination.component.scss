@@ -1,0 +1,105 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  background: var(--color-white, #ffffff);
+}
+
+.pagination-info {
+  color: var(--color-slate, #64748b);
+  font-size: 0.76rem;
+}
+
+.pagination-info strong {
+  color: var(--color-text, #334155);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pagination-arrow,
+.pagination-page {
+  min-width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--color-white, #ffffff);
+  color: var(--color-text, #334155);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.pagination-arrow:hover:not(:disabled),
+.pagination-page:hover {
+  background: var(--color-surface, #f8fafc);
+  border-color: var(--color-primary, #2563eb);
+}
+
+.pagination-arrow:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination-page.active {
+  background: var(--color-primary, #2563eb);
+  border-color: var(--color-primary, #2563eb);
+  color: var(--color-white, #ffffff);
+}
+
+.pagination-ellipsis {
+  min-width: 26px;
+  text-align: center;
+  color: var(--color-text-muted, #94a3b8);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.pagination-size {
+  min-height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--color-white, #ffffff);
+  color: var(--color-text, #334155);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.pagination-size:focus {
+  border-color: var(--color-primary, #2563eb);
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-info,
+  .pagination-size {
+    text-align: center;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+  }
+}

@@ -331,7 +331,7 @@
                             <!-- REGISTROS -->
                             <!-- ================================================= -->
 
-                            <tr *ngFor="let item of inspecciones" class="inspection-row">
+                            <tr *ngFor="let item of inspecciones | paginate: paginaInspecciones:pageSizeInspecciones" class="inspection-row">
 
                                 <!-- FECHA -->
 
@@ -492,6 +492,14 @@
                     </table>
 
                 </div>
+
+                <app-pagination
+                    [total]="inspecciones.length"
+                    [page]="paginaInspecciones"
+                    [pageSize]="pageSizeInspecciones"
+                    (pageChange)="paginaInspecciones = $event"
+                    (pageSizeChange)="pageSizeInspecciones = $event; paginaInspecciones = 1">
+                </app-pagination>
 
             </div>
 

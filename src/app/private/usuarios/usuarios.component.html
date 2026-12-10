@@ -106,7 +106,7 @@
 
                             <tbody>
 
-                                <tr *ngFor="let usuario of usuarios" class="user-row">
+                                <tr *ngFor="let usuario of usuarios | paginate: paginaUsuarios:pageSizeUsuarios" class="user-row">
 
                                     <td>
                                         <div class="user-name">
@@ -224,6 +224,14 @@
                             </tbody>
 
                         </table>
+
+                        <app-pagination
+                            [total]="usuarios.length"
+                            [page]="paginaUsuarios"
+                            [pageSize]="pageSizeUsuarios"
+                            (pageChange)="paginaUsuarios = $event"
+                            (pageSizeChange)="pageSizeUsuarios = $event; paginaUsuarios = 1">
+                        </app-pagination>
 
                     </div>
 

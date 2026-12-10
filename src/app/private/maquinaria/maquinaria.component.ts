@@ -84,8 +84,12 @@ export class MaquinariaComponent implements OnInit {
   // =========================
   // DATA
   // =========================
+  paginaMaquinaria = 1;
+  pageSizeMaquinaria = 10;
+
   cargarDatos(): void {
 
+    this.paginaMaquinaria = 1;
     this.loading = true;
     this.error = '';
 
@@ -270,6 +274,42 @@ export class MaquinariaComponent implements OnInit {
   // =========================
   // ELIMINAR
   // =========================
+  alternarSistema(maquina: any): void {
+    const habilitado = maquina.sistema_activo === false;
+
+    this.svc.cambiarSistema(maquina.id, habilitado)
+      .subscribe({
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: habilitado
+              ? 'Sistema reactivado'
+              : 'Sistema congelado',
+            text: habilitado
+              ? 'La maquinaria volverá a generar alertas y seguimiento.'
+              : 'No se generarán alertas ni seguimiento de horómetro para esta maquinaria.',
+            timer: 2200,
+            showConfirmButton: false
+          });
+
+          this.cargarDatos();
+        },
+        error: (err) => {
+          if (err?.error?.cancelado) {
+            return;
+          }
+
+          Swal.fire({
+            icon: 'error',
+            title: 'No fue posible actualizar el sistema',
+            text:
+              err?.error?.error ||
+              'Intente nuevamente.'
+          });
+        }
+      });
+  }
+
   confirmarEliminar(id: number): void {
     this.idEliminar = id;
     this.showConfirm = true;

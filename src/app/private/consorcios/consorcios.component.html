@@ -59,10 +59,14 @@
         <input
           type="text"
           placeholder="Buscar nombre, NIT, ciudad, correo…"
-          [(ngModel)]="searchTerm" />
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="paginaConsorcios = 1" />
       </div>
 
-      <select [(ngModel)]="filtroEstado" class="filter-select">
+      <select
+        [(ngModel)]="filtroEstado"
+        (ngModelChange)="paginaConsorcios = 1"
+        class="filter-select">
         <option value="">Todos los estados</option>
         <option value="activo">Activos</option>
         <option value="inactivo">Inactivos</option>
@@ -149,7 +153,7 @@
 
             <!-- FILAS -->
             <tr
-              *ngFor="let consorcio of consorciosFiltrados; trackBy: trackById"
+              *ngFor="let consorcio of consorciosFiltrados | paginate: paginaConsorcios:pageSizeConsorcios; trackBy: trackById"
               class="table-row"
               [class.row-inactivo]="consorcio.activo === false">
 
@@ -218,18 +222,20 @@
                   <button
                     type="button"
                     class="btn-row btn-row--editar"
+                    title="Editar consorcio"
+                    aria-label="Editar consorcio"
                     (click)="abrirEditar(consorcio)">
                     <i class="fas fa-pen"></i>
-                    Editar
                   </button>
 
                   <button
                     type="button"
                     class="btn-row btn-row--eliminar"
                     *ngIf="consorcio.activo !== false"
+                    title="Desactivar consorcio"
+                    aria-label="Desactivar consorcio"
                     (click)="eliminar(consorcio)">
                     <i class="fas fa-trash"></i>
-                    Desactivar
                   </button>
 
                 </div>
@@ -242,6 +248,14 @@
         </table>
 
       </div>
+
+      <app-pagination
+        [total]="consorciosFiltrados.length"
+        [page]="paginaConsorcios"
+        [pageSize]="pageSizeConsorcios"
+        (pageChange)="paginaConsorcios = $event"
+        (pageSizeChange)="pageSizeConsorcios = $event; paginaConsorcios = 1">
+      </app-pagination>
 
     </div>
 

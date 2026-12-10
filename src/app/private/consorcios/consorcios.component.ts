@@ -24,6 +24,9 @@ export class ConsorciosComponent implements OnInit, OnDestroy {
   searchTerm = '';
   filtroEstado = '';
 
+  paginaConsorcios = 1;
+  pageSizeConsorcios = 10;
+
   showModal = false;
   modalMode: ModalMode = 'crear';
   editandoId: number | null = null;

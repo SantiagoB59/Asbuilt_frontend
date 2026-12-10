@@ -1,0 +1,488 @@
+/* =========================================================
+   SISTEMA GLOBAL DE BOTONES
+   ========================================================= */
+
+:root {
+  --btn-height: 40px;
+  --btn-radius: 10px;
+  --btn-font-size: 0.8rem;
+  --btn-padding-x: 16px;
+  --btn-gap: 7px;
+  --btn-icon-size: 30px;
+  --btn-icon-radius: 8px;
+}
+
+/* =========================================================
+   BOTONES DE TEXTO
+   ========================================================= */
+
+.app-shell .btn-primary,
+.app-shell .btn-secondary,
+.app-shell .btn-danger,
+.app-shell .btn-cancel,
+.app-shell .btn-save,
+.app-shell .btn-evidence,
+.app-shell .btn-file,
+.app-shell .btn-camera,
+.app-shell .btn-camera-capture,
+.app-shell .btn-camera-cancel,
+.app-shell .modal-btn,
+.app-shell .operator-btn,
+.app-shell .btn-confirm,
+.app-shell .btn-delete-confirm,
+.app-shell .btn-reject-confirm,
+.app-shell .btn-finalizar,
+.app-shell .btn-inspecciones,
+.app-shell .btn-plan,
+.app-shell .btn-excel,
+.app-shell .btn-documents,
+.app-shell .btn-upload,
+.app-shell .btn-filter,
+.app-shell .btn-search,
+.app-shell .btn-clear,
+.app-shell .btn-back,
+.app-shell .btn-book,
+.app-shell .btn-open-pdf,
+.app-shell .btn-refresh,
+.app-shell .btn-danger-small,
+.app-shell .btn-secondary-dark,
+.app-shell .btn-validate,
+.app-shell .btn-reject {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--btn-gap) !important;
+  min-height: var(--btn-height) !important;
+  padding: 0 var(--btn-padding-x) !important;
+  border-radius: var(--btn-radius) !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  font-family: inherit !important;
+  font-size: var(--btn-font-size) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.15s ease,
+    box-shadow 0.16s ease;
+}
+
+.app-shell .btn-primary i,
+.app-shell .btn-secondary i,
+.app-shell .btn-danger i,
+.app-shell .btn-cancel i,
+.app-shell .btn-save i,
+.app-shell .btn-evidence i,
+.app-shell .btn-file i,
+.app-shell .btn-camera i,
+.app-shell .btn-camera-capture i,
+.app-shell .btn-camera-cancel i,
+.app-shell .modal-btn i,
+.app-shell .operator-btn i,
+.app-shell .btn-confirm i,
+.app-shell .btn-delete-confirm i,
+.app-shell .btn-reject-confirm i,
+.app-shell .btn-finalizar i,
+.app-shell .btn-inspecciones i,
+.app-shell .btn-plan i,
+.app-shell .btn-excel i,
+.app-shell .btn-documents i,
+.app-shell .btn-upload i,
+.app-shell .btn-filter i,
+.app-shell .btn-search i,
+.app-shell .btn-clear i,
+.app-shell .btn-back i,
+.app-shell .btn-book i,
+.app-shell .btn-open-pdf i,
+.app-shell .btn-refresh i,
+.app-shell .btn-danger-small i,
+.app-shell .btn-secondary-dark i,
+.app-shell .btn-validate i,
+.app-shell .btn-reject i {
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
+}
+
+.app-shell .btn-primary:hover:not(:disabled),
+.app-shell .btn-save:hover:not(:disabled),
+.app-shell .btn-search:hover:not(:disabled),
+.app-shell .modal-btn-save:hover:not(:disabled),
+.app-shell .operator-btn-save:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+}
+
+.app-shell .btn-secondary:hover:not(:disabled),
+.app-shell .btn-cancel:hover:not(:disabled),
+.app-shell .btn-back:hover:not(:disabled),
+.app-shell .btn-filter:hover:not(:disabled),
+.app-shell .btn-file:hover,
+.app-shell .btn-camera:hover,
+.app-shell .btn-camera-cancel:hover,
+.app-shell .btn-documents:hover,
+.app-shell .btn-upload:hover,
+.app-shell .btn-refresh:hover,
+.app-shell .modal-btn-cancel:hover,
+.app-shell .operator-btn-cancel:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10) !important;
+}
+
+.app-shell .btn-primary:disabled,
+.app-shell .btn-secondary:disabled,
+.app-shell .btn-danger:disabled,
+.app-shell .btn-save:disabled,
+.app-shell .btn-cancel:disabled,
+.app-shell .btn-validate:disabled,
+.app-shell .btn-reject:disabled,
+.app-shell .btn-excel:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   VARIANTES DE TEXTO
+   ========================================================= */
+
+.app-shell .btn-primary,
+.app-shell .btn-save,
+.app-shell .btn-search,
+.app-shell .modal-btn-save,
+.app-shell .operator-btn-save {
+  background: var(--color-primary, #2563eb) !important;
+  border-color: var(--color-primary, #2563eb) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+.app-shell .btn-primary:hover:not(:disabled),
+.app-shell .btn-save:hover:not(:disabled),
+.app-shell .btn-search:hover:not(:disabled),
+.app-shell .modal-btn-save:hover:not(:disabled),
+.app-shell .operator-btn-save:hover:not(:disabled) {
+  background: var(--color-primary-hover, #1d4ed8) !important;
+  border-color: var(--color-primary-hover, #1d4ed8) !important;
+}
+
+.app-shell .btn-secondary,
+.app-shell .btn-cancel,
+.app-shell .btn-back,
+.app-shell .btn-filter,
+.app-shell .btn-file,
+.app-shell .btn-camera,
+.app-shell .btn-camera-cancel,
+.app-shell .btn-documents,
+.app-shell .btn-upload,
+.app-shell .btn-refresh,
+.app-shell .modal-btn-cancel,
+.app-shell .operator-btn-cancel {
+  background: var(--color-white, #ffffff) !important;
+  border-color: var(--color-border, #e2e8f0) !important;
+  color: var(--color-text, #334155) !important;
+}
+
+.app-shell .btn-secondary:hover:not(:disabled),
+.app-shell .btn-cancel:hover:not(:disabled),
+.app-shell .btn-back:hover:not(:disabled),
+.app-shell .btn-filter:hover:not(:disabled),
+.app-shell .btn-file:hover,
+.app-shell .btn-camera:hover,
+.app-shell .btn-camera-cancel:hover,
+.app-shell .btn-documents:hover,
+.app-shell .btn-upload:hover,
+.app-shell .btn-refresh:hover,
+.app-shell .modal-btn-cancel:hover,
+.app-shell .operator-btn-cancel:hover {
+  background: var(--color-surface, #f8fafc) !important;
+  border-color: var(--color-border-strong, #cbd5e1) !important;
+}
+
+.app-shell .btn-danger,
+.app-shell .btn-delete-confirm,
+.app-shell .btn-danger-small,
+.app-shell .btn-reject,
+.app-shell .btn-reject-confirm {
+  background: var(--color-danger, #dc2626) !important;
+  border-color: var(--color-danger, #dc2626) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+.app-shell .btn-danger:hover:not(:disabled),
+.app-shell .btn-delete-confirm:hover:not(:disabled),
+.app-shell .btn-danger-small:hover:not(:disabled),
+.app-shell .btn-reject:hover:not(:disabled),
+.app-shell .btn-reject-confirm:hover:not(:disabled) {
+  background: var(--color-danger-dark, #b91c1c) !important;
+  border-color: var(--color-danger-dark, #b91c1c) !important;
+}
+
+.app-shell .btn-validate,
+.app-shell .btn-plan,
+.app-shell .btn-finalizar,
+.app-shell .btn-camera-capture,
+.app-shell .btn-inspecciones {
+  background: var(--color-success, #059669) !important;
+  border-color: var(--color-success, #059669) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+.app-shell .btn-validate:hover:not(:disabled),
+.app-shell .btn-plan:hover:not(:disabled),
+.app-shell .btn-finalizar:hover:not(:disabled),
+.app-shell .btn-camera-capture:hover:not(:disabled),
+.app-shell .btn-inspecciones:hover:not(:disabled) {
+  background: var(--color-success-dark, #047857) !important;
+  border-color: var(--color-success-dark, #047857) !important;
+}
+
+.app-shell .btn-evidence {
+  background: var(--color-primary-soft, #eff6ff) !important;
+  border-color: var(--color-primary-border, #dbeafe) !important;
+  color: var(--color-primary-hover, #1d4ed8) !important;
+}
+
+.app-shell .btn-evidence:hover {
+  background: var(--color-primary, #2563eb) !important;
+  border-color: var(--color-primary, #2563eb) !important;
+  color: var(--color-white, #ffffff) !important;
+  transform: translateY(-1px);
+}
+
+.app-shell .btn-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--color-primary, #2563eb) !important;
+  font-family: inherit !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+.app-shell .btn-link:hover {
+  color: var(--color-primary-hover, #1d4ed8) !important;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   BOTONES DE ACCIÓN DE TABLAS
+   ========================================================= */
+
+.app-shell .action-btn,
+.app-shell .btn-row,
+.app-shell .btn-accion,
+.app-shell .btn-review,
+.app-shell .btn-play,
+.app-shell .btn-stop,
+.app-shell .btn-delete {
+  width: var(--btn-icon-size) !important;
+  height: var(--btn-icon-size) !important;
+  min-width: var(--btn-icon-size) !important;
+  min-height: var(--btn-icon-size) !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  border-radius: var(--btn-icon-radius) !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.15s ease,
+    box-shadow 0.16s ease;
+}
+
+.app-shell .action-btn i,
+.app-shell .btn-row i,
+.app-shell .btn-accion i,
+.app-shell .btn-review i,
+.app-shell .btn-play i,
+.app-shell .btn-stop i,
+.app-shell .btn-delete i {
+  font-size: 0.68rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.app-shell .action-btn:hover,
+.app-shell .btn-row:hover,
+.app-shell .btn-accion:hover,
+.app-shell .btn-review:hover,
+.app-shell .btn-play:hover,
+.app-shell .btn-stop:hover,
+.app-shell .btn-delete:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16) !important;
+}
+
+.app-shell .action-btn:active,
+.app-shell .btn-row:active,
+.app-shell .btn-accion:active,
+.app-shell .btn-review:active,
+.app-shell .btn-play:active,
+.app-shell .btn-stop:active,
+.app-shell .btn-delete:active {
+  transform: translateY(0);
+}
+
+.app-shell .action-btn:focus-visible,
+.app-shell .btn-row:focus-visible,
+.app-shell .btn-accion:focus-visible,
+.app-shell .btn-review:focus-visible,
+.app-shell .btn-play:focus-visible,
+.app-shell .btn-stop:focus-visible,
+.app-shell .btn-delete:focus-visible {
+  outline: 2px solid var(--color-primary, #2563eb) !important;
+  outline-offset: 2px;
+}
+
+/* Azul: ver, editar, revisar, iniciar */
+
+.app-shell .action-btn--view,
+.app-shell .action-view,
+.app-shell .action-btn--edit,
+.app-shell .action-pdf,
+.app-shell .btn-row--editar,
+.app-shell .btn-accion--editar,
+.app-shell .btn-review,
+.app-shell .btn-play {
+  background: var(--color-primary-soft, #eff6ff) !important;
+  border-color: var(--color-primary-border, #dbeafe) !important;
+  color: var(--color-primary-hover, #1d4ed8) !important;
+}
+
+.app-shell .action-btn--view:hover,
+.app-shell .action-view:hover,
+.app-shell .action-btn--edit:hover,
+.app-shell .action-pdf:hover,
+.app-shell .btn-row--editar:hover,
+.app-shell .btn-accion--editar:hover,
+.app-shell .btn-review:hover,
+.app-shell .btn-play:hover {
+  background: var(--color-primary, #2563eb) !important;
+  border-color: var(--color-primary, #2563eb) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+/* Verde: validar, resolver */
+
+.app-shell .action-btn--resolve,
+.app-shell .btn-accion--validar {
+  background: var(--color-success-soft, #ecfdf5) !important;
+  border-color: var(--color-success-border, #a7f3d0) !important;
+  color: var(--color-success-dark, #047857) !important;
+}
+
+.app-shell .action-btn--resolve:hover,
+.app-shell .btn-accion--validar:hover {
+  background: var(--color-success, #059669) !important;
+  border-color: var(--color-success, #059669) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+/* Rojo: eliminar, desactivar, detener */
+
+.app-shell .action-btn--delete,
+.app-shell .action-btn--disable,
+.app-shell .btn-row--eliminar,
+.app-shell .btn-accion--eliminar,
+.app-shell .btn-stop,
+.app-shell .btn-delete {
+  background: var(--color-danger-soft, #fef2f2) !important;
+  border-color: var(--color-danger-border, #fecaca) !important;
+  color: var(--color-danger-dark, #b91c1c) !important;
+}
+
+.app-shell .action-btn--delete:hover,
+.app-shell .action-btn--disable:hover,
+.app-shell .btn-row--eliminar:hover,
+.app-shell .btn-accion--eliminar:hover,
+.app-shell .btn-stop:hover,
+.app-shell .btn-delete:hover {
+  background: var(--color-danger, #dc2626) !important;
+  border-color: var(--color-danger, #dc2626) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+/* Naranja: rechazar */
+
+.app-shell .btn-accion--rechazar {
+  background: var(--color-warning-soft, #fff7ed) !important;
+  border-color: var(--color-warning-border, #fed7aa) !important;
+  color: var(--color-warning-dark, #b45309) !important;
+}
+
+.app-shell .btn-accion--rechazar:hover {
+  background: var(--color-warning, #d97706) !important;
+  border-color: var(--color-warning, #d97706) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    --btn-height: 38px;
+    --btn-font-size: 0.76rem;
+    --btn-padding-x: 12px;
+    --btn-icon-size: 28px;
+  }
+}
+
+/* Congelar / reactivar sistema */
+
+.app-shell .action-btn--freeze {
+  background: var(--color-warning-soft, #fff7ed) !important;
+  border-color: var(--color-warning-border, #fed7aa) !important;
+  color: var(--color-warning-dark, #b45309) !important;
+}
+
+.app-shell .action-btn--freeze:hover {
+  background: var(--color-warning, #d97706) !important;
+  border-color: var(--color-warning, #d97706) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+.app-shell .action-btn--unfreeze {
+  background: var(--color-success-soft, #ecfdf5) !important;
+  border-color: var(--color-success-border, #a7f3d0) !important;
+  color: var(--color-success-dark, #047857) !important;
+}
+
+.app-shell .action-btn--unfreeze:hover {
+  background: var(--color-success, #059669) !important;
+  border-color: var(--color-success, #059669) !important;
+  color: var(--color-white, #ffffff) !important;
+}
+
+.app-shell .badge-congelado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-primary-border, #bae6fd);
+  background: var(--color-primary-soft, #e0f2fe);
+  color: var(--color-primary-hover, #0369a1);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
