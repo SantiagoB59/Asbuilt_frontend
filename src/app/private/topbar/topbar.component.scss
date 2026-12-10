@@ -27,17 +27,17 @@
   background:
     linear-gradient(
       90deg,
-      #ffffff 0%,
-      #f8fafc 55%,
+      var(--color-white) 0%,
+      var(--color-surface) 55%,
       #f1f4f7 100%
     );
 
-  border-bottom: 1px solid #d9e0e7;
+  border-bottom: 1px solid var(--color-border-soft-5);
 
   box-shadow:
     0 5px 20px rgba(6, 17, 31, 0.07);
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 }
 
 
@@ -117,9 +117,9 @@
 
   padding: 6px;
 
-  background: #ffffff;
+  background: var(--color-white);
 
-  border: 1px solid #d9e0e7;
+  border: 1px solid var(--color-border-soft-5);
 
   border-radius: 9px;
 
@@ -160,7 +160,7 @@
 .brand-title {
   margin: 0;
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   font-family: "Archivo", "Inter", sans-serif;
 
@@ -176,7 +176,7 @@
 }
 
 .brand-title span {
-  color: #b58c29;
+  color: var(--color-gold-dark);
 }
 
 
@@ -239,7 +239,7 @@
 
   text-align: center;
 
-  background: #ffffff;
+  background: var(--color-white);
 
   border: 1px solid #dce3e9;
 
@@ -344,13 +344,13 @@
 
   padding: 0;
 
-  border: 1px solid #d9e0e7;
+  border: 1px solid var(--color-border-soft-5);
 
   border-radius: 7px;
 
-  background: #ffffff;
+  background: var(--color-white);
 
-  color: #627284;
+  color: var(--color-slate-muted);
 
   cursor: pointer;
 
@@ -369,7 +369,7 @@
 
   border-color: rgba(215, 170, 50, 0.45);
 
-  color: #b58c29;
+  color: var(--color-gold-dark);
 
   transform: translateY(-1px);
 }
@@ -402,9 +402,9 @@
 
   background: #c93636;
 
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-white);
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 8px;
 
@@ -431,9 +431,9 @@
 
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--color-white);
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   border: 1px solid #dce3e9;
 
@@ -481,7 +481,7 @@
 .dropdown-header h3 {
   margin: 0;
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   font-size: 14px;
 
@@ -513,7 +513,7 @@
 }
 
 .mark-all-btn:hover {
-  color: #d7aa32;
+  color: var(--color-gold);
 }
 
 
@@ -678,7 +678,7 @@
 
   white-space: nowrap;
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   font-size: 12px;
 
@@ -717,13 +717,13 @@
   background:
     linear-gradient(
       135deg,
-      #0b1b2d,
-      #10243a
+      var(--color-navy-dark),
+      var(--color-navy-soft)
     );
 
   border: 1px solid rgba(215, 170, 50, 0.45);
 
-  color: #e5bd50;
+  color: var(--color-gold-alt);
 
   font-size: 13px;
 
@@ -749,13 +749,13 @@
 
   padding: 0 12px;
 
-  border: 1px solid #d9e0e7;
+  border: 1px solid var(--color-border-soft-5);
 
   border-radius: 7px;
 
   background: #f7f9fa;
 
-  color: #627284;
+  color: var(--color-slate-muted);
 
   font-size: 10px;
 
@@ -799,13 +799,13 @@
 
   padding: 7px 12px;
 
-  background: #ffffff;
+  background: var(--color-white);
 
-  border: 1px solid #d9e0e7;
+  border: 1px solid var(--color-border-soft-5);
 
   border-radius: 7px;
 
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   box-shadow:
     0 3px 10px rgba(6, 17, 31, 0.04);
@@ -822,7 +822,7 @@
 }
 
 .clock-box i {
-  color: #b58c29;
+  color: var(--color-gold-dark);
 
   font-size: 16px;
 }
@@ -836,7 +836,7 @@
 }
 
 .clock-time {
-  color: #06111f;
+  color: var(--color-dark-deep);
 
   font-size: 15px;
 
@@ -978,7 +978,7 @@
     background:
       linear-gradient(
         90deg,
-        #ffffff,
+        var(--color-white),
         #f7f9fa
       );
   }
@@ -1026,9 +1026,9 @@
     width: 37px;
     height: 37px;
 
-    background: #ffffff;
+    background: var(--color-white);
 
-    border-color: #d9e0e7;
+    border-color: var(--color-border-soft-5);
   }
 
 
@@ -1296,7 +1296,7 @@
   margin-bottom: 10px;
   padding: 15px 16px;
 
-  background: #ffffff;
+  background: var(--color-white);
 
   border: 1px solid #e6eaf0;
   border-radius: 14px;
@@ -1357,7 +1357,7 @@
   &.read {
     opacity: 0.72;
 
-    background: #f8fafc;
+    background: var(--color-surface);
 
     box-shadow: none;
 
@@ -1523,7 +1523,7 @@
 
   background: #18324f;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 14px;
 
@@ -1721,7 +1721,7 @@
 
   border-radius: 50%;
 
-  background: #f1f5f9;
+  background: var(--color-surface-muted);
 
   color: #8c98a7;
 

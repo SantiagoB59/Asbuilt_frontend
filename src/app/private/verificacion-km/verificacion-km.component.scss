@@ -9,12 +9,12 @@
 .page-header h2{
   font-size:2rem;
   font-weight:700;
-  color:#0f172a;
+  color:var(--color-dark-alt);
 }
 
 .page-header p{
   margin-top:.5rem;
-  color:#64748b;
+  color:var(--color-slate-alt);
   font-size:.95rem;
 }
 
@@ -24,16 +24,16 @@
 =========================== */
 
 .card{
-  background:#fff;
+  background:var(--color-white);
   border-radius:24px;
   box-shadow:0 10px 35px rgba(15,23,42,.06);
-  border:1px solid #e2e8f0;
+  border:1px solid var(--color-border-alt);
   overflow:hidden;
 }
 
 .card-header{
   padding:1.5rem 2rem;
-  border-bottom:1px solid #e2e8f0;
+  border-bottom:1px solid var(--color-border-alt);
 }
 
 .card-header h3{
@@ -43,7 +43,7 @@
 }
 
 .card-header span{
-  color:#64748b;
+  color:var(--color-slate-alt);
   font-size:.85rem;
 }
 
@@ -58,8 +58,8 @@ table{
 
 th{
 
-  background:#f8fafc;
-  color:#475569;
+  background:var(--color-surface);
+  color:var(--color-text-dark);
   font-weight:700;
   padding:1rem;
 
@@ -81,7 +81,7 @@ tbody tr{
 }
 
 tbody tr:hover{
-  background:#f8fafc;
+  background:var(--color-surface);
 }
 
 /* Primera columna (placa) alineada a la izquierda */
@@ -119,7 +119,7 @@ td .btn-save{
 
 .placa{
   font-weight:700;
-  color:#1e293b;
+  color:var(--color-slate-800);
 }
 
 
@@ -136,12 +136,12 @@ td .btn-save{
 }
 
 .badge-gray{
-  background:#eef2f7;
-  color:#334155;
+  background:var(--color-border-soft);
+  color:var(--color-text-strong);
 }
 
 .badge-warning{
-  background:#fff7ed;
+  background:var(--color-warning-soft);
   color:#ea580c;
 }
 
@@ -153,7 +153,7 @@ td .btn-save{
 input{
   width:140px;
   padding:.75rem;
-  border:1px solid #cbd5e1;
+  border:1px solid var(--color-border-strong);
   border-radius:12px;
   outline:none;
   transition:.2s;
@@ -161,7 +161,7 @@ input{
 }
 
 input:focus{
-  border-color:#2563eb;
+  border-color:var(--color-primary);
   box-shadow:0 0 0 4px rgba(37,99,235,.12);
 }
 
@@ -174,9 +174,9 @@ input:focus{
 
   border:none;
 
-  background:#dc2626;
+  background:var(--color-danger);
 
-  color:#fff;
+  color:var(--color-white);
 
   padding:.75rem 1.2rem;
 
@@ -192,7 +192,7 @@ input:focus{
 
 .btn-save:hover{
 
-  background:#1d4ed8;
+  background:var(--color-primary-hover);
 
   transform:translateY(-2px);
 
@@ -221,7 +221,7 @@ input:focus{
 
 .empty-state h3{
 
-  color:#0f172a;
+  color:var(--color-dark-alt);
 
   margin-bottom:.5rem;
 
@@ -229,7 +229,7 @@ input:focus{
 
 .empty-state p{
 
-  color:#64748b;
+  color:var(--color-slate-alt);
 
 }
 
@@ -268,11 +268,11 @@ input:focus{
 
   padding:1.25rem 1.5rem;
 
-  background:#eff6ff;
+  background:var(--color-primary-soft);
 
-  border:1px solid #bfdbfe;
+  border:1px solid var(--color-primary-border-alt);
 
-  border-left:5px solid #2563eb;
+  border-left:5px solid var(--color-primary);
 
   border-radius:18px;
 
@@ -289,7 +289,7 @@ input:focus{
 
   border-radius:50%;
 
-  background:#dbeafe;
+  background:var(--color-primary-border);
 
   font-size:1.5rem;
 
@@ -313,7 +313,7 @@ input:focus{
 
   margin:0;
 
-  color:#475569;
+  color:var(--color-text-dark);
 
   line-height:1.6;
 
@@ -323,7 +323,7 @@ input:focus{
 
 .info-content strong{
 
-  color:#0f172a;
+  color:var(--color-dark-alt);
 
 }
 
@@ -374,23 +374,23 @@ input:focus{
 
 .success{
 
-  background:#ecfdf5;
+  background:var(--color-success-soft);
   border:1px solid #86efac;
-  color:#166534;
+  color:var(--color-success-ink);
 
 }
 
 .error{
 
-  background:#fef2f2;
-  border:1px solid #fca5a5;
-  color:#991b1b;
+  background:var(--color-danger-soft);
+  border:1px solid var(--color-danger-border-alt);
+  color:var(--color-danger-ink);
 
 }
 
 .warning{
 
-  background:#fff7ed;
+  background:var(--color-warning-soft);
   border:1px solid #fdba74;
   color:#9a3412;
 
@@ -427,16 +427,16 @@ input:focus{
   border:none;
   border-radius:12px;
 
-  background:#fff;
+  background:var(--color-white);
 
-  color:#334155;
+  color:var(--color-text-strong);
 
   font-weight:600;
   font-size:.92rem;
 
   cursor:pointer;
 
-  border:1px solid #e2e8f0;
+  border:1px solid var(--color-border-alt);
 
   box-shadow:0 4px 12px rgba(15,23,42,.05);
 
@@ -452,11 +452,11 @@ input:focus{
 
 .btn-back:hover{
 
-  background:#dc2626;
+  background:var(--color-danger);
 
-  color:#fff;
+  color:var(--color-white);
 
-  border-color:#dc2626;
+  border-color:var(--color-danger);
 
   transform:translateX(-3px);
 

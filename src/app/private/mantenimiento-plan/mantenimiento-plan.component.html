@@ -365,7 +365,7 @@
             <!-- RESTANTE -->
 
             <td
-              [class.km-critico]="p.estado !== 'ACTIVO'">
+              [class.km-critico]="p.estado === 'PENDIENTE' || p.estado === 'VENCIDO'">
 
               <ng-container *ngIf="p.tipo_control === 'KM'">
 

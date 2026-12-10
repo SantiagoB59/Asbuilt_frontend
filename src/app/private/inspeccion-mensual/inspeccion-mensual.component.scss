@@ -2,26 +2,26 @@
    VARIABLES
 ========================================================= */
 
-$dark: #111827;
-$mid: #374151;
-$slate: #64748b;
+$dark: var(--color-dark);
+$mid: var(--color-text);
+$slate: var(--color-slate-alt);
 
-$blue: #2563eb;
-$blue-dark: #1d4ed8;
-$blue-light: #eff6ff;
+$blue: var(--color-primary);
+$blue-dark: var(--color-primary-hover);
+$blue-light: var(--color-primary-soft);
 
-$green: #16a34a;
-$green-dark: #15803d;
+$green: var(--color-success-alt);
+$green-dark: var(--color-success-dark);
 
-$red: #dc2626;
+$red: var(--color-danger);
 
-$white: #ffffff;
-$background: #f5f7fa;
-$light: #f8fafc;
-$border: #e2e8f0;
+$white: var(--color-white);
+$background: var(--color-surface-alt);
+$light: var(--color-surface);
+$border: var(--color-border-alt);
 
-$radius: 12px;
-$radius-sm: 8px;
+$radius: var(--radius);
+$radius-sm: var(--radius-sm);
 
 
 /* =========================================================
@@ -54,8 +54,8 @@ $radius-sm: 8px;
 ========================================================= */
 
 .page-header {
-  background: #172033;
-  border: 1px solid #172033;
+  background: var(--color-navy);
+  border: 1px solid var(--color-navy);
   border-radius: 12px;
 
   padding: 22px 24px;
@@ -73,7 +73,7 @@ $radius-sm: 8px;
 .page-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 1.55rem;
   line-height: 1.2;
@@ -84,7 +84,7 @@ $radius-sm: 8px;
 .page-subtitle {
   margin: 7px 0 0;
 
-  color: #cbd5e1;
+  color: var(--color-border-strong);
 
   font-size: 0.9rem;
   font-weight: 500;
@@ -106,7 +106,7 @@ $radius-sm: 8px;
 .header-actions .btn-secondary {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .header-actions .btn-secondary:hover {
@@ -115,14 +115,14 @@ $radius-sm: 8px;
 }
 
 .header-actions .btn-primary {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .header-actions .btn-primary:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 /* =========================================================
@@ -185,7 +185,7 @@ $radius-sm: 8px;
 
   &:hover {
     background: $light;
-    border-color: #cbd5e1;
+    border-color: var(--color-border-strong);
     transform: translateY(-1px);
   }
 
@@ -226,7 +226,7 @@ $radius-sm: 8px;
 .counter-label {
   display: block;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
   font-size: 0.68rem;
   font-weight: 800;
@@ -334,7 +334,7 @@ $radius-sm: 8px;
   overflow-y: hidden;
 
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--color-border-strong) transparent;
 }
 
 .table-wrapper::-webkit-scrollbar {
@@ -346,7 +346,7 @@ $radius-sm: 8px;
 }
 
 .table-wrapper::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-border-strong);
   border-radius: 999px;
 }
 
@@ -403,7 +403,7 @@ $radius-sm: 8px;
 }
 
 .data-table tbody tr:nth-child(even) {
-  background: #f9fafb;
+  background: var(--color-surface-soft);
 }
 
 .data-table tbody tr:hover {
@@ -420,7 +420,7 @@ $radius-sm: 8px;
 
   vertical-align: middle;
 
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--color-border-soft);
 
   white-space: nowrap;
 }
@@ -492,7 +492,7 @@ $radius-sm: 8px;
 .file-description {
   margin-top: 2px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
   font-size: 0.72rem;
 }
@@ -540,10 +540,10 @@ $radius-sm: 8px;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #bbf7d0;
+  border: 1px solid var(--color-success-border);
   border-radius: $radius-sm;
 
-  background: #f0fdf4;
+  background: var(--color-success-soft-alt);
   color: $green;
 
   cursor: pointer;
@@ -588,7 +588,7 @@ $radius-sm: 8px;
   width: 32px;
   height: 32px;
 
-  border: 3px solid #dbeafe;
+  border: 3px solid var(--color-primary-border);
   border-top-color: $blue;
 
   border-radius: 50%;
@@ -633,7 +633,7 @@ $radius-sm: 8px;
   border-radius: 50%;
 
   background: $light;
-  color: #cbd5e1;
+  color: var(--color-border-strong);
 
   font-size: 1.8rem;
 }
@@ -794,7 +794,7 @@ $radius-sm: 8px;
   justify-content: center;
 
   background: transparent;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
   cursor: pointer;
 
@@ -803,7 +803,7 @@ $radius-sm: 8px;
     color 0.2s ease;
 
   &:hover {
-    background: #fef2f2;
+    background: var(--color-danger-soft);
     color: $red;
   }
 }
@@ -887,7 +887,7 @@ textarea.form-input {
 
   margin-top: 6px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
   font-size: 0.72rem;
   line-height: 1.4;

@@ -255,7 +255,7 @@ export class MantenimientoPlanComponent implements OnInit {
 
         next: (res) => {
 
-          this.planes = res;
+          this.planes = this.normalizarEstados(res);
         },
 
         error: (err) => {
@@ -280,7 +280,7 @@ export class MantenimientoPlanComponent implements OnInit {
 
         next: (res) => {
 
-          this.planes = res;
+          this.planes = this.normalizarEstados(res);
         },
 
         error: (err) => {
@@ -291,6 +291,25 @@ export class MantenimientoPlanComponent implements OnInit {
           );
         }
       });
+  }
+
+  private normalizarEstados(planes: PlanVehiculo[]): PlanVehiculo[] {
+
+    return (planes || []).map((plan) => {
+
+      const estado = String(
+        plan?.estado || ''
+      ).trim().toUpperCase();
+
+      if (estado === 'ACTIVO') {
+        return {
+          ...plan,
+          estado: 'PROGRAMADO'
+        };
+      }
+
+      return plan;
+    });
   }
 
   // =========================================================
@@ -956,6 +975,9 @@ cargarPlanItems(): void {
 
       case 'ACTIVO':
         return 'badge-operativo';
+
+      case 'PROGRAMADO':
+        return 'badge-programado';
 
       case 'PENDIENTE':
         return 'badge-taller';

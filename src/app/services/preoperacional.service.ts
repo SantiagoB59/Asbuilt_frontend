@@ -57,7 +57,8 @@ export class PreoperacionalService {
 
   iniciarInspeccion(
     tipoActivo?: string,
-    activoId?: number | string
+    activoId?: number | string,
+    consorcioId?: number | string | null
   ): Observable<any> {
 
     const body: any = {};
@@ -65,6 +66,10 @@ export class PreoperacionalService {
     if (tipoActivo && activoId != null) {
       body.tipo_activo = tipoActivo;
       body.activo_id = activoId;
+    }
+
+    if (consorcioId != null && consorcioId !== '') {
+      body.consorcio_id = consorcioId;
     }
 
     return this.http.post(

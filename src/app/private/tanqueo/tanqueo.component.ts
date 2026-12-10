@@ -14,6 +14,10 @@ import {
   MetricasTanqueo,
   FiltrosTanqueo
 } from '../../services/tanqueo.service';
+import {
+  Consorcio,
+  ConsorcioService
+} from '../../services/consorcio.service';
 
 interface ActivoSelect {
   tipo: 'VEHICULO' | 'MAQUINARIA';
@@ -44,6 +48,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
   editandoId: number | null = null;
   archivoActualNombre = '';
+  showModal = false;
 
   get esEdicion(): boolean {
     return this.editandoId !== null;
@@ -55,6 +60,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
   fecha = '';
   activoSeleccionado = '';
+  consorcioSeleccionado: number | null = null;
   galones: number | null = null;
   precioGalon: number | null = null;
   tipoCombustible = 'DIESEL';
@@ -76,6 +82,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   // =========================================================
 
   activos: ActivoSelect[] = [];
+  consorcios: Consorcio[] = [];
   tanqueos: Tanqueo[] = [];
   metricas: MetricasTanqueo | null = null;
 
@@ -87,6 +94,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   fechaHasta = '';
   estadoFiltro = '';
   filtroActivo = '';
+  filtroConsorcio: number | null = null;
   busquedaActivo = '';
 
   get tanqueosFiltrados(): Tanqueo[] {
@@ -140,6 +148,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
   constructor(
     private tanqueoService: TanqueoService,
+    private consorcioService: ConsorcioService,
     private authService: AuthService,
     private toastService: ToastService
   ) { }
@@ -179,9 +188,29 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     // Los roles administrativos también pueden tanquear:
     // cargamos sus activos para que escojan cuál tanquear.
     this.cargarActivos();
+    this.cargarConsorcios();
 
     this.cargarTanqueos();
     this.cargarMetricas();
+  }
+
+  cargarConsorcios(): void {
+    this.consorcioService.listar(true).subscribe({
+      next: (data) => {
+        this.consorcios = Array.isArray(data) ? data : [];
+
+        if (
+          this.consorcioSeleccionado === null
+          && this.consorcios.length > 0
+        ) {
+          this.consorcioSeleccionado = this.consorcios[0].id;
+        }
+      },
+      error: (err) => {
+        console.error('Error cargando consorcios:', err);
+        this.consorcios = [];
+      }
+    });
   }
 
   cargarActivos(): void {
@@ -288,6 +317,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     this.fechaHasta = '';
     this.estadoFiltro = '';
     this.filtroActivo = '';
+    this.filtroConsorcio = null;
     this.busquedaActivo = '';
     this.aplicarFiltros();
   }
@@ -305,6 +335,10 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
     if (this.estadoFiltro) {
       filtros.estado = this.estadoFiltro;
+    }
+
+    if (this.filtroConsorcio) {
+      filtros.consorcio_id = this.filtroConsorcio;
     }
 
     if (this.filtroActivo) {
@@ -406,6 +440,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       maquinariaId: activo.tipo === 'MAQUINARIA'
         ? activo.id
         : null,
+      consorcioId: this.consorcioSeleccionado,
       precioGalon: this.precioGalon,
       tipoCombustible: this.tipoCombustible,
       estacion: this.estacion,
@@ -441,6 +476,7 @@ export class TanqueoComponent implements OnInit, OnDestroy {
         this.toastService.success(texto);
 
         this.limpiarFormulario();
+        this.showModal = false;
         this.cargarTanqueos();
         this.cargarMetricas();
       },
@@ -458,6 +494,9 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   limpiarFormulario(): void {
     this.fecha = this.obtenerFechaActual();
     this.activoSeleccionado = '';
+    this.consorcioSeleccionado = this.consorcios.length
+      ? this.consorcios[0].id
+      : null;
     this.galones = null;
     this.precioGalon = null;
     this.tipoCombustible = 'DIESEL';
@@ -641,6 +680,21 @@ export class TanqueoComponent implements OnInit, OnDestroy {
   // EDICIÓN / ELIMINACIÓN
   // =========================================================
 
+  abrirCrearTanqueo(): void {
+    this.mensaje = '';
+    this.error = '';
+    this.limpiarFormulario();
+    this.showModal = true;
+  }
+
+  cerrarModal(): void {
+    if (this.cargando) {
+      return;
+    }
+
+    this.showModal = false;
+  }
+
   editar(tanqueo: Tanqueo): void {
     this.mensaje = '';
     this.error = '';
@@ -680,6 +734,22 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       ];
     }
 
+    if (
+      tanqueo.consorcio_id
+      && !this.consorcios.some(
+        (item) => item.id === tanqueo.consorcio_id
+      )
+    ) {
+      this.consorcios = [
+        ...this.consorcios,
+        {
+          id: tanqueo.consorcio_id,
+          nombre: tanqueo.consorcio_nombre || 'Consorcio',
+          activo: false
+        }
+      ];
+    }
+
     this.editandoId = tanqueo.id;
     this.archivoActualNombre = tanqueo.archivo_nombre || '';
 
@@ -687,6 +757,8 @@ export class TanqueoComponent implements OnInit, OnDestroy {
       this.obtenerFechaActual();
 
     this.activoSeleccionado = valor;
+    this.consorcioSeleccionado =
+      tanqueo.consorcio_id ?? null;
     this.galones = tanqueo.galones ?? null;
     this.precioGalon = tanqueo.precio_galon ?? null;
     this.tipoCombustible = tanqueo.tipo_combustible || 'DIESEL';
@@ -706,16 +778,12 @@ export class TanqueoComponent implements OnInit, OnDestroy {
 
     this.eliminarFoto();
 
-    setTimeout(() => {
-      this.formCard?.nativeElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 50);
+    this.showModal = true;
   }
 
   cancelarEdicion(): void {
     this.limpiarFormulario();
+    this.showModal = false;
     this.mensaje = '';
     this.error = '';
   }
@@ -844,6 +912,32 @@ export class TanqueoComponent implements OnInit, OnDestroy {
     ).padStart(2, '0');
 
     return `${year}-${month}-${day}`;
+  }
+
+  estadoRendimientoClass(estado?: string): string {
+    switch ((estado || '').toUpperCase()) {
+      case 'NORMAL':
+        return 'rendimiento-normal';
+      case 'ANORMAL_ALTO':
+        return 'rendimiento-alto';
+      case 'ANORMAL_BAJO':
+        return 'rendimiento-bajo';
+      default:
+        return 'rendimiento-sin-datos';
+    }
+  }
+
+  estadoRendimientoTexto(estado?: string): string {
+    switch ((estado || '').toUpperCase()) {
+      case 'NORMAL':
+        return 'Normal';
+      case 'ANORMAL_ALTO':
+        return 'Anormal alto';
+      case 'ANORMAL_BAJO':
+        return 'Anormal bajo';
+      default:
+        return 'Sin datos';
+    }
   }
 
   estadoClass(estado?: string): string {

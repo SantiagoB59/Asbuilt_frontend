@@ -8,7 +8,7 @@
   justify-content: space-between;
   padding: 18px 56px;
   background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  color: var(--color-white);
   backdrop-filter: blur(4px);
 
   .logo {
@@ -25,7 +25,7 @@
     padding: 0;
 
     a {
-      color: #fff;
+      color: var(--color-white);
       text-decoration: none;
       font-weight: 500;
       transition: color .25s ease;
@@ -39,9 +39,9 @@
 }
 
   .btn-book {
-    border: 1px solid #fff;
+    border: 1px solid var(--color-white);
     background: transparent;
-    color: #fff;
+    color: var(--color-white);
     padding: 8px 16px;
     border-radius: 4px;
     cursor: pointer;

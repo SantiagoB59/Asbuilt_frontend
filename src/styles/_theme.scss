@@ -1,0 +1,102 @@
+/* =========================================================
+   TEMA GLOBAL AS-BUILT
+   Cambia aquí los colores de toda la aplicación.
+   ========================================================= */
+
+:root {
+  --color-white: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-alt: #f5f7fa;
+  --color-surface-soft: #f9fafb;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-ultra: #fafbfc;
+  --color-white-soft: #f5f7f8;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #3b82f6;
+  --color-primary-soft: #eff6ff;
+  --color-primary-border: #dbeafe;
+  --color-primary-border-alt: #bfdbfe;
+  --color-primary-ultra-soft: #f8fbff;
+  --color-primary-ultra-soft-2: #eaf2f8;
+  --color-primary-ultra-soft-3: #f4f8fb;
+  --color-navy: #172033;
+  --color-navy-royal: #172554;
+  --color-navy-dark: #0b1b2d;
+  --color-navy-deep: #081625;
+  --color-navy-soft: #10243a;
+  --color-dark: #111827;
+  --color-dark-alt: #0f172a;
+  --color-dark-deep: #06111f;
+  --color-text: #374151;
+  --color-text-strong: #334155;
+  --color-text-dark: #475569;
+  --color-slate: #6b7280;
+  --color-slate-alt: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-light: #9ca3af;
+  --color-slate-800: #1e293b;
+  --color-slate-muted: #627284;
+  --color-slate-light: #91a0af;
+  --color-slate-mid: #718096;
+  --color-border: #e5e7eb;
+  --color-border-alt: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-border-neutral: #d1d5db;
+  --color-border-soft: #eef2f7;
+  --color-border-input: #dbe2ea;
+  --color-border-soft-alt: #e4eaf1;
+  --color-border-soft-2: #dfe5ea;
+  --color-border-soft-3: #dbe1e8;
+  --color-border-soft-4: #eef2f6;
+  --color-border-soft-5: #d9e0e7;
+  --color-border-soft-6: #eef0f3;
+  --color-border-soft-7: #d9dee7;
+  --color-success: #059669;
+  --color-success-alt: #16a34a;
+  --color-success-dark: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #bbf7d0;
+  --color-success-soft: #ecfdf5;
+  --color-success-soft-alt: #f0fdf4;
+  --color-success-soft-2: #d1fae5;
+  --color-success-ink: #166534;
+  --color-success-700: #047857;
+  --color-warning: #d97706;
+  --color-warning-alt: #f59e0b;
+  --color-warning-dark: #b45309;
+  --color-warning-deep: #c2410c;
+  --color-warning-bg: #fef3c7;
+  --color-warning-soft: #fff7ed;
+  --color-warning-border: #fed7aa;
+  --color-warning-ink: #92400e;
+  --color-warning-ink-alt: #a16207;
+  --color-danger: #dc2626;
+  --color-danger-alt: #e02020;
+  --color-danger-alt-hover: #b41919;
+  --color-danger-dark: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fecaca;
+  --color-danger-border-alt: #fca5a5;
+  --color-danger-soft: #fef2f2;
+  --color-danger-ink: #991b1b;
+  --color-gold: #d7aa32;
+  --color-gold-alt: #e5bd50;
+  --color-gold-dark: #b58c29;
+  --color-gold-soft: #f3e8c8;
+  --color-gold-muted: #c9a646;
+  --color-gold-ultra-soft: #fbf7ed;
+  --color-orange: #f97316;
+
+  /* Radios compartidos */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-md: 9px;
+  --radius-lg: 24px;
+  --radius-xs: 6px;
+
+  /* Sombras compartidas */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+}

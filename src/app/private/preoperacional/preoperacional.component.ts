@@ -2,6 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 import { AuthService } from 'src/app/services/auth.service';
 import { PreoperacionalService } from 'src/app/services/preoperacional.service';
+import {
+    Consorcio,
+    ConsorcioService
+} from 'src/app/services/consorcio.service';
 
 @Component({
     selector: 'app-preoperacional',
@@ -19,6 +23,9 @@ export class PreoperacionalComponent implements OnInit {
     esAdmin = false;
     activos: any[] = [];
     activoSeleccionado = '';
+
+    consorcios: Consorcio[] = [];
+    consorcioSeleccionado: number | null = null;
 
     plantilla: any = null;
 
@@ -101,6 +108,7 @@ export class PreoperacionalComponent implements OnInit {
 
     constructor(
         private inspeccionService: PreoperacionalService,
+        private consorcioService: ConsorcioService,
         private authService: AuthService
     ) { }
 
@@ -124,8 +132,28 @@ export class PreoperacionalComponent implements OnInit {
             this.cargarActivos();
         }
 
+        this.cargarConsorcios();
         this.cargarPlantilla();
 
+    }
+
+    cargarConsorcios(): void {
+        this.consorcioService.listar(true).subscribe({
+            next: (data) => {
+                this.consorcios = Array.isArray(data) ? data : [];
+
+                if (
+                    this.consorcioSeleccionado === null
+                    && this.consorcios.length > 0
+                ) {
+                    this.consorcioSeleccionado = this.consorcios[0].id;
+                }
+            },
+            error: (err) => {
+                console.error('Error cargando consorcios:', err);
+                this.consorcios = [];
+            }
+        });
     }
 
     // ==========================================
@@ -148,6 +176,36 @@ export class PreoperacionalComponent implements OnInit {
                     this.activos = [];
                 }
             });
+    }
+
+    get consorcioSeleccionadoNombre(): string {
+        const encontrado = this.consorcios.find(
+            (item) => item.id === this.consorcioSeleccionado
+        );
+
+        return encontrado?.nombre || 'Sin consorcio';
+    }
+
+    private registrarConsorcio(
+        id?: number | null,
+        nombre?: string | null
+    ): void {
+        if (!id) {
+            return;
+        }
+
+        if (!this.consorcios.some((item) => item.id === id)) {
+            this.consorcios = [
+                ...this.consorcios,
+                {
+                    id,
+                    nombre: nombre || 'Consorcio',
+                    activo: false
+                }
+            ];
+        }
+
+        this.consorcioSeleccionado = id;
     }
 
     onActivoChange(): void {
@@ -201,6 +259,13 @@ export class PreoperacionalComponent implements OnInit {
 
                     this.yaRealizada = resp.ya_realizada;
                     this.inspeccionHoy = resp.inspeccion_hoy;
+
+                    if (this.inspeccionHoy?.consorcio_id) {
+                        this.registrarConsorcio(
+                            this.inspeccionHoy.consorcio_id,
+                            this.inspeccionHoy.consorcio_nombre
+                        );
+                    }
 
                     // =====================================================
                     // LECTURA ACTUAL DEL ACTIVO
@@ -331,6 +396,13 @@ export class PreoperacionalComponent implements OnInit {
                     );
 
                     this.inspeccion = resp.data;
+
+                    if (this.inspeccion?.consorcio_id) {
+                        this.registrarConsorcio(
+                            this.inspeccion.consorcio_id,
+                            this.inspeccion.consorcio_nombre
+                        );
+                    }
 
                     // =====================================================
                     // RECUPERAR RESPUESTAS
@@ -485,13 +557,24 @@ export class PreoperacionalComponent implements OnInit {
         }
 
         this.inspeccionService
-            .iniciarInspeccion(tipoActivo, activoId)
+            .iniciarInspeccion(
+                tipoActivo,
+                activoId,
+                this.consorcioSeleccionado
+            )
             .subscribe({
 
                 next: (resp: any) => {
 
                     const inspeccion =
                         resp.data;
+
+                    if (inspeccion?.consorcio_id) {
+                        this.registrarConsorcio(
+                            inspeccion.consorcio_id,
+                            inspeccion.consorcio_nombre
+                        );
+                    }
 
                     console.log(
                         'Respuesta iniciar inspección:',

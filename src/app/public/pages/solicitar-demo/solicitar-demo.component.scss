@@ -1,16 +1,16 @@
-$dark: #06111f;
-$dark-2: #081625;
-$dark-3: #0b1b2d;
-$dark-4: #10243a;
+$dark: var(--color-dark-deep);
+$dark-2: var(--color-navy-deep);
+$dark-3: var(--color-navy-dark);
+$dark-4: var(--color-navy-soft);
 
-$white: #f5f7f8;
-$white-soft: #dfe5ea;
+$white: var(--color-white-soft);
+$white-soft: var(--color-border-soft-2);
 
-$gray: #91a0af;
-$gray-dark: #627284;
+$gray: var(--color-slate-light);
+$gray-dark: var(--color-slate-muted);
 
-$yellow: #d7aa32;
-$yellow-light: #e5bd50;
+$yellow: var(--color-gold);
+$yellow-light: var(--color-gold-alt);
 
 $border: rgba(255, 255, 255, 0.09);
 $border-light: rgba(255, 255, 255, 0.14);
@@ -832,7 +832,7 @@ a {
   align-items: center;
   justify-content: center;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   background: #25d366;
 
@@ -851,7 +851,7 @@ a {
 
 
 .whatsapp-float:hover {
-  color: #ffffff;
+  color: var(--color-white);
 
   transform:
     translateY(-4px)

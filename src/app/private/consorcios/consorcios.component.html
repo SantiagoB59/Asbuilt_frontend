@@ -1,0 +1,500 @@
+<div class="content">
+
+  <section class="consorcios-page">
+
+    <!-- ===================================================== -->
+    <!-- HEADER                                                -->
+    <!-- ===================================================== -->
+
+    <div class="page-header">
+
+      <div>
+        <h2 class="page-title">Consorcios</h2>
+        <p class="page-subtitle">
+          Administra los consorcios que se asocian a tanqueos y
+          preoperacionales. El logo y los datos se usan en las
+          cabeceras de los reportes.
+        </p>
+      </div>
+
+      <button class="btn-primary" (click)="abrirCrear()">
+        <i class="fas fa-plus"></i>
+        Nuevo Consorcio
+      </button>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- ESTADÍSTICAS                                          -->
+    <!-- ===================================================== -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-value">{{ totalConsorcios }}</div>
+        <div class="stat-label">Total consorcios</div>
+      </div>
+
+      <div class="stat-card stat-card--green">
+        <div class="stat-value">{{ totalActivos }}</div>
+        <div class="stat-label">Activos</div>
+      </div>
+
+      <div class="stat-card stat-card--red">
+        <div class="stat-value">{{ totalInactivos }}</div>
+        <div class="stat-label">Inactivos</div>
+      </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- FILTROS                                               -->
+    <!-- ===================================================== -->
+
+    <div class="filters-bar">
+
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+
+        <input
+          type="text"
+          placeholder="Buscar nombre, NIT, ciudad, correo…"
+          [(ngModel)]="searchTerm" />
+      </div>
+
+      <select [(ngModel)]="filtroEstado" class="filter-select">
+        <option value="">Todos los estados</option>
+        <option value="activo">Activos</option>
+        <option value="inactivo">Inactivos</option>
+      </select>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- ERROR                                                 -->
+    <!-- ===================================================== -->
+
+    <div *ngIf="error && !showModal" class="alert-error">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ error }}
+      <button type="button" (click)="error = ''">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- TABLA                                                 -->
+    <!-- ===================================================== -->
+
+    <div class="table-card">
+
+      <div class="table-card-header">
+
+        <div>
+          <h2>Consorcios registrados</h2>
+          <p>
+            Información usada en las cabeceras de los reportes
+            de tanqueo y preoperacional.
+          </p>
+        </div>
+
+        <div class="record-count">
+          {{ consorciosFiltrados.length }} registros
+        </div>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Consorcio</th>
+              <th>NIT</th>
+              <th>Ubicación</th>
+              <th>Contacto</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <!-- LOADING -->
+            <tr *ngIf="cargando">
+              <td colspan="6" class="loading-row">
+                <div class="spinner"></div>
+                Cargando consorcios...
+              </td>
+            </tr>
+
+            <!-- EMPTY -->
+            <tr *ngIf="!cargando && consorciosFiltrados.length === 0">
+              <td colspan="6" class="empty-row">
+                <i class="fas fa-building"></i>
+
+                <h3>No existen consorcios registrados</h3>
+
+                <p *ngIf="consorcios.length === 0">
+                  Crea el primer consorcio con el botón
+                  «Nuevo Consorcio».
+                </p>
+
+                <p *ngIf="consorcios.length > 0">
+                  No hay consorcios que coincidan con los filtros.
+                </p>
+              </td>
+            </tr>
+
+            <!-- FILAS -->
+            <tr
+              *ngFor="let consorcio of consorciosFiltrados; trackBy: trackById"
+              class="table-row"
+              [class.row-inactivo]="consorcio.activo === false">
+
+              <!-- CONSORCIO -->
+              <td>
+                <div class="consorcio-cell">
+
+                  <div class="consorcio-logo">
+                    <img
+                      *ngIf="urlLogo(consorcio) as logoUrl"
+                      [src]="logoUrl"
+                      [alt]="consorcio.nombre" />
+
+                    <i *ngIf="!urlLogo(consorcio)" class="fas fa-building"></i>
+                  </div>
+
+                  <div class="consorcio-name">
+                    <strong>{{ consorcio.nombre }}</strong>
+                    <small *ngIf="consorcio.email">
+                      {{ consorcio.email }}
+                    </small>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- NIT -->
+              <td>
+                {{ consorcio.nit || '—' }}
+              </td>
+
+              <!-- UBICACIÓN -->
+              <td>
+                <span *ngIf="consorcio.direccion || consorcio.ciudad">
+                  {{ consorcio.direccion || '' }}
+                  <small *ngIf="consorcio.ciudad">
+                    {{ consorcio.direccion ? ' · ' : '' }}{{ consorcio.ciudad }}
+                  </small>
+                </span>
+                <span *ngIf="!consorcio.direccion && !consorcio.ciudad">—</span>
+              </td>
+
+              <!-- CONTACTO -->
+              <td>
+                <span *ngIf="consorcio.telefono">
+                  <i class="fas fa-phone"></i>
+                  {{ consorcio.telefono }}
+                </span>
+                <span *ngIf="!consorcio.telefono">—</span>
+              </td>
+
+              <!-- ESTADO -->
+              <td>
+                <span
+                  class="estado"
+                  [class.estado-activo]="consorcio.activo !== false"
+                  [class.estado-inactivo]="consorcio.activo === false">
+                  {{ consorcio.activo === false ? 'Inactivo' : 'Activo' }}
+                </span>
+              </td>
+
+              <!-- ACCIONES -->
+              <td>
+                <div class="row-actions">
+
+                  <button
+                    type="button"
+                    class="btn-row btn-row--editar"
+                    (click)="abrirEditar(consorcio)">
+                    <i class="fas fa-pen"></i>
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-row btn-row--eliminar"
+                    *ngIf="consorcio.activo !== false"
+                    (click)="pedirEliminar(consorcio)">
+                    <i class="fas fa-trash"></i>
+                    Desactivar
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- MODAL CREAR / EDITAR                                  -->
+  <!-- ===================================================== -->
+
+  <div
+    *ngIf="showModal"
+    class="modal-backdrop"
+    (click)="cerrarModal()">
+
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h3>{{ tituloModal }}</h3>
+          <p>
+            {{
+              esEdicion
+                ? 'Actualiza los datos o reemplaza el logo del consorcio.'
+                : 'Completa la información para registrar un nuevo consorcio.'
+            }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="cerrarModal()">
+          <i class="fas fa-times-circle"></i>
+        </button>
+      </div>
+
+      <form (ngSubmit)="guardar()" class="modal-form">
+
+        <!-- ERROR MODAL -->
+        <div *ngIf="error" class="alert-error alert-error--modal">
+          <i class="fas fa-exclamation-triangle"></i>
+          {{ error }}
+        </div>
+
+        <!-- INFORMACIÓN GENERAL -->
+        <div class="form-section">
+
+          <div class="form-section-title">
+            <i class="fas fa-building"></i>
+            Información general
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label>
+                Nombre del consorcio
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="text"
+                placeholder="Ej. Consorcio Vial del Norte"
+                [(ngModel)]="formulario.nombre"
+                name="nombre" />
+            </div>
+
+            <div class="form-field">
+              <label>NIT</label>
+
+              <input
+                type="text"
+                placeholder="Ej. 900123456-7"
+                [(ngModel)]="formulario.nit"
+                name="nit" />
+            </div>
+
+            <div class="form-field">
+              <label>Ciudad</label>
+
+              <input
+                type="text"
+                placeholder="Ej. Bogotá"
+                [(ngModel)]="formulario.ciudad"
+                name="ciudad" />
+            </div>
+
+            <div class="form-field">
+              <label>Teléfono</label>
+
+              <input
+                type="text"
+                placeholder="Ej. 300 123 4567"
+                [(ngModel)]="formulario.telefono"
+                name="telefono" />
+            </div>
+
+            <div class="form-field">
+              <label>Correo electrónico</label>
+
+              <input
+                type="email"
+                placeholder="correo@empresa.com"
+                [(ngModel)]="formulario.email"
+                name="email" />
+            </div>
+
+            <div class="form-field">
+              <label>Estado</label>
+
+              <select
+                [(ngModel)]="formulario.activo"
+                name="activo">
+                <option [ngValue]="true">Activo</option>
+                <option [ngValue]="false">Inactivo</option>
+              </select>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label>Dirección</label>
+
+              <input
+                type="text"
+                placeholder="Dirección principal"
+                [(ngModel)]="formulario.direccion"
+                name="direccion" />
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- LOGO -->
+        <div class="form-section">
+
+          <div class="form-section-title">
+            <i class="fas fa-image"></i>
+            Logo del consorcio
+          </div>
+
+          <div class="logo-editor">
+
+            <div class="logo-editor-preview">
+              <img
+                *ngIf="logoPreview"
+                [src]="logoPreview"
+                alt="Vista previa del logo" />
+
+              <img
+                *ngIf="!logoPreview && consorcioEditando && urlLogo(consorcioEditando)"
+                [src]="urlLogo(consorcioEditando) || ''"
+                alt="Logo actual" />
+
+              <div
+                *ngIf="!logoPreview && (!consorcioEditando || !urlLogo(consorcioEditando))"
+                class="logo-editor-empty">
+                <i class="fas fa-building"></i>
+                <span>Sin logo</span>
+              </div>
+            </div>
+
+            <div class="logo-editor-actions">
+              <label class="btn-file">
+                <i class="fas fa-upload"></i>
+                Seleccionar imagen
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  (change)="seleccionarLogo($event)" />
+              </label>
+
+              <button
+                type="button"
+                class="btn-link"
+                *ngIf="logo || logoPreview"
+                (click)="quitarLogo()">
+                Quitar selección
+              </button>
+
+              <small>
+                PNG o JPG. Tamaño recomendado: 600 × 300 px.
+                Si no seleccionas un logo al editar, se conserva el actual.
+              </small>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn-cancel"
+            [disabled]="guardando"
+            (click)="cerrarModal()">
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn-save"
+            [disabled]="guardando">
+            <span *ngIf="!guardando">Guardar</span>
+            <span *ngIf="guardando">Guardando…</span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- CONFIRMAR DESACTIVACIÓN                               -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="showConfirm" class="modal-backdrop">
+
+    <div class="confirm-modal">
+
+      <div class="confirm-icon">
+        <i class="fas fa-exclamation-triangle"></i>
+      </div>
+
+      <h4>
+        ¿Desactivar el consorcio
+        <strong>{{ consorcioParaEliminar?.nombre }}</strong>?
+      </h4>
+
+      <p>
+        Los tanqueos y preoperacionales históricos se conservarán.
+      </p>
+
+      <div class="confirm-actions">
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="cancelarEliminar()">
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="btn-danger"
+          (click)="confirmarEliminar()">
+          Sí, desactivar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

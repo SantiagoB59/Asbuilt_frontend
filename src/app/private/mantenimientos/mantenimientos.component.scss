@@ -6,22 +6,22 @@
 // VARIABLES
 // ============================================================
 
-$red: #dc2626;
-$dark: #111827;
-$mid: #374151;
-$slate: #6b7280;
-$light: #f9fafb;
-$border: #e5e7eb;
+$red: var(--color-danger);
+$dark: var(--color-dark);
+$mid: var(--color-text);
+$slate: var(--color-slate);
+$light: var(--color-surface-soft);
+$border: var(--color-border);
 
-$green: #059669;
-$orange: #d97706;
+$green: var(--color-success);
+$orange: var(--color-warning);
 
-$blue: #2563eb;
-$blue_light: #3b82f6;
-$blue_dark: #172033;
+$blue: var(--color-primary);
+$blue_light: var(--color-primary-light);
+$blue_dark: var(--color-navy);
 
-$radius: 1.5rem;
-$radius-sm: 0.75rem;
+$radius: var(--radius-lg);
+$radius-sm: var(--radius);
 
 
 // ============================================================
@@ -34,7 +34,7 @@ $radius-sm: 0.75rem;
 
   padding: 24px;
 
-  background: #f5f7fa;
+  background: var(--color-surface-alt);
 }
 
 
@@ -55,9 +55,9 @@ padding: 22px 24px;
 
 margin-bottom: 18px;
 
-background: #172033;
+background: var(--color-navy);
 
-border: 1px solid #172033;
+border: 1px solid var(--color-navy);
 
 border-radius: 12px;
 
@@ -77,7 +77,7 @@ min-width: 0;
 
 margin: 0;
 
-color: #ffffff;
+color: var(--color-white);
 
 font-size: 1.55rem;
 
@@ -93,7 +93,7 @@ letter-spacing: -0.025em;
 
 margin: 7px 0 0;
 
-color: #cbd5e1;
+color: var(--color-border-strong);
 
 font-size: 0.86rem;
 
@@ -147,7 +147,7 @@ line-height: 1.5;
 
 .btn-primary:hover {
 
-  background: #1d4ed8;
+  background: var(--color-primary-hover);
 
   transform: translateY(-1px);
 
@@ -207,9 +207,9 @@ line-height: 1.5;
 
 .btn-secondary:hover {
 
-  background: #f8fafc;
+  background: var(--color-surface);
 
-  border-color: #cbd5e1;
+  border-color: var(--color-border-strong);
 
 }
 
@@ -231,11 +231,11 @@ line-height: 1.5;
 
   border-radius: 10px;
 
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
   color: $green;
 
-  border: 1px solid #d1fae5;
+  border: 1px solid var(--color-success-soft-2);
 
   cursor: pointer;
 
@@ -262,7 +262,7 @@ line-height: 1.5;
 
 .table-card {
 
-  background: #ffffff;
+  background: var(--color-white);
 
   border: 1px solid $border;
 
@@ -285,7 +285,7 @@ line-height: 1.5;
 
   margin-bottom: 18px !important;
 
-  background: #ffffff;
+  background: var(--color-white);
 
   border: 1px solid $border;
 
@@ -327,7 +327,7 @@ line-height: 1.5;
 
   color: $dark;
 
-  border: 1px solid #d9dee7;
+  border: 1px solid var(--color-border-soft-7);
 
   border-radius: 8px;
 
@@ -352,7 +352,7 @@ line-height: 1.5;
 
 .form-input::placeholder {
 
-  color: #9ca3af;
+  color: var(--color-text-light);
 
 }
 
@@ -391,7 +391,7 @@ select.form-input {
 
 .table-card {
 
-  background: #ffffff;
+  background: var(--color-white);
 
   border: 1px solid $border;
 
@@ -428,9 +428,9 @@ select.form-input {
 
 .data-table thead {
 
-  background: #111827;
+  background: var(--color-dark);
 
-  color: #ffffff;
+  color: var(--color-white);
 
   position: sticky;
 
@@ -446,7 +446,7 @@ select.form-input {
 
   text-align: left;
 
-  color: #ffffff;
+  color: var(--color-white);
 
   font-size: 0.72rem;
 
@@ -468,9 +468,9 @@ select.form-input {
 
 .data-table tbody tr {
 
-  background: #ffffff;
+  background: var(--color-white);
 
-  border-bottom: 1px solid #eef0f3;
+  border-bottom: 1px solid var(--color-border-soft-6);
 
   transition:
     background 0.15s ease;
@@ -479,21 +479,21 @@ select.form-input {
 
 .data-table tbody tr:nth-child(even) {
 
-  background: #f9fafb;
+  background: var(--color-surface-soft);
 
 }
 
 
 .data-table tbody tr:nth-child(odd) {
 
-  background: #ffffff;
+  background: var(--color-white);
 
 }
 
 
 .data-table tbody tr:hover {
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
 }
 
@@ -535,11 +535,11 @@ select.form-input {
 
   padding: 3px 7px;
 
-  background: #f1f5f9;
+  background: var(--color-surface-muted);
 
-  color: #111827;
+  color: var(--color-dark);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border-alt);
 
   border-radius: 5px;
 
@@ -555,7 +555,7 @@ select.form-input {
 
   margin-top: 2px;
 
-  color: #6b7280;
+  color: var(--color-slate);
 
   font-size: 0.73rem;
 }
@@ -567,7 +567,7 @@ select.form-input {
 
 .tipo {
 
-  color: #111827;
+  color: var(--color-dark);
 
   font-size: 0.83rem;
 
@@ -577,7 +577,7 @@ select.form-input {
 
 .conductor {
 
-  color: #374151;
+  color: var(--color-text);
 
   font-size: 0.82rem;
 }
@@ -585,7 +585,7 @@ select.form-input {
 
 .km {
 
-  color: #111827;
+  color: var(--color-dark);
 
   font-size: 0.82rem;
 
@@ -595,7 +595,7 @@ select.form-input {
 
 .text-muted {
 
-  color: #9ca3af;
+  color: var(--color-text-light);
 
   font-size: 0.76rem;
 
@@ -631,33 +631,33 @@ select.form-input {
 
 .badge-preventivo {
 
-  background: #dcfce7;
+  background: var(--color-success-bg);
 
-  color: #15803d;
+  color: var(--color-success-dark);
 }
 
 
 .badge-correctivo {
 
-  background: #fee2e2;
+  background: var(--color-danger-bg);
 
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 
 .badge-predictivo {
 
-  background: #dbeafe;
+  background: var(--color-primary-border);
 
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
 
 .badge-inspeccion {
 
-  background: #fef3c7;
+  background: var(--color-warning-bg);
 
-  color: #b45309;
+  color: var(--color-warning-dark);
 }
 
 
@@ -673,7 +673,7 @@ select.form-input {
 
   gap: 6px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
   font-size: 0.78rem;
 
@@ -687,7 +687,7 @@ select.form-input {
 
 .action-link:hover {
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
 }
 
@@ -709,7 +709,7 @@ select.form-input {
 
   text-align: center;
 
-  color: #6b7280;
+  color: var(--color-slate);
 
   font-size: 0.86rem;
 }
@@ -721,7 +721,7 @@ select.form-input {
 
   margin-bottom: 12px;
 
-  color: #cbd5e1;
+  color: var(--color-border-strong);
 
   font-size: 38px;
 }
@@ -750,7 +750,7 @@ select.form-input {
 
   margin-right: 8px;
 
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
 
   border-top-color: $blue;
 
@@ -872,7 +872,7 @@ select.form-input {
 
   border-radius: 12px;
 
-  background: #f8fafc;
+  background: var(--color-surface);
 
   border: none;
 

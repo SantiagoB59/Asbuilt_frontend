@@ -272,6 +272,13 @@ setActiveByUrl(url: string) {
           icon: 'fas fa-users',
           route: '/dashboard/usuarios',
           roles: ['admin']
+        },
+        {
+          key: 'consorcios',
+          label: 'Consorcios',
+          icon: 'fas fa-building',
+          route: '/dashboard/consorcios',
+          roles: ['admin', 'administrador', 'supervisor']
         }
       ]
     },
@@ -419,6 +426,7 @@ setActiveByUrl(url: string) {
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
       case 'tanqueo':
       case 'tanqueo-admin':
+      case 'consorcios':
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
 
       default:

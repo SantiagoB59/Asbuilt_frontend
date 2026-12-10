@@ -218,6 +218,16 @@
 
                     </div>
 
+                    <div>
+                        <small class="text-blue-100 uppercase">
+                            Consorcio
+                        </small>
+
+                        <div class="font-semibold text-base sm:text-lg">
+                            {{ consorcioSeleccionadoNombre }}
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -280,6 +290,40 @@
                     Antes de iniciar la operación debes realizar la inspección
                     preoperacional completa del vehículo o maquinaria.
                 </p>
+
+                <div class="mt-6 text-left">
+                    <label class="text-xs font-bold uppercase text-slate-500">
+                        Consorcio
+                    </label>
+
+                    <select
+                        [(ngModel)]="consorcioSeleccionado"
+                        class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-slate-800 outline-none focus:border-blue-500">
+
+                        <option [ngValue]="null">
+                            Sin consorcio
+                        </option>
+
+                        <option
+                            *ngFor="let consorcio of consorcios"
+                            [ngValue]="consorcio.id">
+                            {{ consorcio.nombre }}
+                        </option>
+
+                    </select>
+
+                    <p class="mt-2 text-xs text-slate-500">
+                        El logo y los datos de este consorcio se usarán
+                        en la cabecera del preoperacional.
+                    </p>
+
+                    <p
+                        *ngIf="consorcios.length === 0"
+                        class="mt-1 text-xs text-amber-700">
+                        No hay consorcios creados. Puedes iniciar sin
+                        consorcio o crearlo en Administración › Consorcios.
+                    </p>
+                </div>
 
                 <button type="button" (click)="iniciarInspeccion()"
                     class="mt-7 w-full bg-blue-600 hover:bg-blue-700 transition text-white rounded-2xl py-4 text-base sm:text-lg font-bold shadow-lg">
@@ -882,7 +926,7 @@
                 <!-- HEADER -->
 
                 <div
-                    class="bg-gradient-to-r from-[#0F172A] via-[#172554] to-[#1E293B] text-white px-5 sm:px-8 py-5 sm:py-6 flex justify-between items-center">
+                    class="preop-header-gradient text-white px-5 sm:px-8 py-5 sm:py-6 flex justify-between items-center">
 
                     <div class="min-w-0">
 

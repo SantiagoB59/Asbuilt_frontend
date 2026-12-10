@@ -201,6 +201,8 @@ export class FlotaComponent implements OnInit {
       OPERATIVO: 'bg-green-100 text-green-700',
       OPERATIVA: 'bg-green-100 text-green-700',
 
+      PROGRAMADO: 'bg-blue-100 text-blue-700',
+
       TALLER: 'bg-yellow-100 text-yellow-700',
 
       INACTIVO: 'bg-red-100 text-red-700',

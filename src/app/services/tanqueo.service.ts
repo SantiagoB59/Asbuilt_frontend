@@ -29,6 +29,10 @@ export interface Tanqueo {
 
   vehiculo_id?: number | null;
   maquinaria_id?: number | null;
+  consorcio_id?: number | null;
+  consorcio?: string | null;
+  consorcio_nombre?: string | null;
+  consorcio_logo?: string | null;
   tipo_activo?: 'VEHICULO' | 'MAQUINARIA';
   activo_id?: number;
   activo_nombre?: string;
@@ -72,7 +76,11 @@ export interface MetricasTanqueo {
     rendimiento_promedio: number | null;
     costo_por_unidad: number | null;
     precio_galon_promedio: number | null;
+    alertas_rendimiento?: number;
+    tolerancia_rendimiento?: number;
   };
+  tolerancia_rendimiento?: number;
+  alertas_rendimiento?: any[];
   por_activo: any[];
   por_mes: any[];
   por_operador: any[];
@@ -86,6 +94,7 @@ export interface FiltrosTanqueo {
   usuario_id?: number;
   vehiculo_id?: number;
   maquinaria_id?: number;
+  consorcio_id?: number;
   estado?: string;
 }
 
@@ -120,6 +129,7 @@ export class TanqueoService {
     galones: number;
     vehiculoId?: number | null;
     maquinariaId?: number | null;
+    consorcioId?: number | null;
     precioGalon?: number | null;
     tipoCombustible?: string;
     estacion?: string;
@@ -149,6 +159,16 @@ export class TanqueoService {
       formData.append(
         'maquinaria_id',
         String(data.maquinariaId)
+      );
+    }
+
+    if (
+      data.consorcioId !== null
+      && data.consorcioId !== undefined
+    ) {
+      formData.append(
+        'consorcio_id',
+        String(data.consorcioId)
       );
     }
 
@@ -230,6 +250,7 @@ export class TanqueoService {
       galones: number;
       vehiculoId?: number | null;
       maquinariaId?: number | null;
+      consorcioId?: number | null;
       precioGalon?: number | null;
       tipoCombustible?: string;
       estacion?: string;
@@ -259,6 +280,14 @@ export class TanqueoService {
         String(data.maquinariaId)
       );
     }
+
+    formData.append(
+      'consorcio_id',
+      data.consorcioId !== null
+        && data.consorcioId !== undefined
+        ? String(data.consorcioId)
+        : ''
+    );
 
     formData.append(
       'precio_galon',

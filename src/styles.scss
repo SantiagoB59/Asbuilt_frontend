@@ -1,4 +1,6 @@
 
+@import './styles/theme';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -75,10 +77,10 @@ select {
 
 :root {
 
-  --bg: #ffffff;
-  --text: #0f172a;
-  --card: #f8fafc;
-  --border: #e2e8f0;
+  --bg: var(--color-white);
+  --text: var(--color-dark-alt);
+  --card: var(--color-surface);
+  --border: var(--color-border-alt);
 
 }
 
@@ -89,10 +91,10 @@ select {
 
 .dark {
 
-  --bg: #0f172a;
-  --text: #e2e8f0;
-  --card: #1e293b;
-  --border: #334155;
+  --bg: var(--color-dark-alt);
+  --text: var(--color-border-alt);
+  --card: var(--color-slate-800);
+  --border: var(--color-text-strong);
 
 }
 

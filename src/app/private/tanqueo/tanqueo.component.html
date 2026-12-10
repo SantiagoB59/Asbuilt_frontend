@@ -16,6 +16,16 @@
         rendimiento real de la flota.
       </p>
     </div>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="abrirCrearTanqueo()">
+        <i class="fas fa-plus"></i>
+        Nuevo tanqueo
+      </button>
+    </div>
   </header>
 
   <!-- ===================================================== -->
@@ -27,7 +37,7 @@
     {{ mensaje }}
   </div>
 
-  <div *ngIf="error" class="message error">
+  <div *ngIf="error && !showModal" class="message error">
     <i class="fas fa-exclamation-triangle"></i>
     {{ error }}
   </div>
@@ -68,13 +78,31 @@
       <small>{{ m.resumen.activos }} activos</small>
     </div>
 
+    <div
+      class="metric-card metric-card--alert"
+      [class.metric-card--alert-ok]="!(m.resumen.alertas_rendimiento || 0)">
+      <strong>{{ m.resumen.alertas_rendimiento || 0 }}</strong>
+      <span class="metric-label">Alertas de rendimiento</span>
+      <small>
+        Desviación mayor a
+        {{ m.resumen.tolerancia_rendimiento || 3 }}%
+      </small>
+    </div>
+
   </section>
 
   <!-- ===================================================== -->
-  <!-- FORMULARIO (OPERADORES Y ROLES ADMINISTRATIVOS)       -->
+  <!-- MODAL: NUEVO / EDITAR TANQUEO                         -->
   <!-- ===================================================== -->
 
-  <section class="card form-card" #formCard>
+  <div
+    *ngIf="showModal"
+    class="modal-backdrop"
+    (click)="cerrarModal()">
+
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+
+      <section class="card form-card" #formCard>
 
     <div class="card-header">
       <div>
@@ -90,9 +118,18 @@
         </p>
       </div>
 
-      <div *ngIf="esEdicion" class="edit-badge">
-        <i class="fas fa-pen"></i>
-        Editando #{{ editandoId }}
+      <div class="header-tools">
+        <div *ngIf="esEdicion" class="edit-badge">
+          <i class="fas fa-pen"></i>
+          Editando #{{ editandoId }}
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="cerrarModal()">
+          <i class="fas fa-times"></i>
+        </button>
       </div>
     </div>
 
@@ -105,6 +142,11 @@
         </strong>
         o seleccionar uno nuevo.
       </span>
+    </div>
+
+    <div *ngIf="error" class="message error modal-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ error }}
     </div>
 
     <div class="form-grid">
@@ -133,6 +175,23 @@
         </select>
         <small *ngIf="activos.length === 0">
           {{ esAdmin ? 'No hay vehículos o maquinarias activos disponibles.' : 'No hay activos asignados a su usuario.' }}
+        </small>
+      </div>
+
+      <!-- CONSORCIO -->
+      <div class="field">
+        <label>Consorcio</label>
+        <select [(ngModel)]="consorcioSeleccionado">
+          <option [ngValue]="null">Sin consorcio</option>
+
+          <option
+            *ngFor="let consorcio of consorcios"
+            [ngValue]="consorcio.id">
+            {{ consorcio.nombre }}
+          </option>
+        </select>
+        <small *ngIf="consorcios.length === 0">
+          Crea un consorcio en Administración › Consorcios.
         </small>
       </div>
 
@@ -273,7 +332,6 @@
       <button
         type="button"
         class="btn-secondary"
-        *ngIf="esEdicion"
         [disabled]="cargando"
         (click)="cancelarEdicion()">
         Cancelar
@@ -292,7 +350,11 @@
       </button>
     </div>
 
-  </section>
+      </section>
+
+    </div>
+
+  </div>
 
   <!-- ===================================================== -->
   <!-- FILTROS -->
@@ -330,6 +392,19 @@
             {{ activo.tipo === 'VEHICULO' ? 'Vehículo' : 'Maquinaria' }}
             -
             {{ activo.nombre }}{{ activo.detalle ? ' · ' + activo.detalle : '' }}
+          </option>
+        </select>
+      </div>
+
+      <div class="field" *ngIf="esAdmin">
+        <label>Consorcio</label>
+        <select [(ngModel)]="filtroConsorcio">
+          <option [ngValue]="null">Todos</option>
+
+          <option
+            *ngFor="let consorcio of consorcios"
+            [ngValue]="consorcio.id">
+            {{ consorcio.nombre }}
           </option>
         </select>
       </div>
@@ -389,6 +464,7 @@
           <tr>
             <th>Fecha</th>
             <th>Activo</th>
+            <th *ngIf="esAdmin">Consorcio</th>
             <th *ngIf="esAdmin">Operador</th>
             <th>Galones</th>
             <th>Lectura</th>
@@ -406,6 +482,10 @@
             <td>
               <strong>{{ tanqueo.activo_nombre || '—' }}</strong>
               <small>{{ tanqueo.tipo_activo }}</small>
+            </td>
+
+            <td *ngIf="esAdmin">
+              {{ tanqueo.consorcio_nombre || '—' }}
             </td>
 
             <td *ngIf="esAdmin">
@@ -498,13 +578,15 @@
   <!-- RANKING -->
   <!-- ===================================================== -->
 
-  <section class="card ranking-card" *ngIf="metricas?.por_activo?.length">
+  <section class="card ranking-card">
 
     <div class="card-header">
       <div>
         <h2>Rendimiento por activo</h2>
         <p>
-          Calculado con la lectura capturada entre tanqueos.
+          Información consolidada por cada vehículo o maquinaria.
+          El indicador compara el último tramo contra la
+          referencia histórica del activo.
         </p>
       </div>
 
@@ -513,7 +595,44 @@
       </div>
     </div>
 
-    <div class="table-responsive">
+    <div *ngIf="!metricas" class="empty">
+      Cargando información de rendimiento...
+    </div>
+
+    <div
+      *ngIf="metricas && !metricas.por_activo?.length"
+      class="empty">
+      Todavía no hay tanqueos suficientes para calcular el
+      rendimiento por vehículo o maquinaria.
+    </div>
+
+    <div
+      class="rendimiento-alerta-box"
+      *ngIf="metricas?.alertas_rendimiento?.length">
+      <div class="rendimiento-alerta-title">
+        <i class="fas fa-triangle-exclamation"></i>
+        Rendimiento fuera de rango
+      </div>
+
+      <p>
+        Estos activos superan la tolerancia de
+        ±{{ metricas?.tolerancia_rendimiento || 3 }}% frente a su
+        referencia histórica:
+      </p>
+
+      <div class="rendimiento-alerta-chips">
+        <span
+          class="rendimiento-alerta-chip"
+          *ngFor="let alerta of metricas?.alertas_rendimiento">
+          {{ alerta.activo_nombre }}
+          <strong>{{ alerta.desviacion_porcentual }}%</strong>
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="table-responsive"
+      *ngIf="metricas?.por_activo?.length">
       <table>
         <thead>
           <tr>
@@ -522,6 +641,10 @@
             <th>Galones</th>
             <th>Recorrido / horas</th>
             <th>Rendimiento</th>
+            <th>Actual</th>
+            <th>Referencia</th>
+            <th>Desviación</th>
+            <th>Indicador</th>
             <th>Costo por unidad</th>
           </tr>
         </thead>
@@ -543,6 +666,38 @@
                 }}
               </strong>
               <small>{{ item.unidad === 'KM' ? 'km/gal' : 'h/gal' }}</small>
+            </td>
+            <td>
+              {{
+                item.rendimiento_actual != null
+                  ? (item.rendimiento_actual | number:'1.2-2')
+                  : '—'
+              }}
+            </td>
+            <td>
+              {{
+                item.rendimiento_referencia != null
+                  ? (item.rendimiento_referencia | number:'1.2-2')
+                  : '—'
+              }}
+            </td>
+            <td>
+              <span
+                class="desviacion"
+                *ngIf="item.desviacion_porcentual != null"
+                [ngClass]="estadoRendimientoClass(item.estado_rendimiento)">
+                {{ item.desviacion_porcentual > 0 ? '+' : '' }}{{
+                  item.desviacion_porcentual
+                }}%
+              </span>
+              <span *ngIf="item.desviacion_porcentual == null">—</span>
+            </td>
+            <td>
+              <span
+                class="estado-rendimiento"
+                [ngClass]="estadoRendimientoClass(item.estado_rendimiento)">
+                {{ estadoRendimientoTexto(item.estado_rendimiento) }}
+              </span>
             </td>
             <td>
               {{
