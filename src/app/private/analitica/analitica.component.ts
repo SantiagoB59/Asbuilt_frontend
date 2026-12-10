@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AnaliticaService } from '../../services/analitica.service';
 
 @Component({
@@ -47,14 +46,53 @@ export class AnaliticaComponent implements OnInit {
     kmRecorridos: 0,
     crecimientoKm: 0,
     consumoPromedio: 0,
+    unidadConsumoPromedio: 'km/gal',
     eficienciaCombustible: 0,
+    galonesCombustible: 0,
     litrosCombustible: 0,
+    tanqueos: 0,
+    precioGalonPromedio: 0,
+    alertasRendimiento: 0,
     costoCombustible: 0,
     costoMantenimiento: 0,
     mantenimientosPendientes: 0,
     disponibilidad: 0,
     alertasActivas: 0,
     alertasCriticas: 0
+  };
+
+
+  // =========================================================
+  // TANQUEO REAL
+  // =========================================================
+
+  tanqueo = {
+    resumen: {
+      tanqueos: 0,
+      activos: 0,
+      total_galones: 0,
+      total_costo: 0,
+      recorrido_total: 0,
+      rendimiento_promedio: null as number | null,
+      costo_por_unidad: null as number | null,
+      precio_galon_promedio: null as number | null,
+      alertas_rendimiento: 0,
+      tolerancia_rendimiento: 3
+    },
+    por_activo: [] as any[],
+    alertas_rendimiento: [] as any[],
+    tolerancia_rendimiento: 3
+  };
+
+  combustible = {
+    tipoCalculo: '',
+    fuente: '',
+    galonesTotales: 0,
+    costoTotal: 0,
+    precioGalonPromedio: null as number | null,
+    rendimientoPromedio: null as number | null,
+    alertasRendimiento: 0,
+    toleranciaRendimiento: 3
   };
 
 
@@ -170,6 +208,16 @@ export class AnaliticaComponent implements OnInit {
 
   graficaKm: any[] = [];
 
+  chartPuntos = '';
+
+  chartArea = '';
+
+  chartMax = 0;
+
+  chartYLabels: number[] = [0, 0, 0, 0, 0];
+
+  chartXLabels: string[] = [];
+
 
   // =========================================================
   // FECHA ACTUALIZACIÓN
@@ -183,7 +231,8 @@ export class AnaliticaComponent implements OnInit {
   // =========================================================
 
   constructor(
-    private analiticaService: AnaliticaService
+    private analiticaService: AnaliticaService,
+    private router: Router
   ) {}
 
 
@@ -233,6 +282,66 @@ export class AnaliticaComponent implements OnInit {
 
 
   // =========================================================
+  // CAMBIAR INDICADOR DEL RANKING
+  // =========================================================
+
+  cambiarRanking(): void {
+    this.cargarDashboard();
+  }
+
+
+  // =========================================================
+  // NAVEGACIÓN A MÓDULOS RELACIONADOS
+  // =========================================================
+
+  irA(ruta: string): void {
+    this.router.navigate(['/private', ruta]);
+  }
+
+
+  // =========================================================
+  // ESTADO DE RENDIMIENTO (TANQUEO)
+  // =========================================================
+
+  estadoRendimientoTexto(estado: string): string {
+
+    switch (estado) {
+
+      case 'NORMAL':
+        return 'Normal';
+
+      case 'ANORMAL_ALTO':
+        return 'Anormal alto';
+
+      case 'ANORMAL_BAJO':
+        return 'Anormal bajo';
+
+      default:
+        return 'Sin datos';
+    }
+  }
+
+
+  estadoRendimientoClass(estado: string): string {
+
+    switch (estado) {
+
+      case 'NORMAL':
+        return 'rendimiento-normal';
+
+      case 'ANORMAL_ALTO':
+        return 'rendimiento-alto';
+
+      case 'ANORMAL_BAJO':
+        return 'rendimiento-bajo';
+
+      default:
+        return 'rendimiento-sin-datos';
+    }
+  }
+
+
+  // =========================================================
   // ACTUALIZAR DASHBOARD
   // =========================================================
 
@@ -254,7 +363,8 @@ export class AnaliticaComponent implements OnInit {
       .obtenerDashboard(
         this.periodoSeleccionado,
         this.tipoActivo,
-        this.activoSeleccionado
+        this.activoSeleccionado,
+        this.rankingSeleccionado
       )
       .subscribe({
 
@@ -467,6 +577,154 @@ export class AnaliticaComponent implements OnInit {
         respuesta.graficaKm;
 
     }
+
+
+    // =======================================================
+    // TANQUEO REAL
+    // =======================================================
+
+    if (respuesta.tanqueo) {
+
+      this.tanqueo = {
+        ...this.tanqueo,
+        ...respuesta.tanqueo,
+        resumen: {
+          ...this.tanqueo.resumen,
+          ...(respuesta.tanqueo.resumen || {})
+        }
+      };
+
+    }
+
+
+    // =======================================================
+    // COMBUSTIBLE
+    // =======================================================
+
+    if (respuesta.combustible) {
+
+      this.combustible = {
+        ...this.combustible,
+        ...respuesta.combustible
+      };
+
+    }
+
+
+    this.construirGraficaKm();
+
+  }
+
+
+  // =========================================================
+  // GRÁFICA REAL DE KILÓMETROS
+  // =========================================================
+
+  private construirGraficaKm(): void {
+
+    const datos = (this.graficaKm || []).map((d) => ({
+      fecha: d.fecha,
+      valor: Number(d.valor) || 0
+    }));
+
+    if (!datos.length) {
+
+      this.chartPuntos = '';
+      this.chartArea = '';
+      this.chartMax = 0;
+      this.chartYLabels = [0, 0, 0, 0, 0];
+      this.chartXLabels = [];
+      return;
+    }
+
+    const max = Math.max(
+      ...datos.map((d) => d.valor),
+      0
+    );
+
+    if (max <= 0) {
+
+      this.chartPuntos = '';
+      this.chartArea = '';
+      this.chartMax = 0;
+      this.chartYLabels = [0, 0, 0, 0, 0];
+      this.chartXLabels = [];
+      return;
+    }
+
+    const escala = max;
+
+    const ancho = 600;
+    const alto = 220;
+    const margenSuperior = 20;
+
+    const paso = datos.length > 1
+      ? ancho / (datos.length - 1)
+      : ancho;
+
+    const puntos = datos.map((d, i) => {
+
+      const x = datos.length > 1
+        ? i * paso
+        : ancho / 2;
+
+      const y = (
+        alto -
+        margenSuperior -
+        (d.valor / escala) * (alto - margenSuperior * 2)
+      );
+
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+
+    this.chartPuntos = puntos.join(' ');
+
+    this.chartArea = (
+      `M0,${alto} ` +
+      puntos.map((p) => `L${p}`).join(' ') +
+      ` L${ancho},${alto} Z`
+    );
+
+    this.chartMax = max;
+
+    this.chartYLabels = [
+      max,
+      max * 0.75,
+      max * 0.5,
+      max * 0.25,
+      0
+    ];
+
+    const cantidadEtiquetas = Math.min(7, datos.length);
+
+    const indices: number[] = [];
+
+    for (let i = 0; i < cantidadEtiquetas; i++) {
+
+      const indice = Math.round(
+        i * (datos.length - 1) / Math.max(cantidadEtiquetas - 1, 1)
+      );
+
+      if (!indices.includes(indice)) {
+        indices.push(indice);
+      }
+    }
+
+    this.chartXLabels = indices.map((indice) => {
+
+      const fecha = new Date(
+        `${datos[indice].fecha}T00:00:00`
+      );
+
+      if (isNaN(fecha.getTime())) {
+        return datos[indice].fecha;
+      }
+
+      return fecha.toLocaleDateString('es-CO', {
+        day: '2-digit',
+        month: '2-digit'
+      });
+    });
 
   }
 

@@ -76,6 +76,10 @@ export interface MetricasTanqueo {
     rendimiento_promedio: number | null;
     costo_por_unidad: number | null;
     precio_galon_promedio: number | null;
+    unidad_rendimiento?: 'KM' | 'HORAS';
+    tipo_principal?: 'VEHICULO' | 'MAQUINARIA';
+    resumen_vehiculos?: any;
+    resumen_maquinaria?: any;
     alertas_rendimiento?: number;
     tolerancia_rendimiento?: number;
   };

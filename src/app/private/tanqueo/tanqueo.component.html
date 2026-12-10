@@ -69,7 +69,9 @@
         }}
       </strong>
       <span class="metric-label">Rendimiento promedio</span>
-      <small>km u horas por galón</small>
+      <small>
+        {{ m.resumen.unidad_rendimiento === 'KM' ? 'km/gal' : 'h/gal' }}
+      </small>
     </div>
 
     <div class="metric-card">

@@ -2216,3 +2216,212 @@ td small {
     gap: 7px;
   }
 }
+/* ============================================================
+   TANQUEO REAL Y ESTADOS
+============================================================ */
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 24px;
+  border: 1px dashed rgba(100, 116, 139, 0.35);
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.8);
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.tanqueo-empty {
+  margin-top: 16px;
+}
+
+.muted-value {
+  color: #94a3b8 !important;
+  font-weight: 600;
+}
+
+.fuel-source {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+.fuel-source.real {
+  color: #15803d;
+}
+
+.tanqueo-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tanqueo-summary-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.tanqueo-summary-card.alert {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.tanqueo-summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #eff6ff;
+  font-size: 18px;
+}
+
+.tanqueo-summary-card > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tanqueo-summary-card span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.tanqueo-summary-card strong {
+  margin-top: 2px;
+  font-size: 18px;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.tanqueo-summary-card small {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.tanqueo-table {
+  margin-top: 4px;
+}
+
+.estado-rendimiento {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.estado-rendimiento::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rendimiento-normal {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.rendimiento-alto {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.rendimiento-bajo {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.rendimiento-sin-datos {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.profitability-card.unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px dashed #cbd5e1;
+  background: #ffffff;
+}
+
+.profitability-card.unavailable h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.profitability-card.unavailable p {
+  margin: 0;
+  max-width: 760px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.profit-unavailable-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: #eff6ff;
+  font-size: 22px;
+}
+
+.profit-unavailable-cost {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.profit-unavailable-cost strong {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+@media (max-width: 1200px) {
+  .tanqueo-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .tanqueo-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .tanqueo-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -13,13 +13,15 @@ private apiUrl = `${environment.apiUrl}/api/analitica`;
   obtenerDashboard(
     periodo: string,
     tipoActivo: string,
-    activoId: string
+    activoId: string,
+    ranking: string = 'EFICIENCIA'
   ): Observable<any> {
 
     const params = new HttpParams()
       .set('periodo', periodo)
       .set('tipo_activo', tipoActivo)
-      .set('activo_id', activoId);
+      .set('activo_id', activoId)
+      .set('ranking', ranking);
 
     return this.http.get<any>(this.apiUrl, { params });
   }
