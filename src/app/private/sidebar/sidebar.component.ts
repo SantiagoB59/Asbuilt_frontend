@@ -181,7 +181,7 @@ setActiveByUrl(url: string) {
       key: 'dashboard',
       label: 'Mapa en Vivo',
       icon: 'fas fa-map-marked-alt',
-      route: '/dashboard',
+      route: '/dashboard/mapa',
       roles: ['admin', 'supervisor']
     },
     {

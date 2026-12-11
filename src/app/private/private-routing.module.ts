@@ -37,7 +37,7 @@ const routes: Routes = [
     canActivate: [AuthGuard],       // ← Guard solo aquí, se hereda a los hijos
     children: [
 
-      { path: '', redirectTo: 'mapa', pathMatch: 'full' },
+      { path: '', redirectTo: 'analitica', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
       { path: 'vehiculos', component: VehiculosComponent },
       { path: 'maquinaria', component: MaquinariaComponent },

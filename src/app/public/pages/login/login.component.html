@@ -16,6 +16,31 @@
 
 
   <!-- =====================================================
+       CARGA DE SESIÓN
+  ====================================================== -->
+
+  <div
+    class="login-loading-overlay"
+    *ngIf="isLoading">
+
+    <div class="login-loading-card">
+
+      <i class="fas fa-circle-notch fa-spin"></i>
+
+      <strong>
+        Ingresando...
+      </strong>
+
+      <span>
+        Cargando tu panel de analítica
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
        MAIN
   ====================================================== -->
 

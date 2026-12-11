@@ -1844,3 +1844,52 @@ body {
     height: 100svh;
   }
 }
+/* =========================================================
+   CARGA DE SESI�N
+   ========================================================= */
+
+.login-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.login-loading-card {
+  min-width: 250px;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(245, 192, 0, 0.45);
+  border-radius: 18px;
+  background: #0a0b0d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.login-loading-card i {
+  color: #f5c000;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.login-loading-card strong {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.login-loading-card span {
+  color: #b8b8b0;
+  font-size: 0.76rem;
+}
+
+

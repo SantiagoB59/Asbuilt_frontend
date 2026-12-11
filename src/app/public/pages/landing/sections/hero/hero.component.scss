@@ -551,7 +551,9 @@
 
   display: flex;
 
-  gap: 45px;
+  flex-wrap: wrap;
+
+  gap: 35px;
 
   margin-top: 65px;
 
@@ -753,9 +755,11 @@
 
   display: flex;
 
+  flex-wrap: wrap;
+
   align-items: center;
 
-  gap: 25px;
+  gap: 20px;
 
   color: var(--gray-dark);
 
@@ -2202,9 +2206,21 @@
   display: grid;
 
   grid-template-columns:
-    repeat(2, 1fr);
+    repeat(3, minmax(0, 1fr));
 
-  gap: 40px;
+  gap: 35px;
+}
+
+@media (max-width: 900px) {
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-links {
+    grid-template-columns: 1fr;
+  }
 }
 
 .footer-column {

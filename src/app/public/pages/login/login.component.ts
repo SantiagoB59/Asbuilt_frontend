@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/services/auth.service';
-import { finalize } from 'rxjs/operators';
 import { VehiculoService } from 'src/app/services/vehiculo.service';
 
 @Component({
@@ -63,17 +62,13 @@ currentYear = new Date().getFullYear();
     const { username, password } = this.loginForm.value;
 
     this.authService.login(username, password)
-      .pipe(
-        finalize(() => {
-          this.isLoading = false;
-        })
-      )
       .subscribe({
 
         next: (res) => {
 
           if (!res?.token) {
             this.isLoginFailed = true;
+            this.isLoading = false;
             return;
           }
 
@@ -93,26 +88,33 @@ currentYear = new Date().getFullYear();
 
             case 'supervisor':
 
-              this.router.navigate(['/dashboard']);
+              this.router.navigate(['/dashboard/analitica']);
               // this.verificarKmPendientes();
               break;
 
             case 'admin':
 
-              this.router.navigate(['/dashboard']);
+              this.router.navigate(['/dashboard/analitica']);
               // this.verificarKmPendientes();
               break;
 
             default:
 
-              this.router.navigate(['/dashboard']);
+              this.router.navigate(['/dashboard/analitica']);
               break;
           }
+
+          // Se mantiene el indicador visible mientras Angular
+          // termina de construir la vista de analítica.
+          setTimeout(() => {
+            this.isLoading = false;
+          }, 900);
 
         },
 
         error: () => {
           this.isLoginFailed = true;
+          this.isLoading = false;
         }
 
       });

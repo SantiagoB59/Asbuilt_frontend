@@ -94,13 +94,18 @@
     <div class="filter-group asset-filter">
       <label>Activo</label>
 
-      <select [(ngModel)]="activoSeleccionado" (ngModelChange)="cambiarActivo()">
+      <select
+        #assetSelect
+        [(ngModel)]="activoSeleccionado"
+        (ngModelChange)="cambiarActivo()">
 
         <option value="TODOS">
           Todos los activos
         </option>
 
-        <option *ngFor="let activo of activos" [value]="activo.id">
+        <option
+          *ngFor="let activo of activos"
+          [value]="activo.tipo + '-' + activo.id">
 
           {{ activo.nombre }}
 

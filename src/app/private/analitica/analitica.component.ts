@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { AnaliticaService } from '../../services/analitica.service';
 
@@ -8,6 +13,9 @@ import { AnaliticaService } from '../../services/analitica.service';
   styleUrls: ['./analitica.component.scss']
 })
 export class AnaliticaComponent implements OnInit {
+
+  @ViewChild('assetSelect')
+  assetSelect?: ElementRef<HTMLSelectElement>;
 
   // =========================================================
   // ESTADO
@@ -277,6 +285,20 @@ export class AnaliticaComponent implements OnInit {
   // =========================================================
 
   cambiarActivo(): void {
+
+    if (this.activoSeleccionado === 'TODOS') {
+
+      this.tipoActivo = 'TODOS';
+
+    } else {
+
+      const tipo = this.activoSeleccionado.split('-')[0];
+
+      this.tipoActivo = tipo === 'VEHICULO'
+        ? 'VEHICULOS'
+        : 'MAQUINARIA';
+    }
+
     this.cargarDashboard();
   }
 
@@ -359,12 +381,21 @@ export class AnaliticaComponent implements OnInit {
     this.cargando = true;
     this.error = '';
 
+    const activoTipo = this.activoSeleccionado === 'TODOS'
+      ? 'TODOS'
+      : this.activoSeleccionado.split('-')[0];
+
+    const activoId = this.activoSeleccionado === 'TODOS'
+      ? 'TODOS'
+      : this.activoSeleccionado.split('-')[1];
+
     this.analiticaService
       .obtenerDashboard(
         this.periodoSeleccionado,
         this.tipoActivo,
-        this.activoSeleccionado,
-        this.rankingSeleccionado
+        activoId,
+        this.rankingSeleccionado,
+        activoTipo
       )
       .subscribe({
 
@@ -410,13 +441,35 @@ export class AnaliticaComponent implements OnInit {
       return;
     }
 
+    const activoTipoSeleccionado =
+      this.activoSeleccionado !== 'TODOS'
+        ? this.activoSeleccionado.split('-')[0]
+        : null;
+
+    const activoIdSeleccionado =
+      this.activoSeleccionado !== 'TODOS'
+        ? Number(this.activoSeleccionado.split('-')[1])
+        : null;
+
 
     // =======================================================
     // ACTIVOS
     // =======================================================
 
     if (respuesta.activos) {
+
       this.activos = respuesta.activos;
+
+      // Angular puede reiniciar el valor visual del select cuando
+      // se reconstruyen las opciones. Se sincroniza con el modelo
+      // para conservar el activo seleccionado.
+      setTimeout(() => {
+
+        if (this.assetSelect) {
+          this.assetSelect.nativeElement.value =
+            this.activoSeleccionado;
+        }
+      });
     }
 
 
@@ -439,8 +492,19 @@ export class AnaliticaComponent implements OnInit {
     // =======================================================
 
     if (respuesta.consumoCombustible) {
+
       this.consumoCombustible =
         respuesta.consumoCombustible;
+
+      if (activoTipoSeleccionado === 'VEHICULO') {
+        this.consumoCombustible = this.consumoCombustible.filter(
+          (item) => String(item.unidad || '').includes('km')
+        );
+      } else if (activoTipoSeleccionado === 'MAQUINARIA') {
+        this.consumoCombustible = this.consumoCombustible.filter(
+          (item) => String(item.unidad || '').includes('h')
+        );
+      }
     }
 
 
@@ -449,8 +513,19 @@ export class AnaliticaComponent implements OnInit {
     // =======================================================
 
     if (respuesta.rendimientoActivos) {
+
       this.rendimientoActivos =
         respuesta.rendimientoActivos;
+
+      if (activoTipoSeleccionado === 'VEHICULO') {
+        this.rendimientoActivos = this.rendimientoActivos.filter(
+          (activo) => activo.unidad === 'km'
+        );
+      } else if (activoTipoSeleccionado === 'MAQUINARIA') {
+        this.rendimientoActivos = this.rendimientoActivos.filter(
+          (activo) => activo.unidad === 'h'
+        );
+      }
     }
 
 
@@ -554,6 +629,17 @@ export class AnaliticaComponent implements OnInit {
 
     }
 
+    if (activoIdSeleccionado) {
+
+      this.rankingMejores = this.rankingMejores.filter(
+        (activo) => Number(activo.id) === activoIdSeleccionado
+      );
+
+      this.rankingPeores = this.rankingPeores.filter(
+        (activo) => Number(activo.id) === activoIdSeleccionado
+      );
+    }
+
 
     // =======================================================
     // ÚLTIMAS ALERTAS
@@ -594,6 +680,13 @@ export class AnaliticaComponent implements OnInit {
         }
       };
 
+      if (activoTipoSeleccionado) {
+        this.tanqueo.por_activo = (
+          this.tanqueo.por_activo || []
+        ).filter(
+          (item) => item.tipo_activo === activoTipoSeleccionado
+        );
+      }
     }
 
 
