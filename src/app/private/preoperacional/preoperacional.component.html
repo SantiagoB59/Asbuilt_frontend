@@ -1171,7 +1171,7 @@
                             </h2>
 
                             <p class="text-blue-100 text-sm">
-                                Registra la lectura antes de iniciar la operación.
+                                Registra el {{ etiquetaLecturaLower }} antes de iniciar la operación.
                             </p>
 
                         </div>
@@ -1184,13 +1184,13 @@
                 <div class="p-5 sm:p-6">
 
                     <label class="block font-semibold text-slate-700 mb-2">
-                        Lectura del odómetro / horómetro
+                        {{ etiquetaLectura }} inicial
                     </label>
 
 
                     <input type="number" [(ngModel)]="lecturaInicial" min="0"
                         class="w-full border-2 border-slate-200 rounded-xl p-4 text-xl font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Ej: 125430">
+                        [placeholder]="placeholderLectura">
 
 
                     <div class="mt-5">
@@ -1264,7 +1264,7 @@
                             </h2>
 
                             <p class="text-green-100 text-sm">
-                                Registra la lectura al finalizar la operación.
+                                Registra el {{ etiquetaLecturaLower }} al finalizar la operación.
                             </p>
 
                         </div>
@@ -1277,13 +1277,13 @@
                 <div class="p-5 sm:p-6">
 
                     <label class="block font-semibold text-slate-700 mb-2">
-                        Lectura final del odómetro / horómetro
+                        {{ etiquetaLectura }} final
                     </label>
 
 
                     <input type="number" [(ngModel)]="lecturaFinal" min="0"
                         class="w-full border-2 border-slate-200 rounded-xl p-4 text-xl font-bold focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Ej: 125580">
+                        [placeholder]="placeholderLectura">
 
 
                     <div class="mt-5">

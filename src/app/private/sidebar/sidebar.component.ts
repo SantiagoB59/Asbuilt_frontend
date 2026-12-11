@@ -217,7 +217,7 @@ setActiveByUrl(url: string) {
       key: 'gestion',
       label: 'Gestión',
       icon: 'fas fa-tools',
-      roles: ['admin', 'supervisor', 'mecanico','operador'],
+      roles: ['admin', 'supervisor', 'mecanico'],
       children: [
         {
           key: 'plan',
@@ -231,14 +231,14 @@ setActiveByUrl(url: string) {
           label: 'Mantenimientos realizados vehiculos',
           icon: 'fas fa-solid fa-truck',
           route: '/dashboard/mantenimientos',
-          roles: ['admin', 'supervisor', 'mecanico','operador']
+          roles: ['admin', 'supervisor', 'mecanico']
         },
         {
           key: 'mantenimiento-maquinaria',
           label: 'Mantenimientos realizados maquinaria',
           icon: 'fas fa-tools',
           route: '/dashboard/mantenimiento-maquinaria',
-          roles: ['admin', 'supervisor', 'mecanico','operador']
+          roles: ['admin', 'supervisor', 'mecanico']
         }
       ]
     },

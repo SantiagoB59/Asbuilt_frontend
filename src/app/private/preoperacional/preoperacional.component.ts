@@ -137,6 +137,62 @@ export class PreoperacionalComponent implements OnInit {
 
     }
 
+    // ==========================================
+    // TIPO DE LECTURA SEGÚN EL ACTIVO
+    // ==========================================
+
+    get tipoMedicion(): string {
+
+        if (this.activo?.tipo === 'MAQUINARIA') {
+            return 'HOROMETRO';
+        }
+
+        if (this.activo?.tipo === 'VEHICULO') {
+
+            const tipoPlantilla = (
+                this.inspeccion?.tipo_medicion ||
+                this.plantilla?.tipo_medicion ||
+                'NINGUNO'
+            );
+
+            return tipoPlantilla === 'NINGUNO'
+                ? 'NINGUNO'
+                : 'KILOMETRAJE';
+        }
+
+        return (
+            this.inspeccion?.tipo_medicion ||
+            this.plantilla?.tipo_medicion ||
+            'NINGUNO'
+        );
+    }
+
+    get esHorometro(): boolean {
+        return this.tipoMedicion === 'HOROMETRO';
+    }
+
+    get etiquetaLectura(): string {
+        return this.esHorometro
+            ? 'Horómetro'
+            : 'Kilometraje';
+    }
+
+    get etiquetaLecturaLower(): string {
+        return this.etiquetaLectura.toLowerCase();
+    }
+
+    get placeholderLectura(): string {
+        return this.esHorometro
+            ? 'Ej: 4820'
+            : 'Ej: 125430';
+    }
+
+    get unidadLectura(): string {
+        return this.esHorometro
+            ? 'horas'
+            : 'km';
+    }
+
     cargarConsorcios(): void {
         this.consorcioService.listar(true).subscribe({
             next: (data) => {
@@ -452,8 +508,7 @@ export class PreoperacionalComponent implements OnInit {
                     // =====================================================
 
                     this.requiereLectura =
-                        this.inspeccion?.tipo_medicion === 'KILOMETRAJE' ||
-                        this.inspeccion?.tipo_medicion === 'HOROMETRO';
+                        this.tipoMedicion !== 'NINGUNO';
 
                     this.lecturaInicialRegistrada =
                         !this.requiereLectura ||
@@ -650,8 +705,7 @@ export class PreoperacionalComponent implements OnInit {
                     // =====================================================
 
                     this.requiereLectura =
-                        this.inspeccion?.tipo_medicion === 'KILOMETRAJE' ||
-                        this.inspeccion?.tipo_medicion === 'HOROMETRO';
+                        this.tipoMedicion !== 'NINGUNO';
 
                     // =====================================================
                     // PRELLENAR LECTURA ACTUAL

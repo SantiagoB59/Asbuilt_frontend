@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from '../guards/auth.guard';
+import { RoleGuard } from '../guards/role.guard';
 
 import { PrivateLayoutComponent } from './private-layout/private-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -41,18 +42,18 @@ const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'vehiculos', component: VehiculosComponent },
       { path: 'maquinaria', component: MaquinariaComponent },
-      { path: 'mantenimientos', component: MantenimientosComponent },
-      { path: 'mantenimiento-plan/:vehiculoId', component: MantenimientoPlanComponent },
-      { path: 'flota', component: FlotaComponent },
+      { path: 'mantenimientos', component: MantenimientosComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor', 'mecanico'] } },
+      { path: 'mantenimiento-plan/:vehiculoId', component: MantenimientoPlanComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor', 'mecanico'] } },
+      { path: 'flota', component: FlotaComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor'] } },
       { path: 'mapa', component: MapaComponent },
-      { path: 'plan-items', component: PlanItemComponent },
-      { path: 'mantenimiento-plan/:tipo/:id', component: MantenimientoPlanComponent },
+      { path: 'plan-items', component: PlanItemComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor'] } },
+      { path: 'mantenimiento-plan/:tipo/:id', component: MantenimientoPlanComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor', 'mecanico'] } },
       { path: 'viajes', component: ViajesComponent },
       { path: 'alertas', component: AlertasComponent },
       { path: 'reportes', component: ReportesComponent },
       {path: 'inspeccion-mensual/:tipo/:id',component: InspeccionMensualComponent},
       { path: 'verificacion-km', component: VerificacionKmComponent },
-      { path: 'mantenimiento-maquinaria', component: MantenimientosMaquinariaComponent },
+      { path: 'mantenimiento-maquinaria', component: MantenimientosMaquinariaComponent, canActivate: [RoleGuard], data: { roles: ['admin', 'administrador', 'supervisor', 'mecanico'] } },
       { path: 'preoperacional',component: PreoperacionalComponent},
       { path: 'activo-operador', component: ActivoOperadorComponent },
       {path: 'usuarios', component: UsuariosComponent},
