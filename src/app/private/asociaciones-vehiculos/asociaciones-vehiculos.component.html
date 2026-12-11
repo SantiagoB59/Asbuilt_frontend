@@ -1,0 +1,567 @@
+<div class="asociaciones-page">
+
+  <!-- ===================================================== -->
+  <!-- HEADER -->
+  <!-- ===================================================== -->
+
+  <header class="page-header">
+
+    <div class="header-info">
+
+      <span class="header-eyebrow">
+        Vehículos
+      </span>
+
+      <h1>
+        Asociaciones cabezote / no automotor
+      </h1>
+
+      <p>
+        Asocie un cabezote con un remolque, tanque, cama alta u otro
+        vehículo no automotor. El kilometraje que registre el cabezote
+        en su preoperacional se acumulará también en el vehículo asociado.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-primary"
+      (click)="abrirModal()">
+
+      <i class="fas fa-link"></i>
+      Nueva asociación
+
+    </button>
+
+  </header>
+
+
+  <!-- ===================================================== -->
+  <!-- ERROR -->
+  <!-- ===================================================== -->
+
+  <div
+    class="alert-error"
+    *ngIf="error">
+
+    <i class="fas fa-circle-exclamation"></i>
+    {{ error }}
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- RESUMEN -->
+  <!-- ===================================================== -->
+
+  <section class="summary-grid">
+
+    <div class="summary-card">
+
+      <span class="summary-icon blue">
+        <i class="fas fa-link"></i>
+      </span>
+
+      <div>
+        <span>Asociaciones activas</span>
+        <strong>{{ asociacionesActivas.length }}</strong>
+      </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+      <span class="summary-icon green">
+        <i class="fas fa-truck"></i>
+      </span>
+
+      <div>
+        <span>Tractomulas disponibles</span>
+        <strong>{{ automotores.length }}</strong>
+      </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+      <span class="summary-icon orange">
+        <i class="fas fa-trailer"></i>
+      </span>
+
+      <div>
+        <span>No automotores disponibles</span>
+        <strong>{{ noAutomotores.length }}</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- CARGANDO -->
+  <!-- ===================================================== -->
+
+  <div
+    class="loading-box"
+    *ngIf="cargando">
+
+    <i class="fas fa-circle-notch fa-spin"></i>
+    Cargando asociaciones...
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- ASOCIACIONES ACTIVAS -->
+  <!-- ===================================================== -->
+
+  <section
+    class="table-card"
+    *ngIf="!cargando">
+
+    <div class="table-card-header">
+
+      <div>
+        <h2>Asociaciones activas</h2>
+        <p>
+          Mientras estén activas, el kilometraje del cabezote avanza
+          el vehículo no automotor.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div
+      class="empty-state"
+      *ngIf="!asociacionesActivas.length">
+
+      <i class="fas fa-link"></i>
+
+      <strong>
+        No hay asociaciones activas
+      </strong>
+
+      <p>
+        Cree una asociación para que el kilometraje del cabezote
+        se sume al remolque o tanque.
+      </p>
+
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="abrirModal()">
+
+        Crear asociación
+
+      </button>
+
+    </div>
+
+
+    <div
+      class="table-responsive"
+      *ngIf="asociacionesActivas.length">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Cabezote</th>
+            <th>Vehículo no automotor</th>
+            <th>Lugar</th>
+            <th>Lectura inicial cabezote</th>
+            <th>Km acumulados</th>
+            <th>Km actual cabezote</th>
+            <th>Km actual no automotor</th>
+            <th>Desde</th>
+            <th>Acciones</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let a of asociacionesActivas">
+
+            <td>
+              <div class="asset-cell">
+                <span class="asset-avatar cabezote">
+                  <i class="fas fa-truck"></i>
+                </span>
+                <div>
+                  <strong>{{ a.cabezote_placa }}</strong>
+                  <small>{{ a.cabezote_tipo }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="asset-cell">
+                <span class="asset-avatar trailer">
+                  <i class="fas fa-trailer"></i>
+                </span>
+                <div>
+                  <strong>{{ a.no_automotor_placa }}</strong>
+                  <small>{{ a.no_automotor_tipo }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              {{ a.lugar || '—' }}
+            </td>
+
+            <td>
+              {{ a.km_cabezote_inicial | number:'1.0-0' }} km
+            </td>
+
+            <td>
+              <strong class="accent-value">
+                {{ a.km_acumulados | number:'1.0-0' }} km
+              </strong>
+            </td>
+
+            <td>
+              <strong>
+                {{ a.cabezote_km_actual | number:'1.0-0' }} km
+              </strong>
+              <small
+                class="block-muted"
+                *ngIf="a.ultima_lectura_cabezote != null">
+                Última lectura: {{ a.ultima_lectura_cabezote | number:'1.0-0' }}
+              </small>
+            </td>
+
+            <td>
+              {{ a.no_automotor_km_actual | number:'1.0-0' }} km
+            </td>
+
+            <td>
+              {{ formatearFecha(a.fecha_inicio) }}
+            </td>
+
+            <td>
+
+              <button
+                type="button"
+                class="btn-danger-outline"
+                (click)="desasociar(a)">
+
+                <i class="fas fa-unlink"></i>
+                Desasociar
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- HISTORIAL -->
+  <!-- ===================================================== -->
+
+  <section
+    class="table-card"
+    *ngIf="!cargando && asociacionesCerradas.length">
+
+    <div class="table-card-header">
+
+      <div>
+        <h2>Historial de asociaciones</h2>
+        <p>
+          Asociaciones que ya fueron cerradas.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Cabezote</th>
+            <th>No automotor</th>
+            <th>Lugar</th>
+            <th>Km acumulados</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let a of asociacionesCerradas">
+
+            <td>
+              <strong>{{ a.cabezote_placa }}</strong>
+              <small class="block-muted">{{ a.cabezote_tipo }}</small>
+            </td>
+
+            <td>
+              <strong>{{ a.no_automotor_placa }}</strong>
+              <small class="block-muted">{{ a.no_automotor_tipo }}</small>
+            </td>
+
+            <td>{{ a.lugar || '—' }}</td>
+
+            <td>{{ a.km_acumulados | number:'1.0-0' }} km</td>
+
+            <td>{{ formatearFecha(a.fecha_inicio) }}</td>
+
+            <td>{{ formatearFecha(a.fecha_fin) }}</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- MODAL -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal-backdrop"
+    *ngIf="showModal">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+
+        <div>
+          <h2>Nueva asociación</h2>
+          <p>
+            El cabezote debe ser automotor y el otro vehículo no automotor.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="cerrarModal()">
+
+          <i class="fas fa-times"></i>
+
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div
+          class="alert-error modal-error"
+          *ngIf="error">
+
+          {{ error }}
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label>
+              Cabezote
+            </label>
+
+            <select
+              [(ngModel)]="cabezoteId"
+              (change)="onCabezoteChange()"
+              class="form-input">
+
+              <option [ngValue]="null">
+                Seleccione la tractomula
+              </option>
+
+              <option
+                *ngFor="let v of automotores"
+                [ngValue]="v.id">
+
+                {{ v.placa }} · {{ v.tipo_vehiculo }}
+
+              </option>
+
+            </select>
+
+            <small class="form-help">
+              Solo se muestran tractomulas. Es el vehículo que hace
+              el preoperacional y registra el kilometraje.
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Vehículo no automotor
+            </label>
+
+            <select
+              [(ngModel)]="noAutomotorId"
+              class="form-input">
+
+              <option [ngValue]="null">
+                Seleccione remolque / tanque
+              </option>
+
+              <option
+                *ngFor="let v of noAutomotores"
+                [ngValue]="v.id">
+
+                {{ v.placa }} · {{ v.tipo_vehiculo }}
+
+              </option>
+
+            </select>
+
+            <small class="form-help">
+              Remolque, tanque, cama alta u otro no automotor.
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Lectura inicial del cabezote
+            </label>
+
+            <input
+              type="number"
+              min="0"
+              step="1"
+              class="form-input"
+              [(ngModel)]="lecturaCabezote"
+              placeholder="Kilometraje actual del cabezote" />
+
+            <small class="form-help">
+              Desde esta lectura se empieza a sumar al no automotor.
+              Si no la modifica se usa el kilometraje actual del cabezote.
+            </small>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Lugar / patio
+            </label>
+
+            <input
+              type="text"
+              class="form-input"
+              [(ngModel)]="lugar"
+              placeholder="Ej: Patio principal, taller, báscula..." />
+
+          </div>
+
+
+          <div class="form-group form-group-full">
+
+            <label>
+              Observaciones
+            </label>
+
+            <textarea
+              rows="3"
+              class="form-input"
+              [(ngModel)]="observaciones"
+              placeholder="Observaciones de la asociación">
+            </textarea>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="selected-summary"
+          *ngIf="cabezoteSeleccionado && noAutomotorSeleccionado">
+
+          <div>
+            <span>Cabezote</span>
+            <strong>{{ cabezoteSeleccionado.placa }}</strong>
+            <small>
+              Km actual: {{ cabezoteSeleccionado.km_actual | number:'1.0-0' }}
+            </small>
+          </div>
+
+          <i class="fas fa-arrow-right"></i>
+
+          <div>
+            <span>No automotor</span>
+            <strong>{{ noAutomotorSeleccionado.placa }}</strong>
+            <small>
+              Km actual: {{ noAutomotorSeleccionado.km_actual | number:'1.0-0' }}
+            </small>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="cerrarModal()">
+
+          Cancelar
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-primary"
+          [disabled]="guardando"
+          (click)="guardar()">
+
+          <i
+            class="fas"
+            [class.fa-circle-notch]="guardando"
+            [class.fa-spin]="guardando"
+            [class.fa-link]="!guardando"></i>
+
+          {{ guardando ? 'Guardando...' : 'Crear asociación' }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -102,7 +102,7 @@
   background: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 10px rgba(245, 192, 0, 0.3);
 }
 
 .btn-primary:disabled,
@@ -255,7 +255,7 @@
 
 .search-box input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.08);
 }
 
 .filter-select {
@@ -768,7 +768,7 @@ tbody tr {
 .form-field select:focus {
   border-color: var(--color-primary);
   background: var(--color-white);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.08);
 }
 
 /* =========================================================

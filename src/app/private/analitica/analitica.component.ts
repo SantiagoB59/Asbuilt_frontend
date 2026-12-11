@@ -295,7 +295,7 @@ export class AnaliticaComponent implements OnInit {
   // =========================================================
 
   irA(ruta: string): void {
-    this.router.navigate(['/private', ruta]);
+    this.router.navigate(['/dashboard', ruta]);
   }
 
 

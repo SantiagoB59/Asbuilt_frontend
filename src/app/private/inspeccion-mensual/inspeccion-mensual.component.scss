@@ -164,13 +164,13 @@ $radius-sm: var(--radius-sm);
   border: 1px solid $blue;
   color: $white;
 
-  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 2px 5px rgba(245, 192, 0, 0.15);
 
   &:hover {
     background: $blue-dark;
     border-color: $blue-dark;
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 4px 10px rgba(245, 192, 0, 0.2);
   }
 
   &:active {
@@ -864,7 +864,7 @@ $radius-sm: var(--radius-sm);
 
     border-color: $blue;
 
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.1);
   }
 }
 

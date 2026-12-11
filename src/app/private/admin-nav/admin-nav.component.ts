@@ -57,6 +57,13 @@ const ADMIN_GROUPS: AdminMenuGroup[] = [
         icon: 'fas fa-gas-pump',
         route: '/dashboard/tanqueo-admin',
         roles: ['admin', 'administrador', 'supervisor']
+      },
+      {
+        key: 'asociaciones-vehiculos',
+        label: 'Asociar cabezote / no automotor',
+        icon: 'fas fa-truck-moving',
+        route: '/dashboard/asociaciones-vehiculos',
+        roles: ['admin', 'administrador', 'supervisor']
       }
     ]
   },

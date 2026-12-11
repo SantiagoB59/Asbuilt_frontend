@@ -167,7 +167,7 @@ app-sidebar {
     background: $blue-hover;
     border-color: $blue-hover;
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 4px 10px rgba(245, 192, 0, 0.22);
   }
 
   &:active {
@@ -436,7 +436,7 @@ app-sidebar {
     &:focus {
       border-color: $blue;
 
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+      box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
     }
   }
 }
@@ -467,7 +467,7 @@ app-sidebar {
   &:focus {
     border-color: $blue;
 
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
   }
 }
 
@@ -1143,7 +1143,7 @@ tbody td {
 
       border-color: $blue;
 
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+      box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
     }
 
     &:disabled {
@@ -1224,7 +1224,7 @@ tbody td {
 
     border-color: $blue;
 
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
   }
 }
 

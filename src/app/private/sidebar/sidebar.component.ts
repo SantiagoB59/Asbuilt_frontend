@@ -203,6 +203,13 @@ setActiveByUrl(url: string) {
           icon: 'fas fa-route',
           route: '/dashboard/viajes',
           roles: ['admin', 'supervisor']
+        },
+        {
+          key: 'asociaciones-vehiculos',
+          label: 'Asociaciones cabezote',
+          icon: 'fas fa-truck-moving',
+          route: '/dashboard/asociaciones-vehiculos',
+          roles: ['admin', 'supervisor']
         }
       ]
     },
@@ -328,6 +335,7 @@ setActiveByUrl(url: string) {
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
       case 'tanqueo':
       case 'tanqueo-admin':
+      case 'asociaciones-vehiculos':
       case 'consorcios':
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
 

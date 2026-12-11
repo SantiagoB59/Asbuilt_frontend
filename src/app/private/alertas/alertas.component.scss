@@ -216,7 +216,7 @@ $hover: var(--color-surface);
   cursor: pointer;
 
   box-shadow:
-    0 2px 4px rgba(37, 99, 235, 0.14);
+    0 2px 4px rgba(245, 192, 0, 0.14);
 
   transition:
     background 0.18s ease,
@@ -233,7 +233,7 @@ $hover: var(--color-surface);
   transform: translateY(-1px);
 
   box-shadow:
-    0 4px 8px rgba(37, 99, 235, 0.18);
+    0 4px 8px rgba(245, 192, 0, 0.18);
 }
 
 
@@ -500,7 +500,7 @@ $hover: var(--color-surface);
   border-color: $primary;
 
   box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.10);
+    0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 
@@ -1496,7 +1496,7 @@ thead th.text-center {
   border-color: $primary;
 
   box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.10);
+    0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 
@@ -1688,7 +1688,7 @@ thead th.text-center {
   align-items: center;
   justify-content: center;
 
-  background: rgba(37, 99, 235, 0.10);
+  background: rgba(245, 192, 0, 0.10);
 
   color: $primary;
 
@@ -2032,7 +2032,7 @@ thead th.text-center {
   align-items: center;
   justify-content: center;
 
-  background: rgba(37, 99, 235, 0.10);
+  background: rgba(245, 192, 0, 0.10);
 
   color: $primary;
 
@@ -2331,7 +2331,7 @@ thead th.text-center {
   border-color: $primary;
 
   box-shadow:
-    0 0 0 3px rgba(37, 99, 235, 0.10);
+    0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 
@@ -2444,7 +2444,7 @@ thead th.text-center {
 
   margin-bottom: 6px;
 
-  background: rgba(37, 99, 235, 0.10);
+  background: rgba(245, 192, 0, 0.10);
 
   color: $primary;
 
@@ -2614,7 +2614,7 @@ thead th.text-center {
 
 
 .operator-info-message strong {
-  color: #1e40af;
+  color: var(--color-primary, #a16207);
 
   font-size: 0.7rem;
 

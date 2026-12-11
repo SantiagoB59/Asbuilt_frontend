@@ -48,8 +48,8 @@
 
 .pagination-arrow:hover:not(:disabled),
 .pagination-page:hover {
-  background: var(--color-surface, #f8fafc);
-  border-color: var(--color-primary, #2563eb);
+  background: var(--color-brand-soft, #fff8e1);
+  border-color: var(--color-brand, #f5c000);
 }
 
 .pagination-arrow:disabled {
@@ -58,9 +58,9 @@
 }
 
 .pagination-page.active {
-  background: var(--color-primary, #2563eb);
-  border-color: var(--color-primary, #2563eb);
-  color: var(--color-white, #ffffff);
+  background: var(--color-brand, #f5c000);
+  border-color: var(--color-brand, #f5c000);
+  color: var(--color-brand-ink, #0a0b0d);
 }
 
 .pagination-ellipsis {
@@ -85,7 +85,8 @@
 }
 
 .pagination-size:focus {
-  border-color: var(--color-primary, #2563eb);
+  border-color: var(--color-brand, #f5c000);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.16);
 }
 
 @media (max-width: 640px) {

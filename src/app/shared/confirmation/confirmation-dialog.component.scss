@@ -52,8 +52,8 @@
 }
 
 .confirm-icon--update {
-  background: var(--color-primary-soft, #eff6ff);
-  color: var(--color-primary-hover, #1d4ed8);
+  background: var(--color-brand-soft, #fff8e1);
+  color: var(--color-primary, #a16207);
 }
 
 .confirm-icon--delete {
@@ -162,7 +162,8 @@
 }
 
 .btn-confirm--update {
-  background: var(--color-primary, #2563eb);
+  background: var(--color-brand, #f5c000);
+  color: var(--color-brand-ink, #0a0b0d);
 }
 
 .btn-confirm--delete {

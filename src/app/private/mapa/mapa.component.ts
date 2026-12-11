@@ -41,6 +41,8 @@ export class MapaComponent
 
   alertas: Alerta[] = [];
 
+  alertasTotal = 0;
+
   // =========================
   // INTERVALOS
   // =========================
@@ -256,19 +258,22 @@ export class MapaComponent
 
         next: (data) => {
 
-          this.alertas = data
+          const ordenadas = [...(data || [])].sort((a, b) => {
 
-            .sort((a, b) =>
+            const fechaA = new Date(
+              a.fecha_evento || a.created_at || ''
+            ).getTime();
 
-              new Date(b.created_at).getTime()
+            const fechaB = new Date(
+              b.fecha_evento || b.created_at || ''
+            ).getTime();
 
-              -
+            return (fechaB || 0) - (fechaA || 0);
+          });
 
-              new Date(a.created_at).getTime()
+          this.alertasTotal = ordenadas.length;
 
-            )
-
-            .slice(0, 15);
+          this.alertas = ordenadas.slice(0, 15);
         },
 
         error: (err) => {
@@ -471,6 +476,97 @@ export class MapaComponent
       default:
         return 'normal';
     }
+  }
+
+  // =========================
+  // DETALLE DE ALERTA
+  // =========================
+
+  getNombreAlerta(alerta: Alerta): string {
+
+    if (alerta.vehiculo?.placa) {
+      return alerta.vehiculo.placa;
+    }
+
+    if (alerta.maquinaria?.codigo) {
+      return alerta.maquinaria.codigo;
+    }
+
+    if (alerta.usuario?.nombre) {
+      return alerta.usuario.nombre;
+    }
+
+    const metadata: any = alerta.metadata || {};
+
+    if (metadata.documento) {
+      return this.formatearTexto(metadata.documento);
+    }
+
+    return alerta.titulo || 'Alerta general';
+  }
+
+  getTituloAlerta(alerta: Alerta): string {
+
+    if (alerta.titulo) {
+      return this.formatearTexto(alerta.titulo);
+    }
+
+    if (alerta.categoria) {
+      return this.formatearTexto(alerta.categoria);
+    }
+
+    return 'Alerta';
+  }
+
+  getIconoAlerta(alerta: Alerta): string {
+
+    const tipo = String(
+      alerta.tipo || alerta.categoria || ''
+    ).toUpperCase();
+
+    if (tipo.includes('DOCUMENTO')) {
+      return 'fas fa-file-circle-exclamation';
+    }
+
+    if (tipo.includes('MANTENIMIENTO')) {
+      return 'fas fa-screwdriver-wrench';
+    }
+
+    if (
+      tipo.includes('GPS') ||
+      tipo.includes('VELOCIDAD') ||
+      tipo.includes('UBICACION')
+    ) {
+      return 'fas fa-location-dot';
+    }
+
+    return 'fas fa-triangle-exclamation';
+  }
+
+  irAAlerta(alerta: Alerta): void {
+
+    if (!alerta.vehiculo_id) {
+      return;
+    }
+
+    const vehiculo = this.vehiculos.find(
+      v => v.vehiculo_id === alerta.vehiculo_id
+    );
+
+    if (vehiculo) {
+      this.irAVehiculo(vehiculo.gps_id);
+    }
+  }
+
+  private formatearTexto(valor: string): string {
+
+    return String(valor || '')
+      .replace(/_/g, ' ')
+      .toLowerCase()
+      .replace(
+        /(^|\s)\S/g,
+        letra => letra.toUpperCase()
+      );
   }
 
   // =========================

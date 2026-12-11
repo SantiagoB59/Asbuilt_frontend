@@ -134,7 +134,7 @@
 
   transform: translateY(-1px);
 
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.20);
+  box-shadow: 0 4px 10px rgba(245, 192, 0, 0.20);
 }
 
 .btn-primary:active {
@@ -869,7 +869,7 @@
 .form-group select:focus {
   border-color: var(--color-primary);
 
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 .form-group input::placeholder {
@@ -1204,7 +1204,7 @@
 .document-date input:focus {
   border-color: var(--color-primary);
 
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 

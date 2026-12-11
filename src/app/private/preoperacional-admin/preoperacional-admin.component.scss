@@ -235,7 +235,7 @@ $shadow-modal: 0 20px 60px rgba(15, 23, 42, 0.25);
 .filter-field select:focus {
   border-color: $blue;
 
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+  box-shadow: 0 0 0 3px rgba(245, 192, 0, 0.10);
 }
 
 .filter-field select {
@@ -1661,8 +1661,8 @@ $shadow-modal: 0 20px 60px rgba(15, 23, 42, 0.25);
 }
 
 .reading-difference .reading-icon {
-    background: #f5f3ff;
-    color: #7c3aed;
+    background: var(--color-brand-soft);
+    color: var(--color-primary);
 }
 
 .reading-info {

@@ -4,7 +4,7 @@
 
 $navy: var(--color-navy);
 $navy-dark: var(--color-dark-alt);
-$navy-mid: #172554;
+$navy-mid: #2a230a;
 $navy-light: var(--color-slate-800);
 
 $blue: var(--color-primary);
@@ -216,7 +216,7 @@ $amber: var(--color-warning-alt);
         linear-gradient(
             90deg,
             var(--color-dark-alt) 0%,
-            #172554 50%,
+            #2a230a 50%,
             var(--color-slate-800) 100%
         );
 
@@ -424,7 +424,7 @@ $amber: var(--color-warning-alt);
         border-color: $blue;
 
         box-shadow:
-            0 0 0 3px rgba(37, 99, 235, 0.10);
+            0 0 0 3px rgba(245, 192, 0, 0.10);
 
         background: var(--color-white);
     }
@@ -710,8 +710,8 @@ $amber: var(--color-warning-alt);
         linear-gradient(
             90deg,
             var(--color-dark-alt) 0%,
-            #172554 50%,
-            #1e3a8a 100%
+            #2a230a 50%,
+            #3a2f0a 100%
         );
 
     color: $white;

@@ -28,6 +28,7 @@ import { ControlDiarioComponent } from './control-diario/control-diario.componen
 import { ControlDiarioAdminComponent } from './control-diario-admin/control-diario-admin.component';
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
+import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
 
 const routes: Routes = [
   {
@@ -62,6 +63,7 @@ const routes: Routes = [
       {path: 'control-diario-admin',component: ControlDiarioAdminComponent},
       {path: 'tanqueo', component: TanqueoComponent},
       {path: 'tanqueo-admin', component: TanqueoComponent},
+      {path: 'asociaciones-vehiculos', component: AsociacionesVehiculosComponent},
       {path: 'consorcios', component: ConsorciosComponent}
     ]
   }

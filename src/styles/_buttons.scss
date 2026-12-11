@@ -114,7 +114,7 @@
 .app-shell .modal-btn-save:hover:not(:disabled),
 .app-shell .operator-btn-save:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(245, 192, 0, 0.28) !important;
 }
 
 .app-shell .btn-secondary:hover:not(:disabled),
@@ -156,9 +156,9 @@
 .app-shell .btn-search,
 .app-shell .modal-btn-save,
 .app-shell .operator-btn-save {
-  background: var(--color-primary, #2563eb) !important;
-  border-color: var(--color-primary, #2563eb) !important;
-  color: var(--color-white, #ffffff) !important;
+  background: var(--color-brand, #f5c000) !important;
+  border-color: var(--color-brand, #f5c000) !important;
+  color: var(--color-brand-ink, #0a0b0d) !important;
 }
 
 .app-shell .btn-primary:hover:not(:disabled),
@@ -166,8 +166,9 @@
 .app-shell .btn-search:hover:not(:disabled),
 .app-shell .modal-btn-save:hover:not(:disabled),
 .app-shell .operator-btn-save:hover:not(:disabled) {
-  background: var(--color-primary-hover, #1d4ed8) !important;
-  border-color: var(--color-primary-hover, #1d4ed8) !important;
+  background: var(--color-brand-hover, #d9a900) !important;
+  border-color: var(--color-brand-hover, #d9a900) !important;
+  color: var(--color-brand-ink, #0a0b0d) !important;
 }
 
 .app-shell .btn-secondary,
@@ -242,15 +243,15 @@
 }
 
 .app-shell .btn-evidence {
-  background: var(--color-primary-soft, #eff6ff) !important;
-  border-color: var(--color-primary-border, #dbeafe) !important;
-  color: var(--color-primary-hover, #1d4ed8) !important;
+  background: var(--color-brand-soft, #fff8e1) !important;
+  border-color: var(--color-brand-border, #fde68a) !important;
+  color: var(--color-primary, #a16207) !important;
 }
 
 .app-shell .btn-evidence:hover {
-  background: var(--color-primary, #2563eb) !important;
-  border-color: var(--color-primary, #2563eb) !important;
-  color: var(--color-white, #ffffff) !important;
+  background: var(--color-brand, #f5c000) !important;
+  border-color: var(--color-brand, #f5c000) !important;
+  color: var(--color-brand-ink, #0a0b0d) !important;
   transform: translateY(-1px);
 }
 
@@ -263,7 +264,7 @@
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
-  color: var(--color-primary, #2563eb) !important;
+  color: var(--color-primary, #a16207) !important;
   font-family: inherit !important;
   font-size: 0.78rem !important;
   font-weight: 700 !important;
@@ -271,7 +272,7 @@
 }
 
 .app-shell .btn-link:hover {
-  color: var(--color-primary-hover, #1d4ed8) !important;
+  color: var(--color-primary-hover, #854d0e) !important;
   text-decoration: underline;
 }
 
@@ -350,7 +351,7 @@
 .app-shell .btn-play:focus-visible,
 .app-shell .btn-stop:focus-visible,
 .app-shell .btn-delete:focus-visible {
-  outline: 2px solid var(--color-primary, #2563eb) !important;
+  outline: 2px solid var(--color-brand, #f5c000) !important;
   outline-offset: 2px;
 }
 
@@ -364,9 +365,9 @@
 .app-shell .btn-accion--editar,
 .app-shell .btn-review,
 .app-shell .btn-play {
-  background: var(--color-primary-soft, #eff6ff) !important;
-  border-color: var(--color-primary-border, #dbeafe) !important;
-  color: var(--color-primary-hover, #1d4ed8) !important;
+  background: var(--color-brand-soft, #fff8e1) !important;
+  border-color: var(--color-brand-border, #fde68a) !important;
+  color: var(--color-primary, #a16207) !important;
 }
 
 .app-shell .action-btn--view:hover,
@@ -377,9 +378,9 @@
 .app-shell .btn-accion--editar:hover,
 .app-shell .btn-review:hover,
 .app-shell .btn-play:hover {
-  background: var(--color-primary, #2563eb) !important;
-  border-color: var(--color-primary, #2563eb) !important;
-  color: var(--color-white, #ffffff) !important;
+  background: var(--color-brand, #f5c000) !important;
+  border-color: var(--color-brand, #f5c000) !important;
+  color: var(--color-brand-ink, #0a0b0d) !important;
 }
 
 /* Verde: validar, resolver */

@@ -128,26 +128,61 @@
   <aside class="alerts-sidebar refined-sidebar">
 
     <div class="sidebar-header refined">
-      <h3>Monitor de Alertas</h3>
+
+      <div class="sidebar-title">
+
+        <h3>Monitor de Alertas</h3>
+
+        <small>{{ alertasTotal }} activas</small>
+
+      </div>
+
+      <span class="alerts-count">
+        {{ alertas.length }}
+      </span>
+
     </div>
 
     <div class="alerts-list">
 
+      <div
+        class="alert-empty"
+        *ngIf="!alertas.length">
+
+        <i class="fas fa-shield-halved"></i>
+
+        <strong>Sin alertas activas</strong>
+
+        <span>No hay eventos pendientes de seguimiento.</span>
+
+      </div>
+
       <div class="alert-item refined-alert"
         *ngFor="let a of alertas"
-        [ngClass]="getClaseAlerta(a.prioridad)">
+        [ngClass]="[getClaseAlerta(a.prioridad), a.vehiculo_id ? 'clickable' : '']"
+        (click)="irAAlerta(a)">
 
-        <div class="alert-tag">
-          {{ a.prioridad }}
+        <div class="alert-head">
+
+          <div class="alert-tag">
+            <i [class]="getIconoAlerta(a)"></i>
+            {{ a.prioridad }}
+          </div>
+
+          <div class="alert-time">
+            {{ (a.fecha_evento || a.created_at) | date:'dd/MM HH:mm' }}
+          </div>
+
         </div>
 
         <div class="alert-content">
-          <strong>{{ a.vehiculo?.placa }}</strong>
-          {{ a.mensaje }}
-        </div>
+          <strong>{{ getNombreAlerta(a) }}</strong>
 
-        <div class="alert-time">
-          {{ a.created_at | date:'HH:mm' }}
+          <span class="alert-type">
+            {{ getTituloAlerta(a) }}
+          </span>
+
+          <p>{{ a.mensaje }}</p>
         </div>
 
       </div>
