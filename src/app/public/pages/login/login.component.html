@@ -1,384 +1,119 @@
-<div class="login-page">
-
-  <!-- =====================================================
-       BACKGROUND
-  ====================================================== -->
-
-  <div class="login-background">
-
-    <div class="login-grid"></div>
-
-    <div class="login-glow login-glow-left"></div>
-
-    <div class="login-glow login-glow-right"></div>
-
-  </div>
-
-
-  <!-- =====================================================
-       CARGA DE SESIÓN
-  ====================================================== -->
-
-  <div
-    class="login-loading-overlay"
-    *ngIf="isLoading">
-
-    <div class="login-loading-card">
-
-      <i class="fas fa-circle-notch fa-spin"></i>
-
-      <strong>
-        Ingresando...
-      </strong>
-
-      <span>
-        Cargando tu panel de analítica
-      </span>
-
+<div class="login-wrap">
+  <!-- Panel de marca -->
+  <section class="login-brand">
+    <div class="brand-top">
+      <img src="assets/img/logonegro.jpeg" alt="As-Built" class="brand-logo" />
+      <span class="brand-tag">ASBUILT MANTENIMIENTO</span>
     </div>
 
-  </div>
+    <div class="brand-copy">
+      <span class="brand-kicker">
+        <i class="fa-solid fa-gauge-high"></i> Operación bajo control
+      </span>
+      <h1>Controla tu flota y mantenimiento en un solo lugar.</h1>
+      <p>
+        Mapa en vivo, mantenimientos, preoperacional y alertas. Toda la
+        operación de tu empresa con información clara para decidir más rápido.
+      </p>
 
+      <div class="brand-features">
+        <div><i class="fa-solid fa-map-location-dot"></i> Mapa en vivo</div>
+        <div><i class="fa-solid fa-screwdriver-wrench"></i> Mantenimientos</div>
+        <div><i class="fa-solid fa-triangle-exclamation"></i> Alertas</div>
+        <div><i class="fa-solid fa-chart-line"></i> Reportes</div>
+      </div>
+    </div>
 
-  <!-- =====================================================
-       MAIN
-  ====================================================== -->
+    <p class="brand-foot">
+      © {{ currentYear }} AsBuilt Mantenimiento · SB Tech Group
+    </p>
+  </section>
 
-  <main class="login-main">
-
-    <section class="login-card">
-
-      <!-- TOP ACCENT -->
-
-      <div class="login-accent"></div>
-
-
-      <!-- =================================================
-           BRAND
-      ================================================== -->
-
-      <div class="login-brand">
-
-        <h1>
-          AS-<span>BUILT</span>
-        </h1>
-
-        <p>
-          Gestión inteligente para operación, flota y maquinaria
-        </p>
-
+  <!-- Formulario -->
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="login-head">
+        <h2>Bienvenido</h2>
+        <p>Ingresa con tu usuario corporativo.</p>
       </div>
 
-
-      <!-- =================================================
-           WEBSITE ACCESS
-      ================================================== -->
-
-      <div class="website-access">
-
-        <div class="website-divider">
-
-          <span>
-            ¿Quieres conocer AS-BUILT?
-          </span>
-
-        </div>
-
-
-        <a
-          href="/"
-          class="website-button"
-        >
-
-          <span class="website-button-content">
-
-            <i class="fas fa-globe"></i>
-
-            <span>
-              Visitar página web
-            </span>
-
-            <i class="fas fa-arrow-right website-arrow"></i>
-
-          </span>
-
-        </a>
-
-      </div>
-
-
-      <!-- =================================================
-           SECURITY HEADER
-      ================================================== -->
-
-      <div class="security-header">
-
-        <div class="security-icon">
-
-          <i class="fas fa-shield-alt"></i>
-
-        </div>
-
-        <div>
-
-          <h2>
-            Acceso seguro
-          </h2>
-
-          <p>
-            Autenticación protegida · Nivel corporativo
-          </p>
-
-        </div>
-
-        <div class="security-status">
-
-          <span></span>
-
-          Seguro
-
-        </div>
-
-      </div>
-
-
-      <!-- =================================================
-           ERROR
-      ================================================== -->
-
-      <div
-        *ngIf="isLoginFailed"
-        class="login-error"
-      >
-
-        <i class="fas fa-exclamation-circle"></i>
-
-        <span>
-          Credenciales incorrectas.
-          Verifica tu usuario y contraseña.
-        </span>
-
-      </div>
-
-
-      <!-- =================================================
-           FORM
-      ================================================== -->
-
-      <form
-        [formGroup]="loginForm"
-        (ngSubmit)="onSubmit()"
-        class="login-form"
-      >
-
-        <!-- USER -->
-
-        <div class="form-group">
-
-          <label for="username">
-            Usuario
-          </label>
-
-          <div class="input-container">
-
-            <i class="fas fa-user"></i>
-
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" autocomplete="off">
+        <div class="sb-field">
+          <label class="sb-label" for="username">Usuario</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-user"></i>
             <input
               id="username"
-              formControlName="username"
+              class="sb-input"
               type="text"
+              formControlName="username"
               placeholder="Ingresa tu usuario"
               autocomplete="username"
             />
-
           </div>
-
-
           <small
-            *ngIf="
-              username?.touched &&
-              username?.errors?.['required']
-            "
-            class="field-error"
+            class="sb-error"
+            *ngIf="username?.touched && username?.errors?.['required']"
           >
             El usuario es obligatorio.
           </small>
-
-
           <small
-            *ngIf="
-              username?.touched &&
-              username?.errors?.['minlength']
-            "
-            class="field-error"
+            class="sb-error"
+            *ngIf="username?.touched && username?.errors?.['minlength']"
           >
             El usuario debe tener al menos 3 caracteres.
           </small>
-
         </div>
 
-
-        <!-- PASSWORD -->
-
-        <div class="form-group">
-
-          <div class="password-label">
-
-            <label for="password">
-              Contraseña
-            </label>
-
-          </div>
-
-
-          <div class="input-container">
-
-            <i class="fas fa-lock"></i>
-
+        <div class="sb-field">
+          <label class="sb-label" for="password">Contraseña</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
             <input
               id="password"
-              formControlName="password"
+              class="sb-input"
               [type]="showPass ? 'text' : 'password'"
+              formControlName="password"
               placeholder="Ingresa tu contraseña"
               autocomplete="current-password"
             />
-
-
             <button
               type="button"
               class="password-toggle"
               (click)="togglePassword()"
-              [attr.aria-label]="
-                showPass
-                  ? 'Ocultar contraseña'
-                  : 'Mostrar contraseña'
-              "
+              [attr.aria-label]="showPass ? 'Ocultar contraseña' : 'Mostrar contraseña'"
             >
-
-              <i
-                class="fas"
-                [ngClass]="
-                  showPass
-                    ? 'fa-eye-slash'
-                    : 'fa-eye'
-                "
-              ></i>
-
+              <i class="fa-solid" [ngClass]="showPass ? 'fa-eye-slash' : 'fa-eye'"></i>
             </button>
-
           </div>
-
-
           <small
-            *ngIf="
-              password?.touched &&
-              password?.errors?.['required']
-            "
-            class="field-error"
+            class="sb-error"
+            *ngIf="password?.touched && password?.errors?.['required']"
           >
             La contraseña es obligatoria.
           </small>
-
         </div>
 
-
-        <!-- OPTIONS -->
-
-        <div class="form-options">
-
-          <label class="remember-option">
-
-            <input
-              type="checkbox"
-            />
-
-            <span>
-              Recordarme
-            </span>
-
-          </label>
-
+        <div class="login-error" *ngIf="isLoginFailed">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          Credenciales incorrectas. Verifica tu usuario y contraseña.
         </div>
 
-
-        <!-- BUTTON -->
-
-        <button
-          type="submit"
-          class="login-button"
-          [disabled]="isLoading"
-        >
-
-          <span
-            *ngIf="!isLoading"
-            class="button-content"
-          >
-
-            <span>
-              Iniciar sesión
-            </span>
-
-            <i class="fas fa-arrow-right"></i>
-
-          </span>
-
-
-          <span
-            *ngIf="isLoading"
-            class="button-content"
-          >
-
-            <i class="fas fa-circle-notch fa-spin"></i>
-
-            <span>
-              Validando...
-            </span>
-
-          </span>
-
+        <button class="login-submit" type="submit" [disabled]="isLoading">
+          <i
+            class="fa-solid"
+            [ngClass]="isLoading ? 'fa-circle-notch fa-spin' : 'fa-arrow-right-to-bracket'"
+          ></i>
+          {{ isLoading ? 'Ingresando...' : 'Ingresar al sistema' }}
         </button>
-
       </form>
 
-
-      <!-- =================================================
-           SECURITY NOTE
-      ================================================== -->
-
-      <div class="security-note">
-
-        <i class="fas fa-lock"></i>
-
-        <span>
-          Tu conexión está protegida y tus credenciales
-          son procesadas de forma segura.
-        </span>
-
+      <div class="login-website">
+        <a href="/">
+          <i class="fa-solid fa-globe"></i>
+          Visitar página web
+        </a>
       </div>
-
-
-      <!-- =================================================
-           FOOTER
-      ================================================== -->
-
-      <div class="login-footer">
-
-        <span>
-          © {{ currentYear }} AS-BUILT
-        </span>
-
-        <span class="footer-separator">
-          ·
-        </span>
-
-        <span>
-          SB Tech
-        </span>
-
-      </div>
-
-    </section>
-
-  </main>
-
+    </div>
+  </section>
 </div>
