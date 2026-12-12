@@ -17,12 +17,14 @@
 
     <div
       *ngIf="!isCollapsed"
-      class="logo-expanded flex items-center"
+      class="logo-expanded brand-wrap"
     >
 
       <span class="brand-name">
         AS-<strong>BUILT</strong>
       </span>
+
+      <span class="brand-sub">MANTENIMIENTO</span>
 
     </div>
 
@@ -46,10 +48,24 @@
   </div>
 
 
+  <!-- USUARIO -->
+  <div class="sidebar-user" *ngIf="!isCollapsed">
+    <div class="sidebar-user-avatar">
+      {{ (usuario?.nombre || 'U').charAt(0) }}
+    </div>
+    <div class="sidebar-user-meta">
+      <strong>{{ usuario?.nombre || 'Usuario' }}</strong>
+      <span>{{ usuario?.rol | uppercase }}</span>
+    </div>
+  </div>
+
+
   <!-- CONTENT -->
   <div
     class="content-section flex-1 overflow-y-auto px-4 pt-6 pb-8"
   >
+
+    <p class="sidebar-group-title" *ngIf="!isCollapsed">PRINCIPAL</p>
 
     <div class="menu-items">
 
@@ -158,6 +174,18 @@
 
     </div>
 
+  </div>
+
+  <!-- PIE -->
+  <div class="sidebar-foot" *ngIf="!isCollapsed">
+    <div class="sidebar-help">
+      <i class="fas fa-circle-info"></i>
+      <span>
+        AsBuilt Mantenimiento 1.0
+        <br />
+        <small>SB Tech Group</small>
+      </span>
+    </div>
   </div>
 
 </div>

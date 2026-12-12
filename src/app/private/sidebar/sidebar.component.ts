@@ -31,6 +31,10 @@ menuVisible: any[] = [];
   this.setActiveByUrl(this.router.url);
 }
 
+  get usuario() {
+    return this.authService.getUser();
+  }
+
   tieneRol(...roles: string[]): boolean {
 
     const usuario = this.authService.getUser();
